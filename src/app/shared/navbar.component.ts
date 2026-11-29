@@ -110,7 +110,7 @@ interface NavAnchor {
             trdMagnetic
             class="btn-primary-pill hidden sm:inline-flex"
           >
-            Falar sobre meu projeto
+            Iniciar projeto
           </a>
 
           <button
@@ -175,7 +175,7 @@ interface NavAnchor {
               trdMagnetic
               class="btn-primary-pill mt-2 w-full"
             >
-              Falar sobre meu projeto
+              Iniciar projeto
             </a>
           </nav>
         </div>

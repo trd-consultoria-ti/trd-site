@@ -15,7 +15,7 @@ import { TrdLiquidGlassDirective } from '../core/liquid-glass';
             Lei Federal nº 13.709/2018 (LGPD)
           </span>
           <a routerLink="/" class="btn-glass-pill">
-            Voltar para a página inicial
+            Voltar ao início
           </a>
         </div>
 

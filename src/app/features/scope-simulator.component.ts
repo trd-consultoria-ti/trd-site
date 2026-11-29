@@ -199,7 +199,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 class="btn-primary-pill w-full whitespace-nowrap sm:flex-1 lg:w-full"
               >
                 <trd-whatsapp-icon [size]="18" />
-                Enviar projeto no WhatsApp
+                Enviar no WhatsApp
               </button>
 
               <button
@@ -240,19 +240,19 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                         [href]="channel === 'whatsapp' ? whatsappHref() : mailtoHref()"
                         [attr.target]="channel === 'whatsapp' ? '_blank' : null"
                         [attr.rel]="channel === 'whatsapp' ? 'noopener' : null"
-                        class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 text-xs font-semibold text-ink"
+                        class="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 text-xs font-semibold text-ink"
                       >
                         @if (channel === 'whatsapp') {
                           <trd-whatsapp-icon [size]="15" />
                         }
-                        {{ channel === 'whatsapp' ? 'Abrir conversa direta no WhatsApp' : 'Abrir cliente de e-mail padrão' }}
+                        {{ channel === 'whatsapp' ? 'Abrir WhatsApp' : 'Abrir e-mail' }}
                       </a>
                       <button
                         type="button"
                         (click)="copyBriefing()"
-                        class="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-semibold text-ink underline"
+                        class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold text-ink underline"
                       >
-                        {{ copiedFeedback() ? 'Resumo copiado para a área de transferência' : 'Copiar texto do briefing' }}
+                        {{ copiedFeedback() ? 'Briefing copiado!' : 'Copiar briefing' }}
                       </button>
                     </div>
                   </div>
@@ -335,17 +335,17 @@ export class ScopeSimulatorComponent {
   readonly contexts: { id: OperationalContext; label: string; summary: string }[] = [
     {
       id: 'expansao',
-      label: 'Operação em expansão',
+      label: 'Em expansão',
       summary: 'Substituição de planilhas e ferramentas fragmentadas por plataforma própria escalável.',
     },
     {
       id: 'regulado',
-      label: 'Ambiente regulado ou multi-unidade',
+      label: 'Ambiente regulado',
       summary: 'Exigência de trilha de auditoria imutável, segregação de perfis e governança estrita LGPD.',
     },
     {
       id: 'legado',
-      label: 'Estabilização de legado crítico',
+      label: 'Sistema legado',
       summary: 'Sistema vital em produção demandando diagnóstico SQL, documentação e SLA contratual.',
     },
   ];

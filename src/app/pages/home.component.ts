@@ -135,7 +135,7 @@ type HeroFrameView = 'hub' | 'sla';
                     (click)="setHeroView('hub')"
                     class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
                   >
-                    Sistema Próprio Sob Medida
+                    Sistema Próprio
                   </button>
                   <button
                     type="button"
@@ -146,7 +146,7 @@ type HeroFrameView = 'hub' | 'sla';
                     (click)="setHeroView('sla')"
                     class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
                   >
-                    Resgate e Suporte (SLA)
+                    Suporte e SLA
                   </button>
                 </div>
               </div>
@@ -349,7 +349,7 @@ type HeroFrameView = 'hub' | 'sla';
                 trdMagnetic
                 class="btn-primary-pill w-full sm:w-auto"
               >
-                Quero montar meu sistema
+                Montar meu sistema
               </a>
             </div>
           </article>
@@ -404,7 +404,7 @@ type HeroFrameView = 'hub' | 'sla';
                 trdPressMotion
                 class="btn-glass-pill w-full sm:w-auto"
               >
-                Quero estabilizar meu sistema
+                Estabilizar sistema
               </a>
             </div>
           </article>
@@ -1213,14 +1213,14 @@ type HeroFrameView = 'hub' | 'sla';
                 class="btn-primary-pill w-full sm:w-auto"
               >
                 <trd-whatsapp-icon [size]="18" />
-                Falar no WhatsApp agora
+                Chamar no WhatsApp
               </a>
               <a
                 href="mailto:contato@trdconsultoria.com.br?subject=Diagn%C3%B3stico%20de%20Projeto%20%7C%20TRD%20Consultoria"
                 trdPressMotion
                 class="btn-glass-pill w-full sm:w-auto"
               >
-                Solicitar diagnóstico por e-mail
+                Enviar e-mail
               </a>
             </div>
           </div>
