@@ -242,10 +242,33 @@ export function computeRimMap(
   const brTintG = isDark ? 248 : 255;
   const brTintB = 255;
 
+  const maxDepth = 2.2 * RIM_WIDTH + halfPx;
+  const edgeCols = Math.min(columns, Math.ceil((maxDepth + 1) * density) + 1);
+  const cornerCols = Math.min(columns, Math.ceil((corner + maxDepth + 1) * density) + 1);
+
   for (let row = 0; row < rows; row++) {
+    const y = ((row + 0.5) / rows) * height - halfH;
+    const absY = Math.abs(y);
+
+    // Mathematically guaranteed interior skip: outside top/bottom edge bands,
+    // interior pixels always have depth > maxDepth and produce zero alpha.
+    let skipStart = columns;
+    let skipEnd = columns;
+    if (absY < halfH - corner) {
+      skipStart = edgeCols;
+      skipEnd = Math.max(edgeCols, columns - edgeCols);
+    } else if (absY < halfH - maxDepth) {
+      skipStart = cornerCols;
+      skipEnd = Math.max(cornerCols, columns - cornerCols);
+    }
+
     for (let col = 0; col < columns; col++) {
+      if (col === skipStart && skipEnd > skipStart) {
+        col = skipEnd - 1;
+        continue;
+      }
+
       const x = ((col + 0.5) / columns) * width - halfW;
-      const y = ((row + 0.5) / rows) * height - halfH;
       const sdf = sampleBoxSdf(x, y, halfW, halfH, corner, cornerExponent);
       const depth = -sdf.distance;
       if (depth < -halfPx || depth > 2.2 * RIM_WIDTH) continue;
@@ -318,9 +341,14 @@ export function paintCalibratedRim(element: HTMLElement): void {
   const rawShine = parseFloat(style.getPropertyValue('--lg-rim-shine'));
   const shine = Number.isFinite(rawShine) ? clamp(rawShine, 0, 1) : isDark ? 0.78 : 0.94;
   const edge = parseCssRgba(style.getPropertyValue('--lg-edge').trim());
-  const density = Math.min(window.devicePixelRatio || 1, 3);
+  const maxDensity = shape.width * shape.height > 250_000 ? 1 : 2;
+  const density = Math.min(window.devicePixelRatio || 1, maxDensity);
   const cornerExponent = supportsNativeSquircle() ? NATIVE_SQUIRCLE_EXPONENT : 2;
   const key = `${Math.round(shape.width)}x${Math.round(shape.height)}|${shape.radius.toFixed(1)}|${cornerExponent}|${shine.toFixed(2)}|${edge.join(',')}|${density}|${isDark ? 'd' : 'l'}`;
+
+  if (element.dataset['lgRimKey'] === key && element.hasAttribute('data-lg-rim')) {
+    return;
+  }
 
   let cssUrl = rimUrlCache.get(key);
   if (!cssUrl) {
@@ -337,6 +365,7 @@ export function paintCalibratedRim(element: HTMLElement): void {
     setBounded(rimUrlCache, key, cssUrl);
   }
 
+  element.dataset['lgRimKey'] = key;
   element.style.setProperty('--lg-rim', cssUrl);
   element.setAttribute('data-lg-rim', '');
 }
@@ -473,7 +502,8 @@ export function fitBlinkBackdropFilter(element: HTMLElement, options: BezelOptio
   const shape = shapeOf(element);
   if (!shape) return;
 
-  const density = Math.min(window.devicePixelRatio || 1, 2);
+  const maxDensity = shape.width * shape.height > 250_000 ? 1 : 2;
+  const density = Math.min(window.devicePixelRatio || 1, maxDensity);
   const depth = bezelDepthOf(shape, options);
   const reach = options.strength * depth;
   const cornerExponent = supportsNativeSquircle() ? NATIVE_SQUIRCLE_EXPONENT : 2;

@@ -27,7 +27,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div trdLiquidGlass="overlay" class="glass-panel-strong p-6 sm:p-9">
+    <div trdLiquidGlass="card" class="glass-panel-strong p-6 sm:p-9">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <!-- Left column: Interactive Module & Context Builder -->
         <div class="lg:col-span-7">
@@ -360,9 +360,12 @@ export class ScopeSimulatorComponent {
   readonly poppedModule = signal<{ id: string; alt: boolean } | null>(null);
   readonly summarySlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
 
-  readonly selectedModules = computed(() =>
-    this.modules.filter((m) => this.selectedIds().includes(m.id))
-  );
+  readonly selectedIdSet = computed(() => new Set(this.selectedIds()));
+
+  readonly selectedModules = computed(() => {
+    const set = this.selectedIdSet();
+    return this.modules.filter((m) => set.has(m.id));
+  });
 
   readonly recommendedStack = computed(() => {
     const set = new Set<string>();
@@ -424,7 +427,7 @@ export class ScopeSimulatorComponent {
   });
 
   isSelected(id: string): boolean {
-    return this.selectedIds().includes(id);
+    return this.selectedIdSet().has(id);
   }
 
   isPopping(id: string, alt: boolean): boolean {

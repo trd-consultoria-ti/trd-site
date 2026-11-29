@@ -105,7 +105,8 @@ export class LiquidGlassEngineService {
   refitSurface(element: HTMLElement): void {
     for (const entry of this.surfaces.values()) {
       if (entry.element === element) {
-        this.syncAllSurfaces();
+        const currentlyBlink = entry.element.getAttribute('data-lg-engine') === 'blink';
+        this.applySurfaceState(entry, currentlyBlink);
         break;
       }
     }
