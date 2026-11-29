@@ -167,7 +167,7 @@ export class FooterComponent {
       scrollTarget();
     } else {
       void this.router.navigate(['/'], { fragment }).then(() => {
-        setTimeout(scrollTarget, 80);
+        setTimeout(scrollTarget, 240);
       });
     }
   }

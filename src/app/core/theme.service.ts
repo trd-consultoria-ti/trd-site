@@ -21,7 +21,23 @@ export class ThemeService {
   }
 
   setTheme(next: TrdTheme): void {
+    if (this.theme() === next) return;
     this.theme.set(next);
+
+    const win = this.doc.defaultView;
+    const prefersReduced =
+      win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    const docWithVT = this.doc as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+
+    if (!prefersReduced && typeof docWithVT.startViewTransition === 'function') {
+      docWithVT.startViewTransition(() => {
+        this.applyDomTheme(next, true);
+      });
+      return;
+    }
+
     this.applyDomTheme(next, true);
   }
 

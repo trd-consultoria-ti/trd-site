@@ -190,7 +190,7 @@ type HeroFrameView = 'hub' | 'sla';
                       <button
                         type="button"
                         trdPressMotion
-                        (click)="selectedFlowIndex.set(idx)"
+                        (click)="selectHubFlow(idx)"
                         [class.is-selected]="selectedFlowIndex() === idx"
                         class="interactive-card glass-subcard flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
                       >
@@ -214,7 +214,11 @@ type HeroFrameView = 'hub' | 'sla';
                     }
                   </div>
 
-                  <div class="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 py-2.5 text-xs text-secondary">
+                  <div
+                    class="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 py-2.5 text-xs text-secondary"
+                    [class.scope-summary-slide-a]="flowSlide().active && !flowSlide().alt"
+                    [class.scope-summary-slide-b]="flowSlide().active && flowSlide().alt"
+                  >
                     <strong class="font-semibold text-ink">Inspeção do módulo:</strong>
                     {{ hubFlows[selectedFlowIndex()].inspection }}
                   </div>
@@ -316,9 +320,9 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                 aria-label="Diagrama de arquitetura proprietária conectando entradas operacionais ao núcleo TRD e saídas auditáveis"
               >
                 <!-- Connection lines -->
-                <path d="M168 36 C210 36, 214 74, 248 74" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8" stroke-dasharray="4 3" />
+                <path class="arch-flow-dash" d="M168 36 C210 36, 214 74, 248 74" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8" stroke-dasharray="4 3" />
                 <path d="M168 74 L248 74" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8" />
-                <path d="M168 112 C210 112, 214 74, 248 74" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8" stroke-dasharray="4 3" />
+                <path class="arch-flow-dash" d="M168 112 C210 112, 214 74, 248 74" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8" stroke-dasharray="4 3" />
 
                 <path d="M388 74 C422 74, 426 36, 456 36" fill="none" stroke="var(--status-emerald)" stroke-width="1.8" />
                 <path d="M388 74 L456 74" fill="none" stroke="var(--status-emerald)" stroke-width="1.8" />
@@ -590,7 +594,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                 trdPressMotion
                 (click)="searchQuery.set('')"
                 aria-label="Limpar texto da busca"
-                class="absolute right-0.5 top-1/2 inline-flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-ink"
+                class="absolute inset-y-0 right-0.5 my-auto inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-muted hover:text-ink"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <path d="M18 6L6 18M6 6l12 12"></path>
@@ -1038,6 +1042,7 @@ export class HomeComponent implements AfterViewInit {
 
   readonly heroView = signal<HeroFrameView>('hub');
   readonly selectedFlowIndex = signal<number>(0);
+  readonly flowSlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
 
   readonly selectedCategory = signal<PortfolioCategory>('todos');
   readonly searchQuery = signal<string>('');
@@ -1050,6 +1055,7 @@ export class HomeComponent implements AfterViewInit {
   private cardObserver: IntersectionObserver | null = null;
   private portfolioMutationObserver: MutationObserver | null = null;
   private scrollListenerCleanup: (() => void) | null = null;
+  private portfolioObserveTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollRaf = 0;
 
   constructor() {
@@ -1060,13 +1066,21 @@ export class HomeComponent implements AfterViewInit {
       this.searchQuery();
 
       if (hasData && isPlatformBrowser(this.platformId)) {
-        setTimeout(() => {
+        if (this.portfolioObserveTimer !== null) {
+          clearTimeout(this.portfolioObserveTimer);
+        }
+        this.portfolioObserveTimer = setTimeout(() => {
+          this.portfolioObserveTimer = null;
           this.observePortfolioCards();
         }, 60);
       }
     });
 
     this.destroyRef.onDestroy(() => {
+      if (this.portfolioObserveTimer !== null) {
+        clearTimeout(this.portfolioObserveTimer);
+        this.portfolioObserveTimer = null;
+      }
       this.cardObserver?.disconnect();
       this.cardObserver = null;
       this.portfolioMutationObserver?.disconnect();
@@ -1083,6 +1097,12 @@ export class HomeComponent implements AfterViewInit {
   setHeroView(view: HeroFrameView): void {
     if (this.heroView() === view) return;
     this.heroView.set(view);
+  }
+
+  selectHubFlow(index: number): void {
+    if (this.selectedFlowIndex() === index) return;
+    this.selectedFlowIndex.set(index);
+    this.flowSlide.update((prev) => ({ active: true, alt: !prev.alt }));
   }
 
   selectStep(index: number): void {

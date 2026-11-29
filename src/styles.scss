@@ -199,7 +199,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6rem;
   overflow-x: clip;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
@@ -221,7 +220,6 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 220ms var(--ios-spring), color 180ms ease;
 }
 
 /* Fixed chromatic atmosphere anchored behind every translucent Liquid Glass layer across the full scroll */
@@ -362,8 +360,12 @@ h1, h2, h3, h4 {
   background: rgba(15, 23, 42, 0.08);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  animation: mobileScrimEnter 200ms ease-out both;
-  will-change: opacity;
+  animation: mobileScrimEnter 240ms ease-out both;
+}
+
+.mobile-nav-scrim.is-closing {
+  animation: mobileScrimExit 180ms ease-in forwards;
+  pointer-events: none;
 }
 
 [data-theme="dark"] .mobile-nav-scrim,
@@ -377,6 +379,10 @@ h1, h2, h3, h4 {
   left: max(12px, env(safe-area-inset-left, 0px));
   right: max(12px, env(safe-area-inset-right, 0px));
   max-width: 420px;
+  max-height: calc(100dvh - max(12px, env(safe-area-inset-top, 0px)) - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   margin-inline: auto;
   z-index: 52;
   border-radius: 26px;
@@ -385,18 +391,33 @@ h1, h2, h3, h4 {
   backdrop-filter: blur(16px) saturate(205%);
   border: 1px solid var(--glass-border);
   box-shadow: 0 24px 56px -14px rgba(15, 23, 42, 0.2), 0 6px 18px -6px rgba(8, 145, 178, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -0.5px 0 rgba(255, 255, 255, 0.48), inset 0 0 0 0.5px rgba(15, 23, 42, 0.1);
-  animation: mobileDrawerEnter 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
-  will-change: transform, opacity;
+  animation: mobileDrawerEnter 320ms var(--ios-spring) both;
+}
+
+.mobile-glass-drawer.is-closing {
+  animation: mobileDrawerExit 180ms ease-in forwards;
+  pointer-events: none;
 }
 
 @keyframes mobileDrawerEnter {
   from {
     opacity: 0;
-    transform: translateY(-12px) scale(0.94);
+    transform: translateY(-10px) scale(0.97);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mobileDrawerExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
   }
 }
 
@@ -407,6 +428,71 @@ h1, h2, h3, h4 {
   to {
     opacity: 1;
   }
+}
+
+@keyframes mobileScrimExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Morphing Hamburger <-> X Icon (100% Composite-Only) */
+.hamburger-icon {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.hamburger-line {
+  position: absolute;
+  width: 16px;
+  height: 1.85px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.hamburger-line-top {
+  transform: translateY(-5px);
+}
+
+.hamburger-line-mid {
+  transform: translateY(0);
+}
+
+.hamburger-line-bot {
+  transform: translateY(5px);
+}
+
+.hamburger-icon.is-open .hamburger-line-top {
+  transform: translateY(0) rotate(45deg);
+}
+
+.hamburger-icon.is-open .hamburger-line-mid {
+  opacity: 0;
+  transform: scaleX(0.4);
+}
+
+.hamburger-icon.is-open .hamburger-line-bot {
+  transform: translateY(0) rotate(-45deg);
+}
+
+/* Desktop Scrollspy Active Indicator */
+.nav-desktop-link {
+  position: relative;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-desktop-link.nav-link-active {
+  color: var(--ink-primary);
+  background-color: var(--accent-cyan-soft);
 }
 
 [data-theme="dark"] .mobile-glass-drawer,
@@ -480,11 +566,11 @@ h1, h2, h3, h4 {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 200ms ease,
-    color 180ms ease,
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    color 220ms ease,
+    transform 220ms var(--ios-spring);
 }
 
 /* Primary & Secondary Pill Buttons (>= 44px target, Neural Cyan -> Electric Cyan glow) */
@@ -520,7 +606,7 @@ h1, h2, h3, h4 {
 }
 
 .btn-primary-pill:active {
-  transform: translateY(0) scale(0.94);
+  transform: translateY(0) scale(0.975);
 }
 
 .btn-glass-pill {
@@ -558,20 +644,20 @@ h1, h2, h3, h4 {
 }
 
 .btn-glass-pill:active {
-  transform: translateY(0) scale(0.94);
+  transform: translateY(0) scale(0.975);
 }
 
 .emil-press:active,
 [trdPressMotion]:active,
 .emil-press.is-pressed,
 [trdPressMotion].is-pressed {
-  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.94) !important;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.975) !important;
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 200ms ease,
-    color 180ms ease,
-    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    color 200ms ease,
+    transform 130ms var(--ios-spring);
 }
 
 /* Segmented Control (iOS 26 style — sem backdrop-filter aninhado) */
@@ -653,7 +739,7 @@ input[type="search"]::-webkit-search-decoration {
 /* Interactive Selection Cards */
 .interactive-card {
   cursor: pointer;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ios-spring), box-shadow 180ms ease;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 240ms var(--ios-spring), box-shadow 220ms ease;
 }
 
 .interactive-card:hover {
@@ -662,7 +748,7 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .interactive-card:active {
-  transform: translateY(0) scale(0.94);
+  transform: translateY(0) scale(0.975);
 }
 
 .method-step-item.interactive-card:active {
@@ -912,7 +998,7 @@ input[type="search"]::-webkit-search-decoration {
   pointer-events: none;
   transform: scale(1);
   opacity: 0;
-  animation: statusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: statusPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* 2. Rolling Numbers / Odometer Motion (100% Composite-Only, CLS = 0.0000, VRAM liberada no fim) */
@@ -960,7 +1046,7 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .odometer-visual.is-rolling .odometer-ribbon {
-  animation: odometerRoll 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--odometer-delay, 0ms) backwards;
+  animation: odometerRoll 680ms var(--ios-spring) var(--odometer-delay, 0ms) backwards;
 }
 
 .odometer-cell {
@@ -1058,13 +1144,10 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
-/* 4. Pop Reativo & Resumo Deslizante no Simulador de Escopo (100% Composite-Only) */
+/* 4. Pop Reativo & Resumo Deslizante no Simulador de Escopo (100% Composite-Only — Tom Suave) */
 @keyframes scopePopBounceA {
   0% {
-    transform: scale(0.96) translateZ(0);
-  }
-  55% {
-    transform: scale(1.02) translateZ(0);
+    transform: scale(0.985) translateZ(0);
   }
   100% {
     transform: scale(1) translateZ(0);
@@ -1073,10 +1156,7 @@ input[type="search"]::-webkit-search-decoration {
 
 @keyframes scopePopBounceB {
   0% {
-    transform: scale(0.96) translateZ(0);
-  }
-  55% {
-    transform: scale(1.02) translateZ(0);
+    transform: scale(0.985) translateZ(0);
   }
   100% {
     transform: scale(1) translateZ(0);
@@ -1084,17 +1164,17 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .scope-module-pop-a {
-  animation: scopePopBounceA 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: scopePopBounceA 260ms var(--ios-spring) backwards;
 }
 
 .scope-module-pop-b {
-  animation: scopePopBounceB 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: scopePopBounceB 260ms var(--ios-spring) backwards;
 }
 
 @keyframes scopeSummarySlideA {
   from {
-    opacity: 0.32;
-    transform: translate3d(0, 8px, 0);
+    opacity: 0.45;
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -1104,8 +1184,8 @@ input[type="search"]::-webkit-search-decoration {
 
 @keyframes scopeSummarySlideB {
   from {
-    opacity: 0.32;
-    transform: translate3d(0, 8px, 0);
+    opacity: 0.45;
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -1114,18 +1194,18 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .scope-summary-slide-a {
-  animation: scopeSummarySlideA 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: scopeSummarySlideA 300ms var(--ios-spring) backwards;
 }
 
 .scope-summary-slide-b {
-  animation: scopeSummarySlideB 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: scopeSummarySlideB 300ms var(--ios-spring) backwards;
 }
 
 /* 6. Smooth Accordion com CSS Grid Nativo (0fr -> 1fr, Zero scrollHeight JS + Ocultação Semântica) */
 .accordion-wrapper {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: grid-template-rows 320ms var(--ios-spring);
 }
 
 .accordion-wrapper[data-open="true"] {
@@ -1136,12 +1216,12 @@ input[type="search"]::-webkit-search-decoration {
   overflow: hidden;
   min-height: 0;
   visibility: hidden;
-  transition: visibility 0s linear 250ms;
+  transition: visibility 0s linear 320ms;
 }
 
 .accordion-wrapper[data-open="false"] .accordion-inner {
   visibility: hidden;
-  transition: visibility 0s linear 250ms;
+  transition: visibility 0s linear 320ms;
 }
 
 .accordion-wrapper[data-open="true"] .accordion-inner {
@@ -1150,7 +1230,7 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .accordion-chevron {
-  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+  transition: transform 320ms var(--ios-spring), color 220ms ease;
 }
 
 .accordion-chevron.is-open {
@@ -1158,11 +1238,11 @@ input[type="search"]::-webkit-search-decoration {
   color: var(--accent-cyan);
 }
 
-/* Hero Entrance & Console Switcher Off-Thread (GPU Compositor puro) */
+/* Hero Entrance & Console Switcher Off-Thread (GPU Compositor puro — Tom Suave) */
 @keyframes heroFadeSlide {
   from {
     opacity: 0;
-    transform: translateY(18px) translateZ(0);
+    transform: translateY(12px) translateZ(0);
   }
   to {
     opacity: 1;
@@ -1173,7 +1253,7 @@ input[type="search"]::-webkit-search-decoration {
 @keyframes heroPanelSwitch {
   from {
     opacity: 0;
-    transform: translateY(10px) translateZ(0);
+    transform: translateY(6px) translateZ(0);
   }
   to {
     opacity: 1;
@@ -1182,27 +1262,102 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .hero-enter {
-  animation: heroFadeSlide 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFadeSlide 640ms var(--ios-spring) both;
+}
+
+@media (min-width: 768px) {
+  .hero-enter-delayed {
+    animation: heroFadeSlide 660ms var(--ios-spring) 120ms both;
+  }
+}
+
+/* Barra de progresso de leitura ultrafina (CSS Scroll-Driven nativo, 0 JS, 100% GPU) */
+.trd-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-cyan-strong));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes trdReadProgress {
+    from {
+      transform: scaleX(0);
+      opacity: 0.85;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+
+  .trd-scroll-progress {
+    animation: trdReadProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Fluxo discreto no Diagrama Arquitetural SVG (Desktop Only) */
+@media (min-width: 768px) and (hover: hover) {
+  @keyframes archDashFlow {
+    from {
+      stroke-dashoffset: 14;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .arch-flow-dash {
+    animation: archDashFlow 4.2s linear infinite;
+  }
+}
+
+/* Checkmark desenhado e entrada suave da confirmação no Simulador de Escopo */
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.check-draw-stroke {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkDraw 260ms var(--ios-spring) both;
+}
+
+.scope-confirm-enter {
+  animation: heroPanelSwitch 300ms var(--ios-spring) both;
 }
 
 .sla-metric-item {
-  animation: heroFadeSlide 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFadeSlide 640ms var(--ios-spring) both;
 }
 
 .sla-metric-item:nth-child(1) {
-  animation-delay: 80ms;
+  animation-delay: 100ms;
 }
 
 .sla-metric-item:nth-child(2) {
-  animation-delay: 160ms;
+  animation-delay: 190ms;
 }
 
 .sla-metric-item:nth-child(3) {
-  animation-delay: 240ms;
+  animation-delay: 280ms;
 }
 
 .hero-frame-panel {
-  animation: heroPanelSwitch 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroPanelSwitch 360ms var(--ios-spring) both;
 }
 
 /* Scroll Motion Off-Thread: Mobile nasce 100% visível (Zero Blanking), Desktop anima progressivamente */
@@ -1210,7 +1365,6 @@ input[type="search"]::-webkit-search-decoration {
 .method-step-item,
 .portfolio-case-card {
   opacity: 1;
-  transform: none;
   will-change: auto;
 }
 
@@ -1229,16 +1383,24 @@ input[type="search"]::-webkit-search-decoration {
 
 @media (min-width: 768px) {
   .arch-service-card,
-  .method-step-item,
   .portfolio-case-card {
-    transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 580ms var(--ios-spring), transform 580ms var(--ios-spring);
+  }
+
+  .method-step-item {
+    transition:
+      opacity 580ms var(--ios-spring),
+      transform 260ms var(--ios-spring),
+      border-color 220ms ease,
+      background-color 220ms ease,
+      box-shadow 220ms ease;
   }
 
   .arch-service-card.reveal-pending,
   .method-step-item.reveal-pending,
   .portfolio-case-card.reveal-pending {
     opacity: 0;
-    transform: translateY(28px) scale(0.96) translateZ(0);
+    transform: translateY(14px) scale(0.985) translateZ(0);
     will-change: transform, opacity;
   }
 
@@ -1246,16 +1408,19 @@ input[type="search"]::-webkit-search-decoration {
   .method-step-item.is-revealed,
   .portfolio-case-card.is-revealed {
     opacity: 1;
-    transform: translateY(0) scale(1) translateZ(0);
     will-change: auto;
+  }
+
+  .method-step-item.interactive-card.is-revealed:hover {
+    transform: translateY(-2px);
   }
 }
 
 /* Native View Transitions API (Zero flash, 60-120fps smooth cross-fade) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 220ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-duration: 240ms;
+  animation-timing-function: var(--ios-spring);
 }
 
 /* ============================================================
@@ -1311,6 +1476,14 @@ input[type="search"]::-webkit-search-decoration {
   }
   .status-beacon-green::after {
     opacity: 0 !important;
+  }
+  .arch-flow-dash,
+  .check-draw-stroke,
+  .trd-scroll-progress {
+    animation: none !important;
+  }
+  .trd-scroll-progress {
+    display: none !important;
   }
   .emil-press,
   [trdPressMotion],

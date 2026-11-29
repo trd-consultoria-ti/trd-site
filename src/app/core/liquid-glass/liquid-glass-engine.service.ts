@@ -60,15 +60,23 @@ export class LiquidGlassEngineService {
       watchMedia('(prefers-contrast: more)', (v) => this._moreContrast.set(v));
       watchMedia('(max-width: 767px)', () => {});
 
+      let themeSyncRaf = 0;
       const themeObserver = new MutationObserver(() => {
-        this._themeTick.update((n) => n + 1);
-        this.syncAllSurfaces();
+        if (themeSyncRaf) return;
+        themeSyncRaf = requestAnimationFrame(() => {
+          themeSyncRaf = 0;
+          this._themeTick.update((n) => n + 1);
+          this.syncAllSurfaces();
+        });
       });
       themeObserver.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ['data-theme', 'class'],
       });
-      destroyRef.onDestroy(() => themeObserver.disconnect());
+      destroyRef.onDestroy(() => {
+        if (themeSyncRaf) cancelAnimationFrame(themeSyncRaf);
+        themeObserver.disconnect();
+      });
     }
   }
 

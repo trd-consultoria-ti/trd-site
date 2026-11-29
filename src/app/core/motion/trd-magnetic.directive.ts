@@ -41,10 +41,13 @@ export class TrdMagneticDirective implements AfterViewInit {
   private cleanupListeners: (() => void) | null = null;
   private mediaCleanup: (() => void) | null = null;
   private rafId = 0;
-  private centerPageX = 0;
-  private centerPageY = 0;
+  private centerX = 0;
+  private centerY = 0;
   private halfWidth = 1;
   private halfHeight = 1;
+  private useViewportCoords = false;
+  private pendingX = 0;
+  private pendingY = 0;
   private activeHover = false;
 
   constructor() {
@@ -90,22 +93,29 @@ export class TrdMagneticDirective implements AfterViewInit {
       const rect = node.getBoundingClientRect();
       this.halfWidth = Math.max(rect.width / 2, 1);
       this.halfHeight = Math.max(rect.height / 2, 1);
-      this.centerPageX = rect.left + win.scrollX + this.halfWidth;
-      this.centerPageY = rect.top + win.scrollY + this.halfHeight;
+      this.useViewportCoords = this.isInsideFixedOrSticky(node, win);
+      if (this.useViewportCoords) {
+        this.centerX = rect.left + this.halfWidth;
+        this.centerY = rect.top + this.halfHeight;
+      } else {
+        this.centerX = rect.left + win.scrollX + this.halfWidth;
+        this.centerY = rect.top + win.scrollY + this.halfHeight;
+      }
       this.activeHover = true;
     };
 
     const onMove = (event: PointerEvent) => {
       if (!this.activeHover || (event.pointerType && event.pointerType !== 'mouse')) return;
-      const pageX = event.pageX;
-      const pageY = event.pageY;
+      this.pendingX = this.useViewportCoords ? event.clientX : event.pageX;
+      this.pendingY = this.useViewportCoords ? event.clientY : event.pageY;
 
       if (this.rafId) return;
       this.rafId = win.requestAnimationFrame(() => {
         this.rafId = 0;
+        if (!this.activeHover) return;
         const limit = this.maxPull() || 5;
-        const normX = Math.max(-1, Math.min(1, (pageX - this.centerPageX) / this.halfWidth));
-        const normY = Math.max(-1, Math.min(1, (pageY - this.centerPageY) / this.halfHeight));
+        const normX = Math.max(-1, Math.min(1, (this.pendingX - this.centerX) / this.halfWidth));
+        const normY = Math.max(-1, Math.min(1, (this.pendingY - this.centerY) / this.halfHeight));
         const pullX = (normX * limit).toFixed(2);
         const pullY = (normY * (limit * 0.85)).toFixed(2);
 
@@ -150,5 +160,17 @@ export class TrdMagneticDirective implements AfterViewInit {
     const node = this.el.nativeElement;
     node.style.removeProperty('--mag-x');
     node.style.removeProperty('--mag-y');
+  }
+
+  private isInsideFixedOrSticky(node: HTMLElement, win: Window): boolean {
+    let cur: HTMLElement | null = node;
+    while (cur) {
+      const pos = win.getComputedStyle(cur).position;
+      if (pos === 'sticky' || pos === 'fixed') {
+        return true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
   }
 }

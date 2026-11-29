@@ -1,5 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ScopeModuleOption } from '../core/institutional.models';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
@@ -57,7 +64,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                   >
                     @if (isSelected(mod.id)) {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
+                        <polyline class="check-draw-stroke" points="20 6 9 17 4 12"></polyline>
                       </svg>
                     }
                   </span>
@@ -208,12 +215,12 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               <div
                 role="status"
                 aria-live="polite"
-                class="rounded-2xl border border-[var(--status-emerald)] bg-[var(--status-emerald-soft)] p-4"
+                class="scope-confirm-enter rounded-2xl border border-[var(--status-emerald)] bg-[var(--status-emerald-soft)] p-4"
               >
                 <div class="flex items-start gap-3">
                   <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--status-emerald)] text-white" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
+                      <polyline class="check-draw-stroke" points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
                   <div class="flex-1 text-sm">
@@ -252,6 +259,17 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
 })
 export class ScopeSimulatorComponent {
   private readonly doc = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+  private copiedTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.copiedTimer !== null) {
+        clearTimeout(this.copiedTimer);
+        this.copiedTimer = null;
+      }
+    });
+  }
 
   readonly modules: ScopeModuleOption[] = [
     {
@@ -463,7 +481,13 @@ export class ScopeSimulatorComponent {
   copyBriefing(): void {
     this.copyBriefingSilently();
     this.copiedFeedback.set(true);
-    setTimeout(() => this.copiedFeedback.set(false), 3000);
+    if (this.copiedTimer !== null) {
+      clearTimeout(this.copiedTimer);
+    }
+    this.copiedTimer = setTimeout(() => {
+      this.copiedFeedback.set(false);
+      this.copiedTimer = null;
+    }, 3000);
   }
 
   private copyBriefingSilently(): void {

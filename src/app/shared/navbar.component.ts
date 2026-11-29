@@ -1,13 +1,16 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   HostListener,
+  PLATFORM_ID,
   inject,
   signal,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
 import { TrdMagneticDirective, TrdPressMotionDirective } from '../core/motion';
 import { ThemeService } from '../core/theme.service';
@@ -37,7 +40,7 @@ interface NavAnchor {
       class="w-full px-3 sm:px-6"
       style="padding-top: max(0.75rem, env(safe-area-inset-top, 0px));"
     >
-      <header trdLiquidGlass="chrome" class="glass-navbar mx-auto max-w-[1240px] rounded-full">
+      <header trdLiquidGlass="chrome" class="glass-navbar relative z-[55] mx-auto max-w-[1240px] rounded-full">
         <div class="flex items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6">
         <a
           routerLink="/"
@@ -56,7 +59,9 @@ interface NavAnchor {
               [href]="'/#' + item.fragment"
               (click)="navigateToSection($event, item.fragment)"
               trdPressMotion
-              class="inline-flex min-h-[44px] items-center rounded-full px-2.5 text-sm font-medium text-secondary transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.07] xl:px-3.5 xl:text-[0.925rem]"
+              [class.nav-link-active]="activeSection() === item.fragment"
+              [attr.aria-current]="activeSection() === item.fragment ? 'location' : null"
+              class="nav-desktop-link inline-flex min-h-[44px] items-center rounded-full px-2.5 text-sm font-medium text-secondary transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.07] xl:px-3.5 xl:text-[0.925rem]"
             >
               {{ item.label }}
             </a>
@@ -113,19 +118,15 @@ interface NavAnchor {
             (click)="toggleMobileMenu()"
             trdPressMotion
             class="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] bg-slate-900/[0.045] dark:bg-white/[0.07] text-ink lg:hidden"
-            [attr.aria-expanded]="mobileOpen()"
+            [attr.aria-expanded]="mobileOpen() && !mobileClosing()"
             aria-controls="mobile-glass-drawer"
-            [attr.aria-label]="mobileOpen() ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
+            [attr.aria-label]="mobileOpen() && !mobileClosing() ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
           >
-            @if (mobileOpen()) {
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <path d="M18 6L6 18M6 6l12 12"></path>
-              </svg>
-            } @else {
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16"></path>
-              </svg>
-            }
+            <span class="hamburger-icon" [class.is-open]="mobileOpen() && !mobileClosing()" aria-hidden="true">
+              <span class="hamburger-line hamburger-line-top"></span>
+              <span class="hamburger-line hamburger-line-mid"></span>
+              <span class="hamburger-line hamburger-line-bot"></span>
+            </span>
           </button>
         </div>
         </div>
@@ -134,6 +135,7 @@ interface NavAnchor {
       @if (mobileOpen()) {
         <div
           class="mobile-nav-scrim lg:hidden"
+          [class.is-closing]="mobileClosing()"
           (click)="closeMobileMenu()"
           aria-hidden="true"
         ></div>
@@ -141,6 +143,7 @@ interface NavAnchor {
           id="mobile-glass-drawer"
           trdLiquidGlass="overlay"
           class="mobile-glass-drawer px-5 pb-6 pt-4 lg:hidden"
+          [class.is-closing]="mobileClosing()"
           role="region"
           aria-label="Menu móvel institucional"
         >
@@ -180,17 +183,23 @@ interface NavAnchor {
     </div>
   `,
 })
-export class NavbarComponent {
+export class NavbarComponent implements AfterViewInit {
   readonly themeService = inject(ThemeService);
   private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly mobileOpen = signal(false);
+  readonly mobileClosing = signal(false);
+  readonly activeSection = signal<string | null>(null);
 
   // Blindagem contra reentrância de toque no drawer
   private isToggling = false;
   private toggleTimer: ReturnType<typeof setTimeout> | null = null;
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
+  private spyObserver: IntersectionObserver | null = null;
+  private desktopMqCleanup: (() => void) | null = null;
 
   readonly navItems: NavAnchor[] = [
     { label: 'Benefícios', fragment: 'beneficios' },
@@ -201,18 +210,123 @@ export class NavbarComponent {
   ];
 
   constructor() {
+    const routerSub = this.router.events
+      .pipe(filter((ev): ev is NavigationEnd => ev instanceof NavigationEnd))
+      .subscribe(() => {
+        if (this.router.url === '/' || this.router.url.startsWith('/#')) {
+          setTimeout(() => this.setupScrollspy(), 60);
+        } else {
+          this.teardownScrollspy();
+          this.activeSection.set(null);
+        }
+      });
+
     this.destroyRef.onDestroy(() => {
-      if (this.toggleTimer !== null) {
-        clearTimeout(this.toggleTimer);
-        this.toggleTimer = null;
-      }
+      routerSub.unsubscribe();
+      this.clearDrawerTimers();
+      this.teardownScrollspy();
+      this.desktopMqCleanup?.();
+      this.desktopMqCleanup = null;
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const win = this.doc.defaultView;
+    if (!win || typeof win.matchMedia !== 'function') return;
+
+    const desktopMq = win.matchMedia('(min-width: 1024px)');
+    const onDesktopChange = () => {
+      if (desktopMq.matches) {
+        this.closeMobileMenu(true);
+        this.setupScrollspy();
+      } else {
+        this.teardownScrollspy();
+        this.activeSection.set(null);
+      }
+    };
+
+    onDesktopChange();
+    desktopMq.addEventListener('change', onDesktopChange);
+    this.desktopMqCleanup = () => desktopMq.removeEventListener('change', onDesktopChange);
+  }
+
+  private setupScrollspy(): void {
+    this.teardownScrollspy();
+    const win = this.doc.defaultView;
+    if (!win || typeof IntersectionObserver === 'undefined') return;
+    if (!win.matchMedia('(min-width: 1024px)').matches) return;
+    if (!(this.router.url === '/' || this.router.url.startsWith('/#'))) return;
+
+    const sections = this.navItems
+      .map((item) => this.doc.getElementById(item.fragment))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const visibleRatios = new Map<string, number>();
+    this.spyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            visibleRatios.set(id, entry.intersectionRatio);
+          } else {
+            visibleRatios.delete(id);
+          }
+        }
+        if (visibleRatios.size === 0) {
+          if (win.scrollY < 260) {
+            this.activeSection.set(null);
+          }
+          return;
+        }
+        let bestId: string | null = null;
+        let bestRatio = -1;
+        for (const [id, ratio] of visibleRatios.entries()) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+        this.activeSection.set(bestId);
+      },
+      {
+        root: null,
+        rootMargin: '-22% 0px -55% 0px',
+        threshold: [0, 0.15, 0.35, 0.6],
+      }
+    );
+
+    sections.forEach((sec) => this.spyObserver?.observe(sec));
+  }
+
+  private teardownScrollspy(): void {
+    this.spyObserver?.disconnect();
+    this.spyObserver = null;
+  }
+
+  private clearDrawerTimers(): void {
+    if (this.toggleTimer !== null) {
+      clearTimeout(this.toggleTimer);
+      this.toggleTimer = null;
+    }
+    if (this.closeTimer !== null) {
+      clearTimeout(this.closeTimer);
+      this.closeTimer = null;
+    }
+    this.isToggling = false;
   }
 
   toggleMobileMenu(): void {
     if (this.isToggling) return;
+    if (this.mobileOpen() && !this.mobileClosing()) {
+      this.closeMobileMenu();
+      return;
+    }
+    this.clearDrawerTimers();
     this.isToggling = true;
-    this.mobileOpen.update((open) => !open);
+    this.mobileClosing.set(false);
+    this.mobileOpen.set(true);
 
     this.toggleTimer = setTimeout(() => {
       this.isToggling = false;
@@ -220,8 +334,25 @@ export class NavbarComponent {
     }, 280);
   }
 
-  closeMobileMenu(): void {
-    this.mobileOpen.set(false);
+  closeMobileMenu(immediate = false): void {
+    this.clearDrawerTimers();
+    if (!this.mobileOpen()) return;
+
+    const prefersReduced =
+      this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+
+    if (immediate || prefersReduced) {
+      this.mobileClosing.set(false);
+      this.mobileOpen.set(false);
+      return;
+    }
+
+    this.mobileClosing.set(true);
+    this.closeTimer = setTimeout(() => {
+      this.mobileClosing.set(false);
+      this.mobileOpen.set(false);
+      this.closeTimer = null;
+    }, 180);
   }
 
   @HostListener('document:keydown.escape')
@@ -238,16 +369,17 @@ export class NavbarComponent {
   }
 
   handleHomeClick(event: MouseEvent): void {
-    this.closeMobileMenu();
+    this.closeMobileMenu(true);
     if (this.router.url === '/' || this.router.url.startsWith('/#')) {
       event.preventDefault();
+      this.activeSection.set(null);
       this.doc.defaultView?.scrollTo({ top: 0, behavior: this.getScrollBehavior() });
     }
   }
 
   navigateToSection(event: MouseEvent, fragment: string): void {
     event.preventDefault();
-    this.closeMobileMenu();
+    this.closeMobileMenu(true);
 
     const scrollTarget = () => {
       const el = this.doc.getElementById(fragment);
@@ -260,7 +392,7 @@ export class NavbarComponent {
       scrollTarget();
     } else {
       void this.router.navigate(['/'], { fragment }).then(() => {
-        setTimeout(scrollTarget, 80);
+        setTimeout(scrollTarget, 240);
       });
     }
   }

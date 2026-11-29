@@ -11,6 +11,7 @@ import { NavbarComponent } from './shared/navbar.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+    <div class="trd-scroll-progress" aria-hidden="true"></div>
     <div class="trd-ambient-backdrop" aria-hidden="true"></div>
     <div class="relative z-[1] flex min-h-[100dvh] w-full flex-col">
       <app-navbar />

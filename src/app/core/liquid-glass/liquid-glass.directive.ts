@@ -21,6 +21,7 @@ export class TrdLiquidGlassDirective implements AfterViewInit {
 
   private unregister: (() => void) | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private resizeTimer: ReturnType<typeof setTimeout> | null = null;
   private resizeRaf = 0;
   private mobileMq: MediaQueryList | null = null;
   private initialized = false;
@@ -69,17 +70,31 @@ export class TrdLiquidGlassDirective implements AfterViewInit {
 
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => {
-        if (this.resizeRaf) cancelAnimationFrame(this.resizeRaf);
-        this.resizeRaf = requestAnimationFrame(() => {
+        if (this.resizeTimer !== null) {
+          clearTimeout(this.resizeTimer);
+        }
+        if (this.resizeRaf) {
+          cancelAnimationFrame(this.resizeRaf);
           this.resizeRaf = 0;
-          this.engine.refitSurface(node);
-        });
+        }
+        // Debounce de 180ms para não competir com microinterações de 180-220ms na Main Thread
+        this.resizeTimer = setTimeout(() => {
+          this.resizeTimer = null;
+          this.resizeRaf = requestAnimationFrame(() => {
+            this.resizeRaf = 0;
+            this.engine.refitSurface(node);
+          });
+        }, 180);
       });
       this.resizeObserver.observe(node);
     }
   }
 
   private disconnectSurface(): void {
+    if (this.resizeTimer !== null) {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = null;
+    }
     if (this.resizeRaf) {
       cancelAnimationFrame(this.resizeRaf);
       this.resizeRaf = 0;

@@ -27,13 +27,13 @@ import {
   },
 })
 export class TrdPressMotionDirective {
-  readonly pressScale = input<number, number | string | ''>(0.94, {
+  readonly pressScale = input<number, number | string | ''>(0.975, {
     alias: 'trdPressMotion',
     transform: (val) => {
       if (typeof val === 'number') return val;
-      if (val === '' || val === null || val === undefined) return 0.94;
+      if (val === '' || val === null || val === undefined) return 0.975;
       const parsed = parseFloat(val);
-      return isNaN(parsed) ? 0.94 : parsed;
+      return isNaN(parsed) ? 0.975 : parsed;
     },
   });
 
@@ -68,7 +68,7 @@ export class TrdPressMotionDirective {
     this.renderer.setStyle(
       node,
       'transform',
-      `translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(${this.pressScale() || 0.94})`
+      `translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(${this.pressScale() || 0.975})`
     );
     this.isPressed = true;
   }
@@ -90,9 +90,9 @@ export class TrdPressMotionDirective {
     this.clearTimer();
     this.willChangeTimer = setTimeout(() => {
       this.renderer.removeStyle(node, 'transform');
-      this.renderer.setStyle(node, 'will-change', 'auto');
+      this.renderer.removeStyle(node, 'will-change');
       this.willChangeTimer = null;
-    }, 200);
+    }, 240);
   }
 
   private clearTimer(): void {
