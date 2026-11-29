@@ -137,10 +137,6 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
             <a routerLink="/privacidade" class="inline-flex min-h-[44px] items-center font-medium text-secondary hover:text-ink">
               Política de Privacidade
             </a>
-            <span class="inline-flex items-center gap-2 text-secondary">
-              <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-              Suporte em contrato <span class="metric-mono font-semibold text-ink">Urgência &lt; 2h</span>
-            </span>
           </div>
         </div>
       </div>
