@@ -31,24 +31,13 @@ import { ThemeService } from '../core/theme.service';
   template: `
     <section id="experiencia" class="py-16 sm:py-20">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div class="max-w-2xl">
-            <h2 class="text-2xl font-bold text-ink sm:text-4xl">
-              Experiência comprovada em ecossistemas regulados e plataformas próprias
-            </h2>
-            <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-              Bagagem técnica consolidada em órgãos de Estado, mercado de capitais, bureaus de crédito de alta concorrência e softwares sob medida em produção.
-            </p>
-          </div>
-          <a
-            href="https://www.linkedin.com/in/thiagorduarte/"
-            target="_blank"
-            rel="noopener"
-            trdPressMotion
-            class="btn-glass-pill self-start lg:self-auto"
-          >
-            Ver trajetória no LinkedIn
-          </a>
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold text-ink sm:text-4xl">
+            Experiência comprovada em ecossistemas regulados e plataformas próprias
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
+            Bagagem técnica consolidada em órgãos de Estado, mercado de capitais, bureaus de crédito de alta concorrência e softwares sob medida em produção.
+          </p>
         </div>
 
         <!-- Real Institutional Trajectory Logos on Transparent Glass (Reserva estrita de layout para CLS = 0) -->
