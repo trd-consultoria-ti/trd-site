@@ -71,10 +71,10 @@ interface NavAnchor {
         <div class="flex items-center gap-2 sm:gap-2.5">
           <span
             class="hidden items-center gap-2 rounded-full border border-[var(--glass-border)] bg-slate-900/[0.035] px-3 py-1.5 text-xs font-medium text-secondary dark:bg-white/[0.05] md:inline-flex"
-            title="Acordo de nível de serviço com disponibilidade assistida de 99.9% Uptime"
+            title="Agenda aberta para diagnóstico inicial gratuito sob sigilo (NDA)"
           >
             <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-            <span class="metric-mono font-semibold text-ink">99.9% Uptime</span>
+            <span class="font-semibold text-ink">Agenda aberta</span>
           </span>
 
           <button
@@ -148,10 +148,10 @@ interface NavAnchor {
           aria-label="Menu móvel institucional"
         >
           <div class="mb-3 flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-slate-900/[0.03] px-3.5 py-2 text-xs text-secondary dark:bg-white/[0.04]">
-            <span class="font-medium">Confiabilidade assistida</span>
+            <span class="font-medium">Diagnóstico inicial</span>
             <span class="inline-flex items-center gap-2 font-semibold text-ink">
               <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-              <span class="metric-mono">99.9% Uptime</span>
+              <span>Agenda aberta</span>
             </span>
           </div>
           <nav class="flex flex-col gap-2">

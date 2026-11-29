@@ -137,7 +137,7 @@ import { TrdLogoComponent } from './trd-logo.component';
             </a>
             <span class="inline-flex items-center gap-2 text-secondary">
               <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-              Disponibilidade assistida <span class="metric-mono font-semibold text-ink">99.9% Uptime</span>
+              Suporte em contrato <span class="metric-mono font-semibold text-ink">Urgência &lt; 2h</span>
             </span>
           </div>
         </div>
