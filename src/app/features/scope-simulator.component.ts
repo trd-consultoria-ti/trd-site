@@ -1,25 +1,39 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ScopeModuleOption } from '../core/institutional.models';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
 import { TrdMagneticDirective, TrdPressMotionDirective } from '../core/motion';
+import { WhatsAppIconComponent } from '../shared/whatsapp-icon.component';
 
 type OperationalContext = 'expansao' | 'regulado' | 'legado';
 
 @Component({
   selector: 'app-scope-simulator',
   standalone: true,
-  imports: [FormsModule, TrdLiquidGlassDirective, TrdPressMotionDirective, TrdMagneticDirective],
+  imports: [
+    FormsModule,
+    TrdLiquidGlassDirective,
+    TrdPressMotionDirective,
+    TrdMagneticDirective,
+    WhatsAppIconComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div trdLiquidGlass="overlay" class="glass-panel-strong p-6 sm:p-9">
+    <div trdLiquidGlass="card" class="glass-panel-strong p-6 sm:p-9">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <!-- Left column: Interactive Module & Context Builder -->
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-xl font-semibold text-ink sm:text-2xl">
-              Selecione as frentes da sua operação
+              Quais áreas da sua empresa você quer organizar?
             </h3>
             <span class="glass-chip px-3.5 py-1.5 text-xs font-semibold text-ink">
               <span class="metric-mono">{{ selectedIds().length }}</span>
@@ -27,7 +41,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </span>
           </div>
           <p class="mt-2 text-[0.95rem] text-secondary">
-            Combine os módulos necessários para visualizar a arquitetura recomendada, os ganhos operacionais diretos e gerar o briefing técnico estruturado.
+            Marque os módulos que fazem sentido para a sua rotina para visualizar os ganhos diretos e gerar o resumo pronto para conversar com o arquiteto responsável.
           </p>
 
           <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Frentes operacionais do sistema">
@@ -57,7 +71,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                   >
                     @if (isSelected(mod.id)) {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
+                        <polyline class="check-draw-stroke" points="20 6 9 17 4 12"></polyline>
                       </svg>
                     }
                   </span>
@@ -125,28 +139,16 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             [class.scope-summary-slide-b]="summarySlide().active && summarySlide().alt"
           >
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-ink">Síntese arquitetural recomendada</span>
+              <span class="text-sm font-semibold text-ink">O que sua empresa ganha</span>
               <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
                 <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
-                Código 100% próprio
+                Sistema 100% seu
               </span>
             </div>
 
-            <!-- Recommended Stack Pills -->
+            <!-- Operational Gains FIRST (80% Business Value) -->
             <div class="mt-4">
-              <span class="text-xs font-medium text-muted">Stack tecnológica sugerida</span>
-              <div class="mt-2 flex flex-wrap gap-2">
-                @for (tech of recommendedStack(); track tech) {
-                  <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3 py-1 text-xs font-semibold text-ink">
-                    {{ tech }}
-                  </span>
-                }
-              </div>
-            </div>
-
-            <!-- Operational Gains -->
-            <div class="mt-5">
-              <span class="text-xs font-medium text-muted">Ganhos operacionais diretos</span>
+              <span class="text-xs font-medium text-muted">Resultados práticos na operação</span>
               <ul class="mt-2.5 space-y-2.5">
                 @for (gain of operationalGains(); track gain) {
                   <li class="flex items-start gap-2.5 text-sm leading-snug text-secondary">
@@ -162,10 +164,22 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             <!-- Structured Technical Briefing Preview -->
             <div class="mt-5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink">Prévia do briefing técnico</span>
-                <span class="text-xs text-muted">Pronto para envio sob sigilo NDA</span>
+                <span class="text-xs font-semibold text-ink">Resumo pronto para envio</span>
+                <span class="text-xs text-muted">Atendimento sob sigilo (NDA)</span>
               </div>
               <pre class="metric-mono mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
+            </div>
+
+            <!-- Recommended Stack Pills (20% Technical Credibility in Background) -->
+            <div class="mt-4">
+              <span class="text-xs font-medium text-muted">Base tecnológica prevista (para validação do seu TI)</span>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                @for (tech of recommendedStack(); track tech) {
+                  <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-2.5 py-0.5 text-[0.7rem] font-medium text-secondary">
+                    {{ tech }}
+                  </span>
+                }
+              </div>
             </div>
           </div>
 
@@ -184,9 +198,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 (click)="dispatchBriefing('whatsapp')"
                 class="btn-primary-pill w-full whitespace-nowrap sm:flex-1 lg:w-full"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
+                <trd-whatsapp-icon [size]="18" />
                 Enviar no WhatsApp
               </button>
 
@@ -208,12 +220,12 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               <div
                 role="status"
                 aria-live="polite"
-                class="rounded-2xl border border-[var(--status-emerald)] bg-[var(--status-emerald-soft)] p-4"
+                class="scope-confirm-enter rounded-2xl border border-[var(--status-emerald)] bg-[var(--status-emerald-soft)] p-4"
               >
                 <div class="flex items-start gap-3">
                   <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--status-emerald)] text-white" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
+                      <polyline class="check-draw-stroke" points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </span>
                   <div class="flex-1 text-sm">
@@ -228,16 +240,19 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                         [href]="channel === 'whatsapp' ? whatsappHref() : mailtoHref()"
                         [attr.target]="channel === 'whatsapp' ? '_blank' : null"
                         [attr.rel]="channel === 'whatsapp' ? 'noopener' : null"
-                        class="inline-flex min-h-[44px] items-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 text-xs font-semibold text-ink"
+                        class="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 text-xs font-semibold text-ink"
                       >
-                        {{ channel === 'whatsapp' ? 'Abrir conversa direta no WhatsApp' : 'Abrir cliente de e-mail padrão' }}
+                        @if (channel === 'whatsapp') {
+                          <trd-whatsapp-icon [size]="15" />
+                        }
+                        {{ channel === 'whatsapp' ? 'Abrir WhatsApp' : 'Abrir e-mail' }}
                       </a>
                       <button
                         type="button"
                         (click)="copyBriefing()"
-                        class="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-semibold text-ink underline"
+                        class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold text-ink underline"
                       >
-                        {{ copiedFeedback() ? 'Resumo copiado para a área de transferência' : 'Copiar texto do briefing' }}
+                        {{ copiedFeedback() ? 'Briefing copiado!' : 'Copiar briefing' }}
                       </button>
                     </div>
                   </div>
@@ -252,6 +267,17 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
 })
 export class ScopeSimulatorComponent {
   private readonly doc = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+  private copiedTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.copiedTimer !== null) {
+        clearTimeout(this.copiedTimer);
+        this.copiedTimer = null;
+      }
+    });
+  }
 
   readonly modules: ScopeModuleOption[] = [
     {
@@ -309,17 +335,17 @@ export class ScopeSimulatorComponent {
   readonly contexts: { id: OperationalContext; label: string; summary: string }[] = [
     {
       id: 'expansao',
-      label: 'Operação em expansão',
+      label: 'Em expansão',
       summary: 'Substituição de planilhas e ferramentas fragmentadas por plataforma própria escalável.',
     },
     {
       id: 'regulado',
-      label: 'Ambiente regulado ou multi-unidade',
+      label: 'Ambiente regulado',
       summary: 'Exigência de trilha de auditoria imutável, segregação de perfis e governança estrita LGPD.',
     },
     {
       id: 'legado',
-      label: 'Estabilização de legado crítico',
+      label: 'Sistema legado',
       summary: 'Sistema vital em produção demandando diagnóstico SQL, documentação e SLA contratual.',
     },
   ];
@@ -334,9 +360,12 @@ export class ScopeSimulatorComponent {
   readonly poppedModule = signal<{ id: string; alt: boolean } | null>(null);
   readonly summarySlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
 
-  readonly selectedModules = computed(() =>
-    this.modules.filter((m) => this.selectedIds().includes(m.id))
-  );
+  readonly selectedIdSet = computed(() => new Set(this.selectedIds()));
+
+  readonly selectedModules = computed(() => {
+    const set = this.selectedIdSet();
+    return this.modules.filter((m) => set.has(m.id));
+  });
 
   readonly recommendedStack = computed(() => {
     const set = new Set<string>();
@@ -346,7 +375,7 @@ export class ScopeSimulatorComponent {
       }
     }
     if (this.context() === 'regulado') {
-      set.add('Hibernate Envers (Auditoria LGPD)');
+      set.add('Auditoria completa LGPD');
     }
     return Array.from(set);
   });
@@ -398,7 +427,7 @@ export class ScopeSimulatorComponent {
   });
 
   isSelected(id: string): boolean {
-    return this.selectedIds().includes(id);
+    return this.selectedIdSet().has(id);
   }
 
   isPopping(id: string, alt: boolean): boolean {
@@ -463,7 +492,13 @@ export class ScopeSimulatorComponent {
   copyBriefing(): void {
     this.copyBriefingSilently();
     this.copiedFeedback.set(true);
-    setTimeout(() => this.copiedFeedback.set(false), 3000);
+    if (this.copiedTimer !== null) {
+      clearTimeout(this.copiedTimer);
+    }
+    this.copiedTimer = setTimeout(() => {
+      this.copiedFeedback.set(false);
+      this.copiedTimer = null;
+    }, 3000);
   }
 
   private copyBriefingSilently(): void {

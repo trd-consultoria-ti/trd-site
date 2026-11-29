@@ -32,6 +32,8 @@ export class TrdSpotlightCardDirective implements AfterViewInit {
   private rafId = 0;
   private originPageX = 0;
   private originPageY = 0;
+  private pendingPageX = 0;
+  private pendingPageY = 0;
   private hasOrigin = false;
 
   constructor() {
@@ -82,14 +84,15 @@ export class TrdSpotlightCardDirective implements AfterViewInit {
 
     const onMove = (event: PointerEvent) => {
       if (!this.hasOrigin || (event.pointerType && event.pointerType !== 'mouse')) return;
-      const pageX = event.pageX;
-      const pageY = event.pageY;
+      this.pendingPageX = event.pageX;
+      this.pendingPageY = event.pageY;
 
       if (this.rafId) return;
       this.rafId = win.requestAnimationFrame(() => {
         this.rafId = 0;
-        const localX = Math.round(pageX - this.originPageX);
-        const localY = Math.round(pageY - this.originPageY);
+        if (!this.hasOrigin) return;
+        const localX = Math.round(this.pendingPageX - this.originPageX);
+        const localY = Math.round(this.pendingPageY - this.originPageY);
         node.style.setProperty('--mouse-x', `${localX}px`);
         node.style.setProperty('--mouse-y', `${localY}px`);
       });
@@ -108,11 +111,13 @@ export class TrdSpotlightCardDirective implements AfterViewInit {
     node.addEventListener('pointerenter', onEnter, { passive: true });
     node.addEventListener('pointermove', onMove, { passive: true });
     node.addEventListener('pointerleave', onLeave, { passive: true });
+    node.addEventListener('pointercancel', onLeave, { passive: true });
 
     this.cleanupListeners = () => {
       node.removeEventListener('pointerenter', onEnter);
       node.removeEventListener('pointermove', onMove);
       node.removeEventListener('pointerleave', onLeave);
+      node.removeEventListener('pointercancel', onLeave);
     };
   }
 

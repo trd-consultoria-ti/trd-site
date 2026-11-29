@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
+import { TrdPressMotionDirective } from '../core/motion';
 
 @Component({
   selector: 'app-privacy',
   standalone: true,
-  imports: [RouterLink, TrdLiquidGlassDirective],
+  imports: [RouterLink, TrdLiquidGlassDirective, TrdPressMotionDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="py-12 sm:py-16">
@@ -14,8 +15,8 @@ import { TrdLiquidGlassDirective } from '../core/liquid-glass';
           <span class="glass-chip px-4 py-1.5 text-xs font-semibold text-[var(--accent-cyan)]">
             Lei Federal nº 13.709/2018 (LGPD)
           </span>
-          <a routerLink="/" class="btn-glass-pill">
-            Voltar para a página inicial
+          <a routerLink="/" trdPressMotion class="btn-glass-pill">
+            Voltar ao início
           </a>
         </div>
 

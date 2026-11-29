@@ -38,6 +38,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (
+    url.hostname === 'localhost' ||
+    url.hostname === '127.0.0.1' ||
+    url.pathname.startsWith('/@vite') ||
+    url.pathname.startsWith('/@fs')
+  ) {
+    return;
+  }
 
   // HTML navigations: Network-First so deploys are always fresh online, with offline fallback to cached shell
   if (request.mode === 'navigate') {
