@@ -14,11 +14,18 @@ import { TrdPressMotionDirective } from './core/motion';
 import { ThemeService } from './core/theme.service';
 import { FooterComponent } from './shared/footer.component';
 import { NavbarComponent } from './shared/navbar.component';
+import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent, FooterComponent, TrdPressMotionDirective],
+  imports: [
+    RouterOutlet,
+    NavbarComponent,
+    FooterComponent,
+    TrdPressMotionDirective,
+    WhatsAppIconComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
@@ -44,12 +51,7 @@ import { NavbarComponent } from './shared/navbar.component';
       aria-label="Falar com a TRD Consultoria no WhatsApp"
       class="trd-whatsapp-fab"
     >
-      <span class="relative inline-flex shrink-0 items-center justify-center" aria-hidden="true">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#059669] bg-[#4ade80]"></span>
-      </span>
+      <trd-whatsapp-icon [size]="21" />
       <span class="hidden text-sm font-semibold tracking-[-0.01em] sm:inline">WhatsApp</span>
     </a>
   `,

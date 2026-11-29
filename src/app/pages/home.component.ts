@@ -28,6 +28,7 @@ import {
 } from '../core/motion';
 import { ThemeService } from '../core/theme.service';
 import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
+import { WhatsAppIconComponent } from '../shared/whatsapp-icon.component';
 
 type HeroFrameView = 'hub' | 'sla';
 
@@ -42,6 +43,7 @@ type HeroFrameView = 'hub' | 'sla';
     TrdMagneticDirective,
     TrdSpotlightCardDirective,
     TrdOdometerComponent,
+    WhatsAppIconComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -1210,6 +1212,7 @@ type HeroFrameView = 'hub' | 'sla';
                 trdMagnetic
                 class="btn-primary-pill w-full sm:w-auto"
               >
+                <trd-whatsapp-icon [size]="18" />
                 Falar no WhatsApp agora
               </a>
               <a

@@ -2,11 +2,12 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TrdLogoComponent } from './trd-logo.component';
+import { WhatsAppIconComponent } from './whatsapp-icon.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, TrdLogoComponent],
+  imports: [RouterLink, TrdLogoComponent, WhatsAppIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer
@@ -104,8 +105,9 @@ import { TrdLogoComponent } from './trd-logo.component';
                     href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20vim%20pelo%20site%20institucional%20da%20TRD%20Consultoria%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20t%C3%A9cnico."
                     target="_blank"
                     rel="noopener"
-                    class="inline-flex min-h-[44px] items-center font-semibold text-[var(--accent-cyan)] hover:underline"
+                    class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[var(--accent-cyan)] hover:underline"
                   >
+                    <trd-whatsapp-icon [size]="16" />
                     <span class="metric-mono">(61) 99952-6374</span>
                   </a>
                 </dd>
