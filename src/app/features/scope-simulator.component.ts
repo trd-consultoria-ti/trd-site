@@ -26,7 +26,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-xl font-semibold text-ink sm:text-2xl">
-              Selecione as frentes da sua operação
+              Quais áreas da sua empresa você quer organizar?
             </h3>
             <span class="glass-chip px-3.5 py-1.5 text-xs font-semibold text-ink">
               <span class="metric-mono">{{ selectedIds().length }}</span>
@@ -34,7 +34,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </span>
           </div>
           <p class="mt-2 text-[0.95rem] text-secondary">
-            Combine os módulos necessários para visualizar a arquitetura recomendada, os ganhos operacionais diretos e gerar o briefing técnico estruturado.
+            Marque os módulos que fazem sentido para a sua rotina para visualizar os ganhos diretos e gerar o resumo pronto para conversar com o arquiteto responsável.
           </p>
 
           <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Frentes operacionais do sistema">
@@ -132,28 +132,16 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             [class.scope-summary-slide-b]="summarySlide().active && summarySlide().alt"
           >
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-ink">Síntese arquitetural recomendada</span>
+              <span class="text-sm font-semibold text-ink">O que sua empresa ganha</span>
               <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
                 <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
-                Código 100% próprio
+                Sistema 100% seu
               </span>
             </div>
 
-            <!-- Recommended Stack Pills -->
+            <!-- Operational Gains FIRST (80% Business Value) -->
             <div class="mt-4">
-              <span class="text-xs font-medium text-muted">Stack tecnológica sugerida</span>
-              <div class="mt-2 flex flex-wrap gap-2">
-                @for (tech of recommendedStack(); track tech) {
-                  <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3 py-1 text-xs font-semibold text-ink">
-                    {{ tech }}
-                  </span>
-                }
-              </div>
-            </div>
-
-            <!-- Operational Gains -->
-            <div class="mt-5">
-              <span class="text-xs font-medium text-muted">Ganhos operacionais diretos</span>
+              <span class="text-xs font-medium text-muted">Resultados práticos na operação</span>
               <ul class="mt-2.5 space-y-2.5">
                 @for (gain of operationalGains(); track gain) {
                   <li class="flex items-start gap-2.5 text-sm leading-snug text-secondary">
@@ -169,10 +157,22 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             <!-- Structured Technical Briefing Preview -->
             <div class="mt-5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink">Prévia do briefing técnico</span>
-                <span class="text-xs text-muted">Pronto para envio sob sigilo NDA</span>
+                <span class="text-xs font-semibold text-ink">Resumo pronto para envio</span>
+                <span class="text-xs text-muted">Atendimento sob sigilo (NDA)</span>
               </div>
               <pre class="metric-mono mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
+            </div>
+
+            <!-- Recommended Stack Pills (20% Technical Credibility in Background) -->
+            <div class="mt-4">
+              <span class="text-xs font-medium text-muted">Base tecnológica prevista (para validação do seu TI)</span>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                @for (tech of recommendedStack(); track tech) {
+                  <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-2.5 py-0.5 text-[0.7rem] font-medium text-secondary">
+                    {{ tech }}
+                  </span>
+                }
+              </div>
             </div>
           </div>
 
@@ -194,7 +194,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
-                Enviar no WhatsApp
+                Enviar projeto no WhatsApp
               </button>
 
               <button
@@ -364,7 +364,7 @@ export class ScopeSimulatorComponent {
       }
     }
     if (this.context() === 'regulado') {
-      set.add('Hibernate Envers (Auditoria LGPD)');
+      set.add('Auditoria completa LGPD');
     }
     return Array.from(set);
   });

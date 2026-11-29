@@ -53,15 +53,15 @@ type HeroFrameView = 'hub' | 'sla';
           <div class="hero-enter lg:col-span-6">
             <div class="glass-chip inline-flex items-center gap-2.5 px-4 py-1.5 text-xs font-semibold text-ink">
               <span class="h-2 w-2 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
-              <span>Engenharia sênior em Brasília com atuação nacional</span>
+              <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
             </div>
 
             <h1 class="mt-5 text-[2.15rem] font-bold tracking-[-0.03em] text-ink sm:text-[2.85rem] lg:text-[3.15rem]">
-              Sistemas corporativos sob medida e sustentação de missão crítica
+              Seu sistema próprio, feito para a sua operação — sem pagar licença por usuário
             </h1>
 
             <p class="mt-5 max-w-xl text-base leading-relaxed text-secondary sm:text-[1.0625rem]">
-              Desenvolvemos plataformas próprias sem licenças por usuário e assumimos a confiabilidade de aplicações reguladas com acordo de nível de serviço em contrato e propriedade intelectual transferida integralmente à sua empresa.
+              Substituímos planilhas frágeis e softwares engessados por plataformas 100% suas — ou assumimos a estabilidade do sistema que você já usa, com resposta garantida em contrato e propriedade intelectual integral.
             </p>
 
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -72,7 +72,7 @@ type HeroFrameView = 'hub' | 'sla';
                 trdMagnetic
                 class="btn-primary-pill w-full sm:w-auto"
               >
-                Mapear meu sistema
+                Montar meu projeto
               </a>
               <a
                 href="#experiencia"
@@ -80,25 +80,25 @@ type HeroFrameView = 'hub' | 'sla';
                 trdPressMotion
                 class="btn-glass-pill w-full sm:w-auto"
               >
-                Conhecer casos reais
+                Ver resultados reais
               </a>
             </div>
 
             <dl class="mt-9 grid grid-cols-3 gap-4 border-t border-[var(--glass-outline)] pt-6">
               <div class="sla-metric-item">
-                <dt class="text-xs font-medium text-muted">Resposta crítica P1</dt>
+                <dt class="text-xs font-medium text-muted">Resposta em urgências</dt>
                 <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
                   <trd-odometer value="< 2h" [eager]="true" />
                 </dd>
               </div>
               <div class="sla-metric-item">
-                <dt class="text-xs font-medium text-muted">Titularidade do código</dt>
+                <dt class="text-xs font-medium text-muted">Sistema no seu nome</dt>
                 <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
                   <trd-odometer value="100%" [eager]="true" />
                 </dd>
               </div>
               <div class="sla-metric-item">
-                <dt class="text-xs font-medium text-muted">Disponibilidade alvo</dt>
+                <dt class="text-xs font-medium text-muted">Operação disponível</dt>
                 <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
                   <trd-odometer value="99.9%" [eager]="true" />
                 </dd>
@@ -133,7 +133,7 @@ type HeroFrameView = 'hub' | 'sla';
                     (click)="setHeroView('hub')"
                     class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
                   >
-                    Hub Operacional Sob Medida
+                    Sistema Próprio Sob Medida
                   </button>
                   <button
                     type="button"
@@ -144,22 +144,22 @@ type HeroFrameView = 'hub' | 'sla';
                     (click)="setHeroView('sla')"
                     class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
                   >
-                    Painel de Confiabilidade e SLA
+                    Resgate e Suporte (SLA)
                   </button>
                 </div>
               </div>
 
               @if (heroView() === 'hub') {
                 <!-- View 1: Custom Operational Hub -->
-                <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Hub Operacional Sob Medida">
+                <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Sistema Próprio Sob Medida">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 class="text-base font-semibold text-ink">Esteira Corporativa Unificada</h2>
-                      <p class="text-xs text-muted">Usuários internos ilimitados e banco PostgreSQL dedicado</p>
+                      <h2 class="text-base font-semibold text-ink">Operação Centralizada sem Custo por Usuário</h2>
+                      <p class="text-xs text-muted">Vendas, campo e diretoria no mesmo sistema, com base exclusiva</p>
                     </div>
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
                       <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
-                      Código 100% próprio
+                      100% seu
                     </span>
                   </div>
 
@@ -225,51 +225,53 @@ type HeroFrameView = 'hub' | 'sla';
                 </div>
               } @else {
                 <!-- View 2: Reliability & SLA Telemetry -->
-                <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Painel de Confiabilidade e SLA">
+                <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Resgate e Suporte (SLA)">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 class="text-base font-semibold text-ink">Observabilidade e Sustentação N3</h2>
-                      <p class="text-xs text-muted">Monitoramento preventivo, tuning SQL e resposta contratual</p>
+                      <h2 class="text-base font-semibold text-ink">Estabilidade e Resgate de Sistemas Atuais</h2>
+                      <p class="text-xs text-muted">Aceleramos sistemas lentos, eliminamos quedas e assumimos o suporte</p>
                     </div>
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-cyan-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
-                      SLA P1 <span class="metric-mono">&lt; 2h</span>
+                      Urgência <span class="metric-mono">&lt; 2h</span>
                     </span>
                   </div>
 
                   <div class="grid grid-cols-3 gap-2.5">
                     <div class="glass-subcard p-3">
-                      <span class="text-xs text-muted">Query crítica SQL</span>
+                      <span class="text-xs text-muted">Tempo de tela crítica</span>
                       <p class="metric-mono mt-1 text-base font-bold text-[var(--status-emerald)]">
                         <trd-odometer value="14 ms" [eager]="true" />
                       </p>
                       <span class="text-[0.7rem] text-muted">Antes: <span class="metric-mono">4.821 ms</span></span>
                     </div>
                     <div class="glass-subcard p-3">
-                      <span class="text-xs text-muted">Locks de banco</span>
+                      <span class="text-xs text-muted">Paradas na operação</span>
                       <p class="metric-mono mt-1 text-base font-bold text-ink">
                         <trd-odometer value="0" [eager]="true" />
                       </p>
-                      <span class="text-[0.7rem] text-muted">Índice B-Tree ativo</span>
+                      <span class="text-[0.7rem] text-muted">Prevenção contínua</span>
                     </div>
                     <div class="glass-subcard p-3">
                       <span class="text-xs text-muted">Sigilo e LGPD</span>
                       <p class="metric-mono mt-1 text-base font-bold text-ink">NDA</p>
-                      <span class="text-[0.7rem] text-muted">Retenção zero IA</span>
+                      <span class="text-[0.7rem] text-muted">Antes do acesso</span>
                     </div>
                   </div>
 
                   <div class="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5">
                     <div class="flex items-center justify-between text-xs">
-                      <span class="font-semibold text-ink">Evidência de diagnóstico PostgreSQL</span>
-                      <span class="metric-mono text-[var(--status-emerald)]">-99.7% I/O</span>
+                      <span class="font-semibold text-ink">Ganho real em operação financeira regulada</span>
+                      <span class="metric-mono text-[var(--status-emerald)]">340x mais rápido</span>
                     </div>
-                    <pre class="metric-mono mt-2 overflow-x-auto text-[0.72rem] leading-relaxed text-secondary">Index Scan using idx_transacao_status_data
-Planning Time: 0.18 ms | Execution Time: 14.02 ms
-SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
+                    <ul class="mt-2 space-y-1 text-xs leading-relaxed text-secondary">
+                      <li>• Relatório de fechamento reduzido de <strong class="text-ink">4,8 segundos</strong> para <strong class="text-ink">0,01 segundo</strong></li>
+                      <li>• Gargalo de banco corrigido sem parar o atendimento da equipe</li>
+                      <li>• Suporte sênior garantido em contrato com resposta em até 2h úteis</li>
+                    </ul>
                   </div>
 
                   <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-subcard-bg)] px-3.5 py-2.5 text-xs text-secondary">
-                    <span>Cobertura formal com assinatura digital Gov.br e cláusula Damage Cap</span>
+                    <span>Contrato formal com assinatura digital Gov.br e garantia jurídica completa</span>
                     <span class="font-semibold text-ink">Prontidão ativa</span>
                   </div>
                 </div>
@@ -285,14 +287,128 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div class="max-w-3xl">
           <h2 class="text-2xl font-bold text-ink sm:text-4xl">
-            Autonomia tecnológica e retaguarda sênior para operações que não podem parar
+            Pare de adaptar sua empresa a ferramentas engessadas — ou depender de sistemas que travam
           </h2>
           <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            Por que organizações consolidadas substituem planilhas frágeis, softwares de prateleira cobrados por assento e códigos órfãos por engenharia sob medida com governança contratual.
+            Escolha o formato ideal para o momento da sua empresa: construímos o seu software definitivo do zero ou assumimos a estabilidade do sistema que você já opera.
           </p>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Two Clear Commercial Offers (80% Business Value, ZERO Prices) -->
+        <div class="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <article
+            trdLiquidGlass="card"
+            trdSpotlightCard
+            class="arch-service-card glass-panel-strong flex flex-col justify-between border-[var(--accent-cyan-border)] p-6 sm:p-8"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-[var(--accent-cyan-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
+                  Mais procurado • Sistema Novo
+                </span>
+                <span class="text-xs font-medium text-muted">Usuários ilimitados</span>
+              </div>
+
+              <h3 class="mt-4 text-xl font-bold text-ink sm:text-2xl">
+                Sistema Próprio Sob Medida
+              </h3>
+              <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
+                Ideal para empresas que cresceram em planilhas, sistemas engessados ou ferramentas cobradas por usuário e querem uma plataforma com a cara da sua operação.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-secondary">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span><strong class="text-ink">Zero taxa por usuário:</strong> cresça sua equipe, filiais e portais de clientes sem aumentar mensalidade</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span><strong class="text-ink">Prévias navegáveis toda semana:</strong> você acompanha e valida cada tela antes de ir para o ar</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span><strong class="text-ink">100% no CNPJ da sua empresa:</strong> código-fonte e banco de dados transferidos em contrato</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--glass-outline)] pt-5">
+              <span class="text-xs font-medium text-muted">CRM • Ordens de Serviço • Portais • Gestão</span>
+              <a
+                href="#arquitetura"
+                (click)="scrollToSection($event, 'arquitetura')"
+                trdPressMotion
+                trdMagnetic
+                class="btn-primary-pill w-full sm:w-auto"
+              >
+                Quero montar meu sistema
+              </a>
+            </div>
+          </article>
+
+          <article
+            trdLiquidGlass="card"
+            trdSpotlightCard
+            class="arch-service-card glass-card flex flex-col justify-between p-6 sm:p-8"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="glass-chip px-3.5 py-1 text-xs font-semibold text-ink">
+                  Sistema já em operação
+                </span>
+                <span class="metric-mono text-xs font-semibold text-[var(--status-emerald)]">Urgência &lt; 2h</span>
+              </div>
+
+              <h3 class="mt-4 text-xl font-bold text-ink sm:text-2xl">
+                Resgate, Velocidade e Suporte com SLA
+              </h3>
+              <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
+                Ideal para empresas que já possuem um sistema vital rodando, mas sofrem com lentidão, quedas inesperadas, código sem documentação ou dependência de um único programador.
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm text-secondary">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span><strong class="text-ink">Fim da lentidão sem parar a operação:</strong> diagnosticamos e destravamos telas e relatórios críticos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span><strong class="text-ink">Sigilo antes do primeiro acesso:</strong> acordo de confidencialidade (NDA) assinado via Gov.br</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span><strong class="text-ink">Retaguarda sênior previsível:</strong> atendimento prioritário e evolução planejada mês a mês</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--glass-outline)] pt-5">
+              <span class="text-xs font-medium text-muted">Estabilização • Tuning • Evolução contínua</span>
+              <a
+                href="#arquitetura"
+                (click)="scrollToSection($event, 'arquitetura')"
+                trdPressMotion
+                class="btn-glass-pill w-full sm:w-auto"
+              >
+                Quero estabilizar meu sistema
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <!-- Bento Card 1 (Wide 7 cols): 100% IP Ownership + Architectural Hub Diagram -->
           <article trdLiquidGlass="card" trdSpotlightCard class="arch-service-card glass-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div>
@@ -304,10 +420,10 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
               </div>
 
               <h3 class="mt-4 text-xl font-bold text-ink sm:text-2xl">
-                Propriedade intelectual integral transferida para a sua empresa
+                Todas as áreas conectadas a um núcleo único no seu nome
               </h3>
               <p class="mt-3 text-[0.95rem] leading-relaxed text-secondary">
-                No modelo sob medida da TRD, o sistema nasce aderente às regras reais do seu negócio e torna-se ativo definitivo da sua organização. Você escala equipes comerciais, filiais, operadores de campo e portais de clientes sem bloqueios de licenciamento por usuário e sem dependência tecnológica forçada.
+                Vendas, operação de campo, integrações e diretoria falando a mesma língua em uma base exclusiva da sua empresa — pronta para crescer sem barreiras de licenciamento.
               </p>
             </div>
 
@@ -394,7 +510,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                   <span class="text-xs font-semibold text-[var(--status-red)]">Dependência crítica</span>
                 </div>
                 <p class="mt-1 text-xs leading-relaxed text-secondary">
-                  Falta de documentação, queries lentas sem índice e abandono técnico após a entrega inicial.
+                  Falta de documentação, telas lentas que travam conforme a empresa cresce e abandono após a entrega inicial.
                 </p>
               </div>
 
@@ -420,22 +536,22 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                 Contrato formal, sigilo NDA e conformidade LGPD nativa
               </h3>
               <p class="mt-3 text-[0.95rem] leading-relaxed text-secondary">
-                Toda atuação de desenvolvimento ou sustentação é amparada por instrumento contratual pessoa jurídica assinado digitalmente via Gov.br, com cláusulas explícitas de confidencialidade, limite indenizatório claro (Damage Cap) e minimização de dados sensíveis.
+                Toda atuação de desenvolvimento ou suporte é formalizada em contrato pessoa jurídica assinado digitalmente via Gov.br, com sigilo garantido e proteção rigorosa dos dados da sua empresa.
               </p>
             </div>
 
             <ul class="mt-6 space-y-2.5 border-t border-[var(--glass-outline)] pt-5 text-sm text-secondary">
               <li class="flex items-center gap-2.5">
                 <span class="h-2 w-2 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true"></span>
-                <span>Termo de confidencialidade (NDA) antes do acesso ao código</span>
+                <span>Termo de confidencialidade (NDA) antes de qualquer acesso</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="h-2 w-2 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true"></span>
-                <span>Política estrita de retenção zero em ferramentas assistivas</span>
+                <span>Seus dados e regras de negócio nunca são expostos ou reutilizados</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="h-2 w-2 rounded-full bg-[var(--accent-cyan)]" aria-hidden="true"></span>
-                <span>Runbooks operacionais e documentação viva no repositório</span>
+                <span>Documentação clara e manual de operação entregues com o sistema</span>
               </li>
             </ul>
           </article>
@@ -747,10 +863,10 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div class="max-w-3xl">
           <h2 class="text-2xl font-bold text-ink sm:text-4xl">
-            Como conduzimos seu projeto do diagnóstico ao código em produção
+            Do primeiro diagnóstico ao sistema rodando na mão da sua equipe
           </h2>
           <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            Rito previsível de engenharia em quatro etapas com entregáveis verificáveis, homologação assistida e transição formal para operação contínua.
+            Processo transparente em quatro etapas: você acompanha entregas navegáveis toda semana, valida com sua equipe e recebe o sistema 100% no nome da sua empresa.
           </p>
         </div>
 
@@ -853,7 +969,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                 </p>
 
                 <div class="mt-6">
-                  <h4 class="text-sm font-semibold text-ink">Entregáveis técnicos concretos desta fase</h4>
+                  <h4 class="text-sm font-semibold text-ink">O que sua empresa recebe nesta etapa</h4>
                   <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     @for (deliv of step.deliverables; track deliv) {
                       <li class="glass-subcard flex items-start gap-2.5 p-3.5 text-sm text-secondary">
@@ -869,7 +985,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
 
               <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--glass-outline)] pt-5">
                 <div>
-                  <span class="text-xs font-medium text-muted">Marco de validação executiva</span>
+                  <span class="text-xs font-medium text-muted">Marco de aprovação</span>
                   <p class="mt-0.5 text-sm font-semibold text-ink">{{ step.checkpoint }}</p>
                 </div>
                 <a
@@ -878,7 +994,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                   trdPressMotion
                   class="btn-glass-pill"
                 >
-                  Simular meu escopo
+                  Montar meu projeto
                 </a>
               </div>
             }
@@ -928,7 +1044,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                   </td>
                   <td class="py-3.5 px-4 text-secondary">Degradação severa de performance ou falha em integração crítica</td>
                   <td class="metric-mono py-3.5 px-4 font-semibold text-ink">&lt; 4h úteis</td>
-                  <td class="py-3.5 pl-4 text-secondary">Fila prioritária de sustentação N3</td>
+                  <td class="py-3.5 pl-4 text-secondary">Atendimento prioritário com engenheiro sênior</td>
                 </tr>
                 <tr>
                   <td class="py-3.5 pr-4">
@@ -938,7 +1054,7 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
                   </td>
                   <td class="py-3.5 px-4 text-secondary">Inconsistência pontual em módulo secundário com contorno ativo</td>
                   <td class="metric-mono py-3.5 px-4 font-semibold text-ink">&lt; 8h úteis</td>
-                  <td class="py-3.5 pl-4 text-secondary">Esteira regular auditada</td>
+                  <td class="py-3.5 pl-4 text-secondary">Atendimento programado com prazo definido</td>
                 </tr>
                 <tr>
                   <td class="py-3.5 pr-4">
@@ -962,10 +1078,10 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div class="mb-8 max-w-3xl">
           <h2 class="text-2xl font-bold text-ink sm:text-4xl">
-            Simulador de escopo e arquitetura sob medida
+            Monte o escopo do seu sistema em 1 minuto
           </h2>
           <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            Estruture os módulos prioritários da sua empresa, visualize a combinação tecnológica recomendada pela TRD e gere o briefing técnico pronto para alinhamento executivo.
+            Selecione as áreas da sua empresa que precisam de controle, veja os ganhos diretos para a operação e envie seu pedido pronto para o nosso arquiteto responsável.
           </p>
         </div>
 
@@ -991,41 +1107,117 @@ SLA P1 &lt; 2h | Hibernate Envers Audit: Verified</pre>
       </div>
     </section>
 
-    <!-- 6. CTA EXECUTIVO (#contato) -->
-    <section id="contato" class="pt-10 pb-8 sm:pt-14">
+    <!-- 6. DÚVIDAS FREQUENTES (Quebra de objeções comerciais com Smooth CSS Grid Accordion) -->
+    <section id="duvidas" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-4">
+            <span class="glass-chip inline-flex items-center px-3.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
+              Transparência antes do contrato
+            </span>
+            <h2 class="mt-4 text-2xl font-bold text-ink sm:text-3xl">
+              Perguntas que todo decisor faz antes de iniciar
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
+              Respostas diretas sobre prazos, propriedade do sistema, suporte e como funciona o primeiro diagnóstico sem compromisso.
+            </p>
+          </div>
+
+          <div class="space-y-3 lg:col-span-8" role="region" aria-label="Dúvidas frequentes sobre contratação">
+            @for (faq of commercialFaqs; track faq.id; let i = $index) {
+              <div
+                class="glass-card p-5 transition-colors sm:p-6"
+                [class.border-[var(--accent-cyan-border)]]="openFaqIndex() === i"
+              >
+                <h3 class="m-0">
+                  <button
+                    type="button"
+                    trdPressMotion
+                    [id]="'faq-trigger-' + faq.id"
+                    [attr.aria-expanded]="openFaqIndex() === i"
+                    [attr.aria-controls]="'faq-panel-' + faq.id"
+                    (click)="toggleFaq(i)"
+                    class="flex min-h-[44px] w-full items-center justify-between gap-4 text-left text-base font-semibold text-ink sm:text-[1.05rem]"
+                  >
+                    <span>{{ faq.question }}</span>
+                    <svg
+                      class="accordion-chevron h-5 w-5 shrink-0 text-muted"
+                      [class.is-open]="openFaqIndex() === i"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                </h3>
+
+                <div
+                  class="accordion-wrapper"
+                  role="region"
+                  [id]="'faq-panel-' + faq.id"
+                  [attr.aria-labelledby]="'faq-trigger-' + faq.id"
+                  [attr.data-open]="openFaqIndex() === i"
+                  [attr.aria-hidden]="openFaqIndex() !== i"
+                  [attr.inert]="openFaqIndex() !== i ? '' : null"
+                >
+                  <div class="accordion-inner">
+                    <p class="mt-3.5 border-t border-[var(--glass-outline)] pt-3.5 text-sm leading-relaxed text-secondary sm:text-[0.95rem]">
+                      {{ faq.answer }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA EXECUTIVO (#contato) -->
+    <section id="contato" class="pt-6 pb-8 sm:pt-10">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div trdLiquidGlass="overlay" class="glass-panel-strong p-8 sm:p-12">
           <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div class="lg:col-span-7">
               <span class="glass-chip inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold text-ink">
-                <span class="h-2 w-2 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
-                Alinhamento direto com o arquiteto responsável
+                <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
+                Diagnóstico inicial gratuito e sob sigilo (NDA)
               </span>
               <h2 class="mt-4 text-2xl font-bold text-ink sm:text-4xl">
-                Construa seu sistema próprio ou proteja sua operação em produção
+                Transforme a sua operação em um sistema próprio que trabalha por você
               </h2>
               <p class="mt-4 max-w-2xl text-base leading-relaxed text-secondary">
-                Agende uma conversa técnica objetiva para avaliar a arquitetura do seu novo software sob medida ou estruturar o plano de sustentação com SLA da sua plataforma atual, sob confidencialidade desde o primeiro contato.
+                Converse diretamente com o sócio-arquiteto em uma reunião objetiva e sem compromisso para desenhar o melhor caminho — seja para criar seu sistema sob medida ou estabilizar o que você já usa hoje.
               </p>
+              <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted">
+                <span>• Atendimento direto com o arquiteto sênior</span>
+                <span>• Sem taxa por usuário</span>
+                <span>• Resposta rápida no WhatsApp</span>
+              </div>
             </div>
 
             <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col xl:flex-row xl:justify-end">
               <a
-                href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20estou%20no%20site%20da%20TRD%20Consultoria%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20t%C3%A9cnico%20de%20sistema%20ou%20sustenta%C3%A7%C3%A3o."
+                href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20vim%20pelo%20site%20da%20TRD%20Consultoria%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20sob%20medida%20ou%20suporte%20para%20a%20minha%20empresa."
                 target="_blank"
                 rel="noopener"
                 trdPressMotion
                 trdMagnetic
                 class="btn-primary-pill w-full sm:w-auto"
               >
-                Conversar no WhatsApp
+                Falar no WhatsApp agora
               </a>
               <a
-                href="mailto:contato@trdconsultoria.com.br?subject=Diagn%C3%B3stico%20T%C3%A9cnico%20%7C%20TRD%20Consultoria"
+                href="mailto:contato@trdconsultoria.com.br?subject=Diagn%C3%B3stico%20de%20Projeto%20%7C%20TRD%20Consultoria"
                 trdPressMotion
                 class="btn-glass-pill w-full sm:w-auto"
               >
-                Enviar e-mail corporativo
+                Solicitar diagnóstico por e-mail
               </a>
             </div>
           </div>
@@ -1048,6 +1240,7 @@ export class HomeComponent implements AfterViewInit {
   readonly searchQuery = signal<string>('');
   readonly activeStepIndex = signal<number>(0);
   readonly stepSlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
+  readonly openFaqIndex = signal<number | null>(0);
 
   readonly apiEndpoint = signal<string>('/api/institutional.json');
   readonly portfolioResource = httpResource<InstitutionalPayload>(() => this.apiEndpoint());
@@ -1111,6 +1304,43 @@ export class HomeComponent implements AfterViewInit {
     this.stepSlide.update((prev) => ({ active: true, alt: !prev.alt }));
   }
 
+  toggleFaq(index: number): void {
+    this.openFaqIndex.update((current) => (current === index ? null : index));
+  }
+
+  readonly commercialFaqs = [
+    {
+      id: 'prazo',
+      question: 'Quanto tempo leva para ver o meu sistema funcionando?',
+      answer:
+        'Você não espera meses no escuro: definimos um plano por marcos antes de começar e entregamos prévias navegáveis já nas primeiras semanas, permitindo que sua equipe teste e aprove cada evolução na prática.',
+    },
+    {
+      id: 'licenca',
+      question: 'Vou pagar mensalidade por usuário ou taxa de licença depois?',
+      answer:
+        'Não. Diferente de softwares de prateleira que cobram por assento, o sistema sob medida nasce sem taxa por usuário. Você pode adicionar novos vendedores, operadores, filiais ou clientes sem multiplicar custos mensais.',
+    },
+    {
+      id: 'propriedade',
+      question: 'O sistema fica mesmo no nome da minha empresa? E se eu quiser mudar de fornecedor?',
+      answer:
+        'Sim. A propriedade intelectual do código-fonte e do banco de dados é transferida integralmente para o CNPJ da sua empresa em contrato (Lei Federal 9.609/98), com código organizado e documentado — zero aprisionamento.',
+    },
+    {
+      id: 'investimento',
+      question: 'Como funciona o orçamento e a contratação?',
+      answer:
+        'Fazemos um diagnóstico inicial gratuito e sob sigilo (NDA) para entender o que traz retorno mais rápido. Em seguida, apresentamos uma proposta com escopo fechado, cronograma claro e contrato formal pessoa jurídica assinado digitalmente via Gov.br.',
+    },
+    {
+      id: 'suporte',
+      question: 'Vocês continuam dando suporte depois que o sistema entra no ar?',
+      answer:
+        'Sim. Todo projeto conta com garantia sobre o escopo entregue e treinamento para sua equipe. Se desejar continuidade, oferecemos planos opcionais de suporte e evolução mensal com tempo de resposta garantido em contrato (urgências críticas em menos de 2 horas úteis).',
+    },
+  ];
+
   readonly categories: { id: PortfolioCategory; label: string }[] = [
     { id: 'todos', label: 'Todos os projetos' },
     { id: 'missao-critica', label: 'Governo e Regulação' },
@@ -1135,7 +1365,7 @@ export class HomeComponent implements AfterViewInit {
       status: 'Sincronizado',
       tone: 'cyan' as const,
       inspection:
-        'Persistência transacional em PostgreSQL dedicado com backup automatizado e validação de integridade.',
+        'Banco de dados exclusivo da sua empresa com backup diário automático e controle total de registros.',
     },
     {
       code: 'GOV-09',
@@ -1152,66 +1382,66 @@ export class HomeComponent implements AfterViewInit {
     {
       id: 'diagnostico',
       index: '01',
-      title: 'Diagnóstico de Fluxo',
-      subtitle: 'Mapeamento das regras de negócio, gargalos e riscos',
+      title: 'Diagnóstico da Operação',
+      subtitle: 'Entendemos sua rotina, gargalos e prioridades antes de programar',
       description:
-        'Imersão objetiva com os decisores da operação para mapear processos críticos, integrações existentes, gargalos de banco de dados e requisitos de segurança sob acordo de confidencialidade (NDA).',
+        'Conversa objetiva com os decisores da sua empresa para mapear onde hoje há retrabalho, planilhas paralelas ou lentidão — com acordo de confidencialidade (NDA) assinado antes de qualquer acesso.',
       deliverables: [
-        'Mapa arquitetural das entidades e perfis de acesso',
-        'Diagnóstico de riscos operacionais e pontos de falha',
-        'Definição clara dos módulos prioritários por impacto',
-        'Plano técnico fechado com marcos verificáveis',
+        'Mapa claro dos fluxos, telas e perfis da sua equipe',
+        'Levantamento de riscos e gargalos que travam a operação',
+        'Priorização dos módulos que trazem retorno mais rápido',
+        'Plano de entregas fechado com prazos e marcos claros',
       ],
-      checkpoint: 'Aprovação executiva do escopo arquitetural e assinatura digital Gov.br',
-      artifactCode: 'spec/arquitetura-alvo.md',
+      checkpoint: 'Aprovação do plano do projeto com contrato digital via Gov.br',
+      artifactCode: 'Escopo fechado',
     },
     {
       id: 'sprints',
       index: '02',
-      title: 'Sprints de Engenharia',
-      subtitle: 'Construção incremental com demonstrações navegáveis',
+      title: 'Construção com Prévias Semanais',
+      subtitle: 'Você acompanha o sistema tomando forma e testa cada entrega',
       description:
-        'Desenvolvimento conduzido diretamente por engenharia sênior utilizando Angular, Java / Spring Boot, Node.js ou Python sobre PostgreSQL dedicado, com entregas visíveis ao cliente a cada ciclo.',
+        'Desenvolvimento conduzido diretamente por engenheiros seniores, sem repasse para equipes juniores. A cada ciclo você acessa um ambiente de prévia para validar telas e fluxos reais.',
       deliverables: [
-        'Interfaces responsivas e acessíveis em ambiente de prévia',
-        'APIs documentadas com contratos OpenAPI padronizados',
-        'Versionamento estruturado de banco via Liquibase',
-        'Integrações ativas com WhatsApp, documentos e sistemas internos',
+        'Telas rápidas e fáceis de usar no computador e no celular',
+        'Integrações ativas com WhatsApp, PDFs, ERPs e sistemas atuais',
+        'Banco de dados dedicado e protegido exclusivamente para sua empresa',
+        'Demonstrações navegáveis a cada ciclo para ajustes sem surpresas',
       ],
-      checkpoint: 'Demonstração funcional em ambiente isolado de homologação',
-      artifactCode: 'ci/build-pipeline.yml',
+      checkpoint: 'Validação prática do sistema em ambiente de testes',
+      artifactCode: 'Entregas semanais',
     },
     {
       id: 'homologacao',
       index: '03',
-      title: 'Homologação e Segurança',
-      subtitle: 'Bateria de testes, tuning SQL e validação LGPD',
+      title: 'Testes, Segurança e Treinamento',
+      subtitle: 'Tudo validado com sua equipe antes de ir para o ar',
       description:
-        'Antes da entrada em produção, submetemos a plataforma a testes automatizados de regressão, inspeção de planos de execução SQL em cenários de concorrência e verificação estrita de controles LGPD.',
+        'Antes da virada oficial, testamos todos os fluxos críticos, garantimos velocidade mesmo com vários usuários simultâneos, validamos a conformidade LGPD e treinamos os líderes da sua equipe.',
       deliverables: [
-        'Suíte de testes automatizados nos fluxos críticos',
-        'Otimização de índices compostos e contenção de locks SQL',
-        'Trilha de auditoria e segregação rigorosa de credenciais',
-        'Treinamento objetivo para os multiplicadores da equipe',
+        'Testes completos nos fluxos de venda, operação e financeiro',
+        'Ajuste fino de velocidade para evitar travamentos em horários de pico',
+        'Controle de permissões, histórico de alterações e segurança LGPD',
+        'Treinamento direto e prático para sua equipe operar com confiança',
       ],
-      checkpoint: 'Termo de aceite técnico após validação assistida com usuários reais',
-      artifactCode: 'audit/lgpd-readiness.sql',
+      checkpoint: 'Aprovação final da sua equipe após uso assistido',
+      artifactCode: 'Virada segura',
     },
     {
       id: 'entrega-sla',
       index: '04',
-      title: 'Entrega do Código e SLA',
-      subtitle: 'Transferência definitiva de propriedade e operação assistida',
+      title: 'Sistema no Seu Nome e Suporte',
+      subtitle: 'Propriedade 100% sua e retaguarda sênior opcional',
       description:
-        'Com a plataforma em produção, formalizamos a transferência integral do código-fonte (Lei 9.609/98), entregamos os runbooks de infraestrutura e ativamos a retaguarda opcional de sustentação e evolução com SLA.',
+        'Com a plataforma rodando em produção, transferimos 100% da propriedade do código para a sua empresa (Lei 9.609/98) e disponibilizamos suporte contínuo com tempo de resposta garantido em contrato.',
       deliverables: [
-        'Repositório Git completo sob titularidade da sua empresa',
-        'Documentação de arquitetura, esquemas e rotinas de restauração',
-        'Garantia técnica integral sobre o escopo homologado',
-        'Cobertura contínua opcional com SLA P1 até P4 em contrato',
+        'Código-fonte completo e documentado sob titularidade da sua empresa',
+        'Rotinas automáticas de backup e manual simples de operação',
+        'Garantia integral sobre tudo o que foi homologado e entregue',
+        'Plano opcional de suporte e evolução contínua com SLA de urgência < 2h',
       ],
-      checkpoint: 'Operação autônoma em produção com retaguarda sênior garantida',
-      artifactCode: 'ops/runbook-producao.md',
+      checkpoint: 'Sua empresa dona da própria tecnologia, sem dependência forçada',
+      artifactCode: '100% seu + SLA',
     },
   ];
 

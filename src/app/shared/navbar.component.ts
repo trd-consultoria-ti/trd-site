@@ -110,7 +110,7 @@ interface NavAnchor {
             trdMagnetic
             class="btn-primary-pill hidden sm:inline-flex"
           >
-            Agendar diagnóstico
+            Falar sobre meu projeto
           </a>
 
           <button
@@ -175,7 +175,7 @@ interface NavAnchor {
               trdMagnetic
               class="btn-primary-pill mt-2 w-full"
             >
-              Agendar diagnóstico
+              Falar sobre meu projeto
             </a>
           </nav>
         </div>
@@ -204,8 +204,8 @@ export class NavbarComponent implements AfterViewInit {
   readonly navItems: NavAnchor[] = [
     { label: 'Benefícios', fragment: 'beneficios' },
     { label: 'Como funciona', fragment: 'como-funciona' },
-    { label: 'Experiência', fragment: 'experiencia' },
-    { label: 'Arquitetura', fragment: 'arquitetura' },
+    { label: 'Resultados', fragment: 'experiencia' },
+    { label: 'Simulador', fragment: 'arquitetura' },
     { label: 'Contato', fragment: 'contato' },
   ];
 

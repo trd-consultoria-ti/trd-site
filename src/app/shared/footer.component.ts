@@ -47,7 +47,7 @@ import { TrdLogoComponent } from './trd-logo.component';
                   (click)="goToFragment($event, 'beneficios')"
                   class="inline-flex min-h-[44px] items-center text-[0.925rem] text-secondary transition-colors hover:text-ink"
                 >
-                  Benefícios estratégicos
+                  Benefícios e ofertas
                 </a>
               </li>
               <li>
@@ -56,7 +56,7 @@ import { TrdLogoComponent } from './trd-logo.component';
                   (click)="goToFragment($event, 'experiencia')"
                   class="inline-flex min-h-[44px] items-center text-[0.925rem] text-secondary transition-colors hover:text-ink"
                 >
-                  Experiência e casos reais
+                  Resultados e casos reais
                 </a>
               </li>
               <li>
@@ -65,7 +65,7 @@ import { TrdLogoComponent } from './trd-logo.component';
                   (click)="goToFragment($event, 'como-funciona')"
                   class="inline-flex min-h-[44px] items-center text-[0.925rem] text-secondary transition-colors hover:text-ink"
                 >
-                  Método em quatro etapas
+                  Como funciona
                 </a>
               </li>
               <li>
@@ -74,7 +74,7 @@ import { TrdLogoComponent } from './trd-logo.component';
                   (click)="goToFragment($event, 'arquitetura')"
                   class="inline-flex min-h-[44px] items-center text-[0.925rem] text-secondary transition-colors hover:text-ink"
                 >
-                  Simulador de arquitetura
+                  Simulador de projeto
                 </a>
               </li>
               <li>
