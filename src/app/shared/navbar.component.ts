@@ -70,7 +70,7 @@ interface NavAnchor {
 
         <div class="flex items-center gap-2 sm:gap-2.5">
           <span
-            class="hidden items-center gap-2 rounded-full border border-[var(--glass-border)] bg-slate-900/[0.035] px-3 py-1.5 text-xs font-medium text-secondary dark:bg-white/[0.05] md:inline-flex"
+            class="glass-chrome-pill hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-secondary md:inline-flex"
             title="Agenda aberta para diagnóstico inicial gratuito sob sigilo (NDA)"
           >
             <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
@@ -81,7 +81,7 @@ interface NavAnchor {
             type="button"
             (click)="themeService.toggleTheme()"
             trdPressMotion
-            class="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] bg-slate-900/[0.045] dark:bg-white/[0.07] text-ink transition-transform hover:-translate-y-0.5 active:scale-95"
+            class="glass-icon-btn inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-ink transition-transform hover:-translate-y-0.5 active:scale-95"
             [attr.aria-label]="
               themeService.isDark() ? 'Alternar para modo claro' : 'Alternar para modo escuro'
             "
@@ -117,7 +117,7 @@ interface NavAnchor {
             type="button"
             (click)="toggleMobileMenu()"
             trdPressMotion
-            class="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] bg-slate-900/[0.045] dark:bg-white/[0.07] text-ink lg:hidden"
+            class="glass-icon-btn inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-ink lg:hidden"
             [attr.aria-expanded]="mobileOpen() && !mobileClosing()"
             aria-controls="mobile-glass-drawer"
             [attr.aria-label]="mobileOpen() && !mobileClosing() ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"

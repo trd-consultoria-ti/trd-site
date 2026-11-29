@@ -22,16 +22,16 @@ export interface BezelOptions {
 }
 
 export const GLASS_BEZEL_OPTIONS: BezelOptions = {
-  strength: 2,
-  dispersion: 0.6,
-  depth: 0.3,
-  maxDepth: 36,
+  strength: 2.45,
+  dispersion: 0.78,
+  depth: 0.32,
+  maxDepth: 38,
   relative: true,
   bezel: true
 };
 
-export const RIM_WIDTH = 1.22;
-export const EDGE_WIDTH = 0.5;
+export const RIM_WIDTH = 1.85;
+export const EDGE_WIDTH = 0.72;
 const MAX_CACHE_ENTRIES = 32;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -225,7 +225,8 @@ export function computeRimMap(
   shine: number,
   density: number,
   edge: RgbaColour = [0, 0, 0, 0],
-  cornerExponent = 2
+  cornerExponent = 2,
+  isDark = false
 ): { columns: number; rows: number; data: Uint8ClampedArray } {
   const { width, height, radius } = shape;
   const columns = Math.max(1, Math.round(width * density));
@@ -236,29 +237,48 @@ export function computeRimMap(
   const corner = clamp(radius, 0, Math.min(halfW, halfH));
   const halfPx = 0.5 / density;
 
+  // Top-Left specular source: pure crisp white; Bottom-Right Fresnel bounce: subtle Ice-Cyan in dark mode
+  const brTintR = isDark ? 196 : 255;
+  const brTintG = isDark ? 248 : 255;
+  const brTintB = 255;
+
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
       const x = ((col + 0.5) / columns) * width - halfW;
       const y = ((row + 0.5) / rows) * height - halfH;
       const sdf = sampleBoxSdf(x, y, halfW, halfH, corner, cornerExponent);
       const depth = -sdf.distance;
-      if (depth < -halfPx || depth > 2 * RIM_WIDTH) continue;
+      if (depth < -halfPx || depth > 2.2 * RIM_WIDTH) continue;
 
       const { nx, ny } = sdf;
 
-      const facing = Math.abs(nx + ny);
-      const along = Math.max(0, depth) / (RIM_WIDTH * Math.sqrt(Math.max(1, facing)));
+      // Signed 135° diagonal normal projection in [-1 (Top-Left), +1 (Bottom-Right)]
+      const diag = clamp((nx + ny) * Math.SQRT1_2, -1, 1);
+      const absDiag = Math.abs(diag);
+
+      // Asymmetric iOS 26 directional intensity: stronger overhead Top-Left + crisp Bottom-Right Fresnel counter-rim
+      const isBottomRight = diag > 0;
+      const dirWeight = isBottomRight
+        ? 0.72 * (absDiag ** 1.45)
+        : 1.0 * (absDiag ** 1.2) + Math.max(0, absDiag - 0.58) * 0.55;
+
+      const along = Math.max(0, depth) / (RIM_WIDTH * (0.85 + 0.35 * absDiag));
       const cover = clamp((depth + halfPx) * density, 0, 1);
       const lined = clamp((Math.min(EDGE_WIDTH, depth + halfPx) - Math.max(0, depth - halfPx)) * density, 0, 1);
-      const light = along < 1 ? shine * Math.min(1, facing) ** 1.5 * (1 - along ** 1.5) * cover : 0;
+      const bevelProfile = along < 1 ? (1 - along) ** 1.35 : 0;
+      const light = clamp(shine * dirWeight * bevelProfile * cover, 0, 1);
       const line = edge[3] * lined * (1 - light);
       const alpha = light + line;
-      if (alpha <= 0) continue;
+      if (alpha <= 0.004) continue;
+
+      const specR = isBottomRight ? brTintR : 255;
+      const specG = isBottomRight ? brTintG : 255;
+      const specB = isBottomRight ? brTintB : 255;
 
       const idx = (row * columns + col) * 4;
-      data[idx] = Math.round((255 * light + edge[0] * line) / alpha);
-      data[idx + 1] = Math.round((255 * light + edge[1] * line) / alpha);
-      data[idx + 2] = Math.round((255 * light + edge[2] * line) / alpha);
+      data[idx] = Math.round((specR * light + edge[0] * line) / alpha);
+      data[idx + 1] = Math.round((specG * light + edge[1] * line) / alpha);
+      data[idx + 2] = Math.round((specB * light + edge[2] * line) / alpha);
       data[idx + 3] = Math.round(255 * clamp(alpha, 0, 1));
     }
   }
@@ -296,15 +316,15 @@ export function paintCalibratedRim(element: HTMLElement): void {
     document.documentElement.classList.contains('dark') ||
     document.documentElement.getAttribute('data-theme') === 'dark';
   const rawShine = parseFloat(style.getPropertyValue('--lg-rim-shine'));
-  const shine = Number.isFinite(rawShine) ? clamp(rawShine, 0, 1) : isDark ? 0.13 : 0.3;
+  const shine = Number.isFinite(rawShine) ? clamp(rawShine, 0, 1) : isDark ? 0.78 : 0.94;
   const edge = parseCssRgba(style.getPropertyValue('--lg-edge').trim());
   const density = Math.min(window.devicePixelRatio || 1, 3);
   const cornerExponent = supportsNativeSquircle() ? NATIVE_SQUIRCLE_EXPONENT : 2;
-  const key = `${Math.round(shape.width)}x${Math.round(shape.height)}|${shape.radius.toFixed(1)}|${cornerExponent}|${shine.toFixed(2)}|${edge.join(',')}|${density}`;
+  const key = `${Math.round(shape.width)}x${Math.round(shape.height)}|${shape.radius.toFixed(1)}|${cornerExponent}|${shine.toFixed(2)}|${edge.join(',')}|${density}|${isDark ? 'd' : 'l'}`;
 
   let cssUrl = rimUrlCache.get(key);
   if (!cssUrl) {
-    const { columns, rows, data } = computeRimMap(shape, shine, density, edge, cornerExponent);
+    const { columns, rows, data } = computeRimMap(shape, shine, density, edge, cornerExponent, isDark);
     const canvas = document.createElement('canvas');
     canvas.width = columns;
     canvas.height = rows;
