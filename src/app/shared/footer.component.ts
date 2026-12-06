@@ -124,6 +124,36 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
                 </dd>
               </div>
               <div>
+                <dt class="text-xs font-medium text-muted">Instagram oficial</dt>
+                <dd class="mt-0.5">
+                  <a
+                    href="https://www.instagram.com/trdconsultoria.ti/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram oficial da TRD Consultoria (@trdconsultoria.ti)"
+                    class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[var(--accent-cyan)] hover:underline"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="shrink-0"
+                      aria-hidden="true"
+                    >
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                      <circle cx="12" cy="12" r="4.2" />
+                      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>&#64;trdconsultoria.ti</span>
+                  </a>
+                </dd>
+              </div>
+              <div>
                 <dt class="text-xs font-medium text-muted">Janela de atendimento</dt>
                 <dd class="mt-0.5 text-secondary">Segunda a sexta, das 08h às 19h (horário de Brasília)</dd>
               </div>
@@ -132,7 +162,7 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
         </div>
 
         <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[var(--glass-outline)] pt-6 text-sm text-muted sm:flex-row sm:items-center">
-          <p>&copy; 2026 TRD Consultoria e Serviços de TI LTDA. Todos os direitos reservados.</p>
+          <p>&copy; 2026 TRD Consultoria. Todos os direitos reservados.</p>
           <div class="flex flex-wrap items-center gap-5">
             <a routerLink="/privacidade" class="inline-flex min-h-[44px] items-center font-medium text-secondary hover:text-ink">
               Política de Privacidade

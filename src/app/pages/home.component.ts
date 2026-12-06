@@ -116,9 +116,9 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
     <app-engineering-process (navigateSection)="scrollToSectionById($event)" />
 
     <!-- 5. SIMULADOR DE ESCOPO E ARQUITETURA (@defer (on idle) — 100% Benefícios, ZERO Preços) -->
-    <section id="arquitetura" class="py-16 sm:py-20">
+    <section id="arquitetura" class="py-20 sm:py-24">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div class="mb-8 max-w-3xl">
+        <div class="mb-10 max-w-3xl sm:mb-12">
           <h2 class="text-2xl font-bold text-ink sm:text-4xl">
             Monte o escopo do seu sistema em 1 minuto
           </h2>
