@@ -38,9 +38,9 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- 1. HERO (1st screen, subtle load entrance, live interactive Liquid Glass app-frame) -->
-    <section id="inicio" class="relative flex min-h-[calc(100svh-70px)] items-center py-10 sm:py-14 lg:py-16">
-      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8 xl:max-w-[1360px]">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+    <section id="inicio" class="relative flex min-h-[calc(100svh-70px)] items-center py-8 sm:py-12 lg:py-10">
+      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           <!-- Hero Copy & Primary Actions -->
           <div class="hero-enter lg:col-span-5">
             <div class="glass-chip inline-flex items-center gap-2.5 px-4 py-1.5 text-xs font-semibold text-ink">
@@ -48,15 +48,15 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
               <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
             </div>
 
-            <h1 class="mt-5 text-[2.15rem] font-bold tracking-[-0.03em] text-ink sm:text-[2.85rem] lg:text-[3.15rem]">
+            <h1 class="mt-4 text-[2.05rem] font-bold tracking-[-0.03em] text-ink sm:text-[2.7rem] lg:text-[2.65rem] xl:text-[2.95rem]">
               Seu sistema próprio, feito para a sua operação — sem pagar licença por usuário
             </h1>
 
-            <p class="mt-5 max-w-xl text-base leading-relaxed text-secondary sm:text-[1.0625rem]">
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-secondary sm:text-[1.0625rem]">
               Substituímos planilhas frágeis e softwares engessados por plataformas 100% suas — ou assumimos a estabilidade do sistema que você já usa, com suporte direto de quem construiu e propriedade intelectual integral.
             </p>
 
-            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#arquitetura"
                 (click)="scrollToSection($event, 'arquitetura')"
@@ -89,20 +89,20 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
               />
             </div>
 
-            <dl class="mt-9 grid grid-cols-3 gap-4 border-t border-[var(--glass-outline)] pt-6">
-              <div class="hero-metric-item">
+            <dl class="mt-7 grid grid-cols-1 gap-3 border-t border-[var(--glass-outline)] pt-5 min-[360px]:grid-cols-3 min-[360px]:gap-2.5 sm:mt-8 sm:gap-4 sm:pt-6">
+              <div class="hero-metric-item min-w-0 break-words">
                 <dt class="text-xs font-medium text-muted">Atendimento direto</dt>
                 <dd class="mt-1 text-base font-bold text-ink sm:text-lg">
                   Com quem construiu
                 </dd>
               </div>
-              <div class="hero-metric-item">
+              <div class="hero-metric-item min-w-0 break-words">
                 <dt class="text-xs font-medium text-muted">Sistema no seu nome</dt>
                 <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
                   <trd-odometer value="100%" [eager]="true" />
                 </dd>
               </div>
-              <div class="hero-metric-item">
+              <div class="hero-metric-item min-w-0 break-words">
                 <dt class="text-xs font-medium text-muted">Acompanhamento</dt>
                 <dd class="mt-1 text-base font-bold text-ink sm:text-lg">
                   Horário comercial
@@ -113,7 +113,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
 
           <!-- Live Interactive Liquid Glass App-Frame Showcase + Desktop Zette -->
           <div class="hero-enter-delayed lg:col-span-7">
-            <div class="lg:flex lg:items-end lg:gap-3 xl:gap-4">
+            <div class="lg:flex lg:items-end lg:gap-3">
               <div class="min-w-0 flex-1">
                 <app-hero-console />
               </div>

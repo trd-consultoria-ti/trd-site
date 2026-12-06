@@ -1619,10 +1619,16 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .zette-hero-img--desktop {
-  height: 260px;
+  height: 240px;
 }
 
 @media (min-width: 1280px) {
+  .zette-hero-img--desktop {
+    height: 280px;
+  }
+}
+
+@media (min-width: 1380px) {
   .zette-hero-img--desktop {
     height: 300px;
   }
@@ -1649,7 +1655,8 @@ input[type="search"]::-webkit-search-decoration {
 
 @media (min-width: 1024px) {
   .zette-faq-img {
-    height: 280px;
+    height: 360px;
+    margin-inline: auto;
   }
 }
 

@@ -199,6 +199,8 @@ export class NavbarComponent implements AfterViewInit {
   private toggleTimer: ReturnType<typeof setTimeout> | null = null;
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
   private spyObserver: IntersectionObserver | null = null;
+  private scrollCleanup: (() => void) | null = null;
+  private scrollRaf = 0;
   private desktopMqCleanup: (() => void) | null = null;
 
   readonly navItems: NavAnchor[] = [
@@ -258,16 +260,34 @@ export class NavbarComponent implements AfterViewInit {
     if (!win.matchMedia('(min-width: 1024px)').matches) return;
     if (!(this.router.url === '/' || this.router.url.startsWith('/#'))) return;
 
+    const heroSection = this.doc.getElementById('inicio');
     const sections = this.navItems
       .map((item) => this.doc.getElementById(item.fragment))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
+    if (win.scrollY < 260) {
+      this.activeSection.set(null);
+    }
+
     const visibleRatios = new Map<string, number>();
     this.spyObserver = new IntersectionObserver(
       (entries) => {
+        if (win.scrollY < 260) {
+          visibleRatios.clear();
+          this.activeSection.set(null);
+          return;
+        }
+
         for (const entry of entries) {
           const id = entry.target.id;
+          if (id === 'inicio') {
+            if (entry.isIntersecting && win.scrollY < 260) {
+              visibleRatios.clear();
+              this.activeSection.set(null);
+            }
+            continue;
+          }
           if (entry.isIntersecting) {
             visibleRatios.set(id, entry.intersectionRatio);
           } else {
@@ -297,12 +317,34 @@ export class NavbarComponent implements AfterViewInit {
       }
     );
 
+    if (heroSection) {
+      this.spyObserver.observe(heroSection);
+    }
     sections.forEach((sec) => this.spyObserver?.observe(sec));
+
+    const onScroll = () => {
+      if (this.scrollRaf) return;
+      this.scrollRaf = win.requestAnimationFrame(() => {
+        this.scrollRaf = 0;
+        if (win.scrollY < 260) {
+          visibleRatios.clear();
+          this.activeSection.set(null);
+        }
+      });
+    };
+    win.addEventListener('scroll', onScroll, { passive: true });
+    this.scrollCleanup = () => win.removeEventListener('scroll', onScroll);
   }
 
   private teardownScrollspy(): void {
     this.spyObserver?.disconnect();
     this.spyObserver = null;
+    this.scrollCleanup?.();
+    this.scrollCleanup = null;
+    if (this.scrollRaf) {
+      this.doc.defaultView?.cancelAnimationFrame(this.scrollRaf);
+      this.scrollRaf = 0;
+    }
   }
 
   private clearDrawerTimers(): void {

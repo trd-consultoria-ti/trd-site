@@ -14,7 +14,7 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
       class="glass-footer mt-20"
       style="padding-bottom: env(safe-area-inset-bottom, 0px);"
     >
-      <div class="mx-auto max-w-[1240px] px-5 py-14 sm:px-8">
+      <div class="mx-auto max-w-[1240px] px-5 pt-14 pb-24 sm:px-8 sm:pb-20">
         <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div class="md:col-span-5">
             <a
