@@ -27,8 +27,8 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div trdLiquidGlass="card" class="glass-panel-strong p-6 sm:p-9">
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div trdLiquidGlass="card" class="glass-panel-strong p-5 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <!-- Left column: Interactive Module & Context Builder -->
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -40,11 +40,11 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               {{ selectedIds().length === 1 ? 'frente selecionada' : 'frentes selecionadas' }}
             </span>
           </div>
-          <p class="mt-2 text-[0.95rem] text-secondary">
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
             Marque os módulos que fazem sentido para a sua rotina para visualizar os ganhos diretos e gerar o resumo pronto para conversar com o arquiteto responsável.
           </p>
 
-          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Frentes operacionais do sistema">
+          <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4" role="group" aria-label="Frentes operacionais do sistema">
             @for (mod of modules; track mod.id; let last = $last) {
               <button
                 type="button"
@@ -54,7 +54,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 [class.scope-module-pop-a]="isPopping(mod.id, false)"
                 [class.scope-module-pop-b]="isPopping(mod.id, true)"
                 [class.sm:col-span-2]="last"
-                class="interactive-card glass-subcard flex min-h-[56px] w-full flex-col items-start p-4 text-left"
+                class="interactive-card glass-subcard flex min-h-[56px] w-full flex-col items-start p-4 text-left sm:p-5"
               >
                 <div class="flex w-full items-start justify-between gap-3">
                   <div>
@@ -76,15 +76,15 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                     }
                   </span>
                 </div>
-                <p class="mt-2 text-sm leading-relaxed text-secondary">{{ mod.summary }}</p>
+                <p class="mt-2.5 text-sm leading-relaxed text-secondary">{{ mod.summary }}</p>
               </button>
             }
           </div>
 
           <!-- Context Selector -->
-          <div class="mt-6">
+          <div class="mt-7 sm:mt-8">
             <span class="block text-sm font-semibold text-ink">Cenário atual da empresa</span>
-            <div class="segmented-track mt-2.5 w-full sm:w-auto" role="radiogroup" aria-label="Cenário atual da empresa">
+            <div class="segmented-track mt-3 w-full sm:w-auto" role="radiogroup" aria-label="Cenário atual da empresa">
               @for (ctx of contexts; track ctx.id) {
                 <button
                   type="button"
@@ -102,7 +102,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
           </div>
 
           <!-- Optional Executive Identification -->
-          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
             <div>
               <label for="sim-exec-name" class="block text-sm font-medium text-ink">
                 Seu nome e cargo (opcional)
@@ -113,7 +113,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 [ngModel]="contactName()"
                 (ngModelChange)="onFieldEdit('name', $event)"
                 placeholder="Ex.: Mariana Alves, Diretora de Operações"
-                class="glass-input mt-1.5 min-h-[46px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                class="glass-input mt-2 min-h-[46px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
               />
             </div>
             <div>
@@ -126,19 +126,49 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 [ngModel]="companyName()"
                 (ngModelChange)="onFieldEdit('company', $event)"
                 placeholder="Ex.: Grupo Horizonte Logística"
-                class="glass-input mt-1.5 min-h-[46px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                class="glass-input mt-2 min-h-[46px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
               />
             </div>
           </div>
+
+          <!-- Functional Mascot Guidance (Zette — Exceção oficial TRD 2026-12-06) -->
+          <aside
+            aria-label="Orientação da Zette no simulador de escopo"
+            class="mt-7 flex items-start gap-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4 sm:mt-8 sm:items-center sm:gap-4 sm:p-5"
+          >
+            <img
+              src="assets/zette-guia-escopo.webp"
+              alt="Zette, mascote oficial da TRD Consultoria, usando óculos de armação preta e camisa polo azul-marinho"
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+              class="h-14 w-14 shrink-0 rounded-2xl border border-[#C9A227]/45 bg-[#080D1A] object-cover object-top sm:h-16 sm:w-16"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-xs font-semibold text-[var(--accent-cyan)]">
+                  {{ zetteGuidance().label }}
+                </span>
+                <span class="text-xs text-muted" aria-hidden="true">&middot;</span>
+                <span class="text-xs font-semibold text-ink">
+                  {{ zetteGuidance().headline }}
+                </span>
+              </div>
+              <p class="mt-1.5 text-sm leading-relaxed text-secondary">
+                {{ zetteGuidance().message }}
+              </p>
+            </div>
+          </aside>
         </div>
 
         <!-- Right column: Recommended Architecture, Operational Gains & Dispatch -->
-        <div class="glass-subcard flex flex-col justify-between rounded-[24px] p-5 sm:p-6 lg:col-span-5">
+        <div class="glass-subcard flex flex-col justify-between rounded-[24px] p-5 sm:p-7 lg:col-span-5 lg:p-8">
           <div
             [class.scope-summary-slide-a]="summarySlide().active && !summarySlide().alt"
             [class.scope-summary-slide-b]="summarySlide().active && summarySlide().alt"
           >
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
               <span class="text-sm font-semibold text-ink">O que sua empresa ganha</span>
               <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
                 <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
@@ -147,9 +177,9 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </div>
 
             <!-- Operational Gains FIRST (80% Business Value) -->
-            <div class="mt-4">
+            <div class="mt-5">
               <span class="text-xs font-medium text-muted">Resultados práticos na operação</span>
-              <ul class="mt-2.5 space-y-2.5">
+              <ul class="mt-3 space-y-3">
                 @for (gain of operationalGains(); track gain) {
                   <li class="flex items-start gap-2.5 text-sm leading-snug text-secondary">
                     <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -162,18 +192,18 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </div>
 
             <!-- Structured Technical Briefing Preview -->
-            <div class="mt-5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5">
-              <div class="flex items-center justify-between gap-2">
+            <div class="mt-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-ink">Resumo pronto para envio</span>
                 <span class="text-xs text-muted">Atendimento sob sigilo (NDA)</span>
               </div>
-              <pre class="metric-mono mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
+              <pre class="metric-mono mt-2.5 max-h-44 overflow-y-auto whitespace-pre-wrap break-words text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
             </div>
 
             <!-- Recommended Stack Pills (20% Technical Credibility in Background) -->
-            <div class="mt-4">
+            <div class="mt-5">
               <span class="text-xs font-medium text-muted">Base tecnológica prevista (para validação do seu TI)</span>
-              <div class="mt-2 flex flex-wrap gap-1.5">
+              <div class="mt-2.5 flex flex-wrap gap-2">
                 @for (tech of recommendedStack(); track tech) {
                   <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-2.5 py-0.5 text-[0.7rem] font-medium text-secondary">
                     {{ tech }}
@@ -183,14 +213,14 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </div>
           </div>
 
-          <div class="mt-6 space-y-3">
+          <div class="mt-7 space-y-3.5">
             @if (validationWarning()) {
               <p role="alert" class="rounded-2xl bg-[var(--status-amber-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-amber)]">
                 {{ validationWarning() }}
               </p>
             }
 
-            <div class="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+            <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <button
                 type="button"
                 trdPressMotion
@@ -323,12 +353,12 @@ export class ScopeSimulatorComponent {
     {
       id: 'sustentacao-legado',
       title: 'Sustentação de Sistema Legado',
-      domain: 'Confiabilidade N3 e acordo de nível de serviço',
+      domain: 'Estabilização e acompanhamento contínuo',
       summary:
         'Assunção técnica documentada de software já em produção, otimização de banco SQL, correções estruturais e evolução contínua.',
       recommendedStack: ['Java 17/21', 'Spring Data JPA', 'PostgreSQL Tuning', 'Liquibase'],
       operationalGain:
-        'Blindagem contra paradas críticas com primeira resposta qualificada P1 em contrato e fim da dependência de pessoa única.',
+        'Estabilização estrutural do sistema em produção, suporte direto em horário comercial e fim da dependência de pessoa única.',
     },
   ];
 
@@ -346,7 +376,7 @@ export class ScopeSimulatorComponent {
     {
       id: 'legado',
       label: 'Sistema legado',
-      summary: 'Sistema vital em produção demandando diagnóstico SQL, documentação e SLA contratual.',
+      summary: 'Sistema vital em produção demandando diagnóstico SQL, documentação e acompanhamento contínuo.',
     },
   ];
 
@@ -386,6 +416,33 @@ export class ScopeSimulatorComponent {
       'Titularidade definitiva do código-fonte (Lei 9.609/98) e contrato formal assinado com NDA.'
     );
     return gains;
+  });
+
+  readonly zetteGuidance = computed(() => {
+    if (this.selectedIds().length === 0) {
+      return {
+        label: 'Zette · Guia de escopo',
+        headline: 'Com calma, a gente resolve.',
+        message:
+          'Marque ao menos uma frente acima para montar o resumo técnico automaticamente antes de enviar.',
+      };
+    }
+
+    if (this.confirmationChannel() !== null) {
+      return {
+        label: 'Zette · Resumo pronto',
+        headline: 'Com calma, a gente resolve.',
+        message:
+          'Seu briefing já está organizado e copiado. É só concluir o envio para alinharmos os próximos passos com clareza.',
+      };
+    }
+
+    return {
+      label: 'Zette · Guia de escopo',
+      headline: 'Com calma, a gente resolve.',
+      message:
+        'Não precisa fechar todos os detalhes técnicos agora — marque as prioridades da rotina e refinamos o desenho juntos na conversa.',
+    };
   });
 
   readonly briefingText = computed(() => {

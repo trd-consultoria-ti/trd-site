@@ -96,11 +96,11 @@ import {
                 <span class="glass-chip px-3.5 py-1 text-xs font-semibold text-ink">
                   Sistema já em operação
                 </span>
-                <span class="metric-mono text-xs font-semibold text-[var(--status-emerald)]">Urgência &lt; 2h</span>
+                <span class="text-xs font-semibold text-[var(--status-emerald)]">Suporte direto</span>
               </div>
 
               <h3 class="mt-4 text-xl font-bold text-ink sm:text-2xl">
-                Resgate, Velocidade e Suporte com SLA
+                Resgate, Velocidade e Suporte Contínuo
               </h3>
               <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
                 Ideal para empresas que já possuem um sistema vital rodando, mas sofrem com lentidão, quedas inesperadas, código sem documentação ou dependência de um único programador.
@@ -123,7 +123,7 @@ import {
                   <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
-                  <span><strong class="text-ink">Retaguarda sênior previsível:</strong> atendimento prioritário e evolução planejada mês a mês</span>
+                  <span><strong class="text-ink">Retaguarda sênior próxima:</strong> canal de atendimento em horário comercial e evolução planejada mês a mês</span>
                 </li>
               </ul>
             </div>
@@ -254,7 +254,7 @@ import {
                   <span class="text-xs font-semibold text-[var(--status-emerald)]">Governança total</span>
                 </div>
                 <p class="mt-1 text-xs leading-relaxed text-secondary">
-                  Arquitetura limpa, testes automatizados, código documentado em seu nome e acordo formal de SLA.
+                  Arquitetura limpa, testes automatizados, código documentado em seu nome e acompanhamento contínuo do sistema.
                 </p>
               </div>
             </div>

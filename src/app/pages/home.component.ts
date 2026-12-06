@@ -53,7 +53,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </h1>
 
             <p class="mt-5 max-w-xl text-base leading-relaxed text-secondary sm:text-[1.0625rem]">
-              Substituímos planilhas frágeis e softwares engessados por plataformas 100% suas — ou assumimos a estabilidade do sistema que você já usa, com resposta garantida em contrato e propriedade intelectual integral.
+              Substituímos planilhas frágeis e softwares engessados por plataformas 100% suas — ou assumimos a estabilidade do sistema que você já usa, com suporte direto de quem construiu e propriedade intelectual integral.
             </p>
 
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -77,22 +77,22 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </div>
 
             <dl class="mt-9 grid grid-cols-3 gap-4 border-t border-[var(--glass-outline)] pt-6">
-              <div class="sla-metric-item">
-                <dt class="text-xs font-medium text-muted">Resposta em urgências</dt>
-                <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
-                  <trd-odometer value="< 2h" [eager]="true" />
+              <div class="hero-metric-item">
+                <dt class="text-xs font-medium text-muted">Atendimento direto</dt>
+                <dd class="mt-1 text-base font-bold text-ink sm:text-lg">
+                  Com quem construiu
                 </dd>
               </div>
-              <div class="sla-metric-item">
+              <div class="hero-metric-item">
                 <dt class="text-xs font-medium text-muted">Sistema no seu nome</dt>
                 <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
                   <trd-odometer value="100%" [eager]="true" />
                 </dd>
               </div>
-              <div class="sla-metric-item">
-                <dt class="text-xs font-medium text-muted">Operação disponível</dt>
-                <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
-                  <trd-odometer value="99.9%" [eager]="true" />
+              <div class="hero-metric-item">
+                <dt class="text-xs font-medium text-muted">Acompanhamento</dt>
+                <dd class="mt-1 text-base font-bold text-ink sm:text-lg">
+                  Horário comercial
                 </dd>
               </div>
             </dl>
@@ -112,13 +112,13 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
     <!-- 3. EXPERIÊNCIA & AUTORIDADE (Componente dedicado) -->
     <app-portfolio-showcase />
 
-    <!-- 4. COMO FUNCIONA & MATRIZ SLA (Componente dedicado) -->
+    <!-- 4. COMO FUNCIONA & SUPORTE CONTÍNUO (Componente dedicado) -->
     <app-engineering-process (navigateSection)="scrollToSectionById($event)" />
 
     <!-- 5. SIMULADOR DE ESCOPO E ARQUITETURA (@defer (on idle) — 100% Benefícios, ZERO Preços) -->
-    <section id="arquitetura" class="py-16 sm:py-20">
+    <section id="arquitetura" class="py-20 sm:py-24">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div class="mb-8 max-w-3xl">
+        <div class="mb-10 max-w-3xl sm:mb-12">
           <h2 class="text-2xl font-bold text-ink sm:text-4xl">
             Monte o escopo do seu sistema em 1 minuto
           </h2>
