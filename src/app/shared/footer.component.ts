@@ -26,7 +26,7 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
               <trd-logo [size]="34" />
             </a>
             <p class="mt-4 max-w-md text-[0.95rem] leading-relaxed text-secondary">
-              Engenharia de sistemas corporativos sob medida com transferência integral de propriedade intelectual e sustentação de aplicações críticas com acordo de nível de serviço em contrato.
+              Engenharia de sistemas corporativos sob medida com transferência integral de propriedade intelectual e acompanhamento contínuo de aplicações críticas com suporte direto.
             </p>
             <div class="mt-5 flex flex-wrap gap-2.5">
               <span class="glass-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-ink">

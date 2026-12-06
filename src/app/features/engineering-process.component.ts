@@ -151,73 +151,50 @@ import { TrdPressMotionDirective } from '../core/motion';
           </div>
         </div>
 
-        <!-- Compact SLA Severity Governance Table -->
+        <!-- Direct Support & Continuous Care Model -->
         <div trdLiquidGlass="card" class="glass-panel mt-8 overflow-hidden p-6 sm:p-8">
           <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <h3 class="text-lg font-bold text-ink sm:text-xl">
-                Matriz formal de severidade e tempos de resposta em contrato
+                Acompanhamento contínuo e suporte direto com quem construiu
               </h3>
               <p class="mt-1 text-sm text-secondary">
-                Compromissos objetivos de primeira resposta qualificada em horário comercial para operações assistidas.
+                Sem fila de chamados genéricos nem repasse para terceiros — atendimento próximo em horário comercial para operações assistidas.
               </p>
             </div>
-            <span class="text-xs font-medium text-muted">Cobertura nacional em dias úteis</span>
+            <span class="text-xs font-medium text-muted">Atendimento em horário comercial</span>
           </div>
 
-          <div class="mt-5 overflow-x-auto">
-            <table class="trd-table w-full min-w-[600px] border-collapse text-left text-sm">
-              <thead>
-                <tr class="border-b border-[var(--glass-outline)] text-xs font-semibold text-muted">
-                  <th scope="col" class="py-3 pr-4">Nível</th>
-                  <th scope="col" class="py-3 px-4">Cenário operacional</th>
-                  <th scope="col" class="py-3 px-4">Primeira resposta</th>
-                  <th scope="col" class="py-3 pl-4">Canal de acionamento</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[var(--glass-outline)]">
-                <tr>
-                  <td class="py-3.5 pr-4">
-                    <span class="inline-flex rounded-full bg-[var(--status-red-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-red)]">
-                      P1 Crítico
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-4 text-secondary">Indisponibilidade total da aplicação principal ou banco de dados</td>
-                  <td class="metric-mono py-3.5 px-4 font-semibold text-ink">&lt; 2h úteis</td>
-                  <td class="py-3.5 pl-4 text-secondary">Linha direta prioritária com a arquitetura sênior</td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 pr-4">
-                    <span class="inline-flex rounded-full bg-[var(--status-amber-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-amber)]">
-                      P2 Alto
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-4 text-secondary">Degradação severa de performance ou falha em integração crítica</td>
-                  <td class="metric-mono py-3.5 px-4 font-semibold text-ink">&lt; 4h úteis</td>
-                  <td class="py-3.5 pl-4 text-secondary">Atendimento prioritário com engenheiro sênior</td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 pr-4">
-                    <span class="inline-flex rounded-full bg-[var(--accent-cyan-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
-                      P3 Médio
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-4 text-secondary">Inconsistência pontual em módulo secundário com contorno ativo</td>
-                  <td class="metric-mono py-3.5 px-4 font-semibold text-ink">&lt; 8h úteis</td>
-                  <td class="py-3.5 pl-4 text-secondary">Atendimento programado com prazo definido</td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 pr-4">
-                    <span class="inline-flex rounded-full bg-[var(--status-emerald-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-emerald)]">
-                      P4 Evolutivo
-                    </span>
-                  </td>
-                  <td class="py-3.5 px-4 text-secondary">Novas funcionalidades, relatórios executivos e melhorias planejadas</td>
-                  <td class="metric-mono py-3.5 px-4 font-semibold text-ink">Ciclo de sprint</td>
-                  <td class="py-3.5 pl-4 text-secondary">Comitê técnico de evolução</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="glass-subcard p-4 sm:p-5">
+              <span class="inline-flex rounded-full bg-[var(--accent-cyan-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
+                Contato direto
+              </span>
+              <h4 class="mt-3 text-base font-semibold text-ink">Suporte direto com quem construiu</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-secondary">
+                Você conversa diretamente com a engenharia sênior que conhece a arquitetura, o banco de dados e as regras da sua operação.
+              </p>
+            </div>
+
+            <div class="glass-subcard p-4 sm:p-5">
+              <span class="inline-flex rounded-full bg-[var(--status-emerald-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-emerald)]">
+                Janela comercial
+              </span>
+              <h4 class="mt-3 text-base font-semibold text-ink">Canal de atendimento em horário comercial</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-secondary">
+                Atendimento organizado via WhatsApp corporativo e e-mail institucional, de segunda a sexta, das 08h às 19h (horário de Brasília).
+              </p>
+            </div>
+
+            <div class="glass-subcard p-4 sm:p-5">
+              <span class="inline-flex rounded-full bg-[var(--accent-cyan-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
+                Evolução planejada
+              </span>
+              <h4 class="mt-3 text-base font-semibold text-ink">Acompanhamento contínuo do sistema</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-secondary">
+                Manutenção preventiva, ajustes de performance, atualizações de segurança e novas funcionalidades planejadas conforme a empresa cresce.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -280,20 +257,20 @@ export class EngineeringProcessComponent {
       artifactCode: 'Virada segura',
     },
     {
-      id: 'entrega-sla',
+      id: 'entrega-suporte',
       index: '04',
       title: 'Sistema no Seu Nome e Suporte',
       subtitle: 'Propriedade 100% sua e retaguarda sênior opcional',
       description:
-        'Com a plataforma rodando em produção, transferimos 100% da propriedade do código para a sua empresa (Lei 9.609/98) e disponibilizamos suporte contínuo com tempo de resposta garantido em contrato.',
+        'Com a plataforma rodando em produção, transferimos 100% da propriedade do código para a sua empresa (Lei 9.609/98) e disponibilizamos acompanhamento contínuo com suporte direto em horário comercial.',
       deliverables: [
         'Código-fonte completo e documentado sob titularidade da sua empresa',
         'Rotinas automáticas de backup e manual simples de operação',
         'Garantia integral sobre tudo o que foi homologado e entregue',
-        'Plano opcional de suporte e evolução contínua com SLA de urgência < 2h',
+        'Plano opcional de acompanhamento contínuo e suporte direto com quem construiu',
       ],
       checkpoint: 'Sua empresa dona da própria tecnologia, sem dependência forçada',
-      artifactCode: '100% seu + SLA',
+      artifactCode: '100% seu + Suporte',
     },
   ];
 

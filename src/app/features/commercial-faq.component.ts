@@ -118,7 +118,7 @@ export class CommercialFaqComponent {
       id: 'suporte',
       question: 'Vocês continuam dando suporte depois que o sistema entra no ar?',
       answer:
-        'Sim. Todo projeto conta com garantia sobre o escopo entregue e treinamento para sua equipe. Se desejar continuidade, oferecemos planos opcionais de suporte e evolução mensal com tempo de resposta garantido em contrato (urgências críticas em menos de 2 horas úteis).',
+        'Sim. Todo projeto conta com garantia sobre o escopo entregue e treinamento para sua equipe. Se desejar continuidade, oferecemos planos opcionais de acompanhamento contínuo e evolução mensal, com suporte direto com quem construiu em canal de atendimento em horário comercial.',
     },
   ];
 

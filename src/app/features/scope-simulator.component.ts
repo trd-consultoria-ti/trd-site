@@ -353,12 +353,12 @@ export class ScopeSimulatorComponent {
     {
       id: 'sustentacao-legado',
       title: 'Sustentação de Sistema Legado',
-      domain: 'Confiabilidade N3 e acordo de nível de serviço',
+      domain: 'Estabilização e acompanhamento contínuo',
       summary:
         'Assunção técnica documentada de software já em produção, otimização de banco SQL, correções estruturais e evolução contínua.',
       recommendedStack: ['Java 17/21', 'Spring Data JPA', 'PostgreSQL Tuning', 'Liquibase'],
       operationalGain:
-        'Blindagem contra paradas críticas com primeira resposta qualificada P1 em contrato e fim da dependência de pessoa única.',
+        'Estabilização estrutural do sistema em produção, suporte direto em horário comercial e fim da dependência de pessoa única.',
     },
   ];
 
@@ -376,7 +376,7 @@ export class ScopeSimulatorComponent {
     {
       id: 'legado',
       label: 'Sistema legado',
-      summary: 'Sistema vital em produção demandando diagnóstico SQL, documentação e SLA contratual.',
+      summary: 'Sistema vital em produção demandando diagnóstico SQL, documentação e acompanhamento contínuo.',
     },
   ];
 

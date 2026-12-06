@@ -68,8 +68,8 @@
       "logo": "assets/logo-imprensa-nacional.png",
       "contrastMode": "native",
       "aspect": "square",
-      "metricValue": "99.9%",
-      "metricNote": "Integridade ICP-Brasil",
+      "metricValue": "ICP-Brasil",
+      "metricNote": "Integridade documental",
       "summary": "Sustentação e governança técnica na esteira de editoração, indexação e publicação oficial dos atos normativos dos Três Poderes da República.",
       "outcome": "Continuidade operacional para milhões de consultas públicas diárias, validação criptográfica documental e resposta ágil sob rito formal de mudança.",
       "stack": ["Java", "Spring Boot", "PostgreSQL", "ICP-Brasil"]
@@ -144,8 +144,8 @@
       "logo": "assets/logo-inep.svg",
       "contrastMode": "mono-invert",
       "aspect": "wide",
-      "metricValue": "< 2h",
-      "metricNote": "Prontidão em janelas MEC",
+      "metricValue": "Alta escala",
+      "metricNote": "Janelas nacionais MEC",
       "summary": "Engenharia de software e sustentação para plataformas nacionais de avaliação superior com picos severos de acessos simultâneos.",
       "outcome": "Estabilidade transacional durante inscrições nacionais massivas e consolidação segura de dados estatísticos auditáveis.",
       "stack": ["Java", "Spring Boot", "Angular", "SQL"]

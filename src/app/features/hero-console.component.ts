@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
 import { TrdOdometerComponent, TrdPressMotionDirective } from '../core/motion';
 
-type HeroFrameView = 'hub' | 'sla';
+type HeroFrameView = 'hub' | 'suporte';
 
 @Component({
   selector: 'app-hero-console',
@@ -41,12 +41,12 @@ type HeroFrameView = 'hub' | 'sla';
             type="button"
             role="tab"
             trdPressMotion
-            [attr.aria-selected]="heroView() === 'sla'"
-            [class.is-active]="heroView() === 'sla'"
-            (click)="setHeroView('sla')"
+            [attr.aria-selected]="heroView() === 'suporte'"
+            [class.is-active]="heroView() === 'suporte'"
+            (click)="setHeroView('suporte')"
             class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
           >
-            Suporte e SLA
+            Suporte Contínuo
           </button>
         </div>
       </div>
@@ -126,15 +126,15 @@ type HeroFrameView = 'hub' | 'sla';
           </div>
         </div>
       } @else {
-        <!-- View 2: Reliability & SLA Telemetry -->
-        <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Resgate e Suporte (SLA)">
+        <!-- View 2: Stability & Direct Support -->
+        <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Estabilidade e Suporte Contínuo">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-semibold text-ink">Estabilidade e Resgate de Sistemas Atuais</h2>
               <p class="text-xs text-muted">Aceleramos sistemas lentos, eliminamos quedas e assumimos o suporte</p>
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-cyan-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
-              Urgência <span class="metric-mono">&lt; 2h</span>
+              Suporte direto
             </span>
           </div>
 
@@ -168,13 +168,13 @@ type HeroFrameView = 'hub' | 'sla';
             <ul class="mt-2 space-y-1 text-xs leading-relaxed text-secondary">
               <li>• Relatório de fechamento reduzido de <strong class="text-ink">4,8 segundos</strong> para <strong class="text-ink">0,01 segundo</strong></li>
               <li>• Gargalo de banco corrigido sem parar o atendimento da equipe</li>
-              <li>• Suporte sênior garantido em contrato com resposta em até 2h úteis</li>
+              <li>• Suporte direto com quem construiu, em canal de atendimento em horário comercial</li>
             </ul>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-subcard-bg)] px-3.5 py-2.5 text-xs text-secondary">
             <span>Contrato formal com assinatura digital Gov.br e garantia jurídica completa</span>
-            <span class="font-semibold text-ink">Prontidão ativa</span>
+            <span class="font-semibold text-ink">Acompanhamento contínuo</span>
           </div>
         </div>
       }

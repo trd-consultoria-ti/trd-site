@@ -25,7 +25,7 @@
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Self-hosted JetBrains Mono for metrics, badges, SLAs, CNPJ and technical indicators */
+/* Self-hosted JetBrains Mono for metrics, badges, CNPJ and technical indicators */
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -1149,7 +1149,7 @@ input[type="search"]::-webkit-search-decoration {
    Emil Kowalski Motion & Tactile Physics (100% Composite-Only GPU)
    ============================================================ */
 
-/* 1. Micro-Pulse de Confiabilidade no Status ("99.9% Uptime") — 100% Composite-Only GPU */
+/* 1. Micro-Pulse de Status Operacional — 100% Composite-Only GPU */
 @keyframes statusPulse {
   0% {
     transform: scale(1);
@@ -1582,19 +1582,19 @@ input[type="search"]::-webkit-search-decoration {
   transform: translate3d(0, -2px, 0) scale(1);
 }
 
-.sla-metric-item {
+.hero-metric-item {
   animation: heroFadeSlide 640ms var(--ios-spring) both;
 }
 
-.sla-metric-item:nth-child(1) {
+.hero-metric-item:nth-child(1) {
   animation-delay: 100ms;
 }
 
-.sla-metric-item:nth-child(2) {
+.hero-metric-item:nth-child(2) {
   animation-delay: 190ms;
 }
 
-.sla-metric-item:nth-child(3) {
+.hero-metric-item:nth-child(3) {
   animation-delay: 280ms;
 }
 
