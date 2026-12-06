@@ -44,7 +44,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
           <!-- Hero Copy & Primary Actions -->
           <div class="hero-enter lg:col-span-5">
             <div class="glass-chip inline-flex items-center gap-2.5 px-4 py-1.5 text-xs font-semibold text-ink">
-              <span class="h-2 w-2 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
               <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
             </div>
 

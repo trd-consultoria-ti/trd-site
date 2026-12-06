@@ -46,7 +46,7 @@ interface NavAnchor {
           routerLink="/"
           (click)="handleHomeClick($event)"
           trdPressMotion
-          class="inline-flex min-h-[44px] min-w-0 items-center rounded-2xl pr-1 focus-visible:outline-2"
+          class="inline-flex min-h-[44px] shrink-0 items-center rounded-2xl pr-1 focus-visible:outline-2"
           style="background: transparent;"
           aria-label="TRD Consultoria, voltar ao início"
         >
@@ -61,16 +61,16 @@ interface NavAnchor {
               trdPressMotion
               [class.nav-link-active]="activeSection() === item.fragment"
               [attr.aria-current]="activeSection() === item.fragment ? 'location' : null"
-              class="nav-desktop-link inline-flex min-h-[44px] items-center rounded-full px-2.5 text-sm font-medium text-secondary transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.07] xl:px-3.5 xl:text-[0.925rem]"
+              class="nav-desktop-link inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-secondary transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.07] xl:px-3.5 xl:text-[0.925rem]"
             >
               {{ item.label }}
             </a>
           }
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <span
-            class="glass-chrome-pill hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-secondary md:inline-flex"
+            class="glass-chrome-pill hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-secondary md:inline-flex lg:hidden xl:inline-flex"
             title="Agenda aberta para diagnóstico inicial gratuito sob sigilo (NDA)"
           >
             <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
@@ -108,7 +108,7 @@ interface NavAnchor {
             (click)="navigateToSection($event, 'arquitetura')"
             trdPressMotion
             trdMagnetic
-            class="btn-primary-pill hidden sm:inline-flex"
+            class="btn-primary-pill hidden whitespace-nowrap sm:inline-flex"
           >
             Iniciar projeto
           </a>
