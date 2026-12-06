@@ -27,6 +27,17 @@ interface CommercialFaqItem {
             <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
               Respostas diretas sobre prazos, propriedade do sistema, suporte e como funciona o primeiro diagnóstico sem compromisso.
             </p>
+            <div class="mt-6 flex justify-center lg:mt-8 lg:justify-start">
+              <img
+                src="assets/zette-faq-explica.png"
+                alt="Zette, mascote oficial da TRD Consultoria, ajustando os óculos com um tablet nas mãos"
+                width="360"
+                height="674"
+                loading="lazy"
+                decoding="async"
+                class="zette-faq-img"
+              />
+            </div>
           </div>
 
           <div class="space-y-3 lg:col-span-8" role="region" aria-label="Dúvidas frequentes sobre contratação">

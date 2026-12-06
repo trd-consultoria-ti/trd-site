@@ -39,10 +39,10 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
   template: `
     <!-- 1. HERO (1st screen, subtle load entrance, live interactive Liquid Glass app-frame) -->
     <section id="inicio" class="relative flex min-h-[calc(100svh-70px)] items-center py-10 sm:py-14 lg:py-16">
-      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8 xl:max-w-[1360px]">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           <!-- Hero Copy & Primary Actions -->
-          <div class="hero-enter lg:col-span-6">
+          <div class="hero-enter lg:col-span-5">
             <div class="glass-chip inline-flex items-center gap-2.5 px-4 py-1.5 text-xs font-semibold text-ink">
               <span class="h-2 w-2 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
               <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
@@ -76,6 +76,19 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
               </a>
             </div>
 
+            <!-- Mobile Zette (abaixo dos botões principais, preservando a dobra inicial) -->
+            <div class="mt-5 flex justify-center lg:hidden">
+              <img
+                src="assets/zette-hero-tablet.png"
+                alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e segurando um tablet"
+                width="360"
+                height="710"
+                decoding="async"
+                fetchpriority="low"
+                class="zette-hero-img zette-hero-img--mobile"
+              />
+            </div>
+
             <dl class="mt-9 grid grid-cols-3 gap-4 border-t border-[var(--glass-outline)] pt-6">
               <div class="hero-metric-item">
                 <dt class="text-xs font-medium text-muted">Atendimento direto</dt>
@@ -98,9 +111,24 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </dl>
           </div>
 
-          <!-- Live Interactive Liquid Glass App-Frame Showcase -->
-          <div class="hero-enter-delayed lg:col-span-6">
-            <app-hero-console />
+          <!-- Live Interactive Liquid Glass App-Frame Showcase + Desktop Zette -->
+          <div class="hero-enter-delayed lg:col-span-7">
+            <div class="lg:flex lg:items-end lg:gap-3 xl:gap-4">
+              <div class="min-w-0 flex-1">
+                <app-hero-console />
+              </div>
+              <div class="hidden shrink-0 self-end lg:flex lg:items-end">
+                <img
+                  src="assets/zette-hero-tablet.png"
+                  alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e apresentando o console com um tablet"
+                  width="360"
+                  height="710"
+                  decoding="async"
+                  fetchpriority="low"
+                  class="zette-hero-img zette-hero-img--desktop"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
