@@ -113,7 +113,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 [ngModel]="contactName()"
                 (ngModelChange)="onFieldEdit('name', $event)"
                 placeholder="Ex.: Mariana Alves, Diretora de Operações"
-                class="glass-input mt-2 min-h-[46px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
               />
             </div>
             <div>
@@ -126,48 +126,54 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 [ngModel]="companyName()"
                 (ngModelChange)="onFieldEdit('company', $event)"
                 placeholder="Ex.: Grupo Horizonte Logística"
-                class="glass-input mt-2 min-h-[46px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
               />
             </div>
           </div>
-
-          <!-- Functional Mascot Guidance (Zette — Exceção oficial TRD 2026-12-06) -->
-          <aside
-            aria-label="Orientação da Zette no simulador de escopo"
-            class="mt-7 flex items-start gap-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4 sm:mt-8 sm:items-center sm:gap-4 sm:p-5"
-          >
-            <img
-              src="assets/zette-guia-escopo.webp"
-              alt="Zette, mascote oficial da TRD Consultoria, usando óculos de armação preta e camisa polo azul-marinho"
-              width="64"
-              height="64"
-              loading="lazy"
-              decoding="async"
-              class="h-14 w-14 shrink-0 rounded-2xl border border-[#C9A227]/45 bg-[#080D1A] object-cover object-top sm:h-16 sm:w-16"
-            />
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span class="text-xs font-semibold text-[var(--accent-cyan)]">
-                  {{ zetteGuidance().label }}
-                </span>
-                <span class="text-xs text-muted" aria-hidden="true">&middot;</span>
-                <span class="text-xs font-semibold text-ink">
-                  {{ zetteGuidance().headline }}
-                </span>
-              </div>
-              <p class="mt-1.5 text-sm leading-relaxed text-secondary">
-                {{ zetteGuidance().message }}
-              </p>
-            </div>
-          </aside>
         </div>
 
-        <!-- Right column: Recommended Architecture, Operational Gains & Dispatch -->
-        <div class="glass-subcard flex flex-col justify-between rounded-[24px] p-5 sm:p-7 lg:col-span-5 lg:p-8">
+        <!-- Right column: Reactive Zette Guide, Operational Gains & Dispatch -->
+        <div class="glass-subcard flex flex-col justify-between rounded-[24px] p-5 sm:p-7 lg:sticky lg:top-28 lg:col-span-5 lg:p-8">
           <div
             [class.scope-summary-slide-a]="summarySlide().active && !summarySlide().alt"
             [class.scope-summary-slide-b]="summarySlide().active && summarySlide().alt"
           >
+            <!-- Reactive Zette Guidance Card (pensando -> celebrando via Signal) -->
+            <aside
+              aria-label="Orientação da Zette no simulador de escopo"
+              class="mb-5 flex items-center gap-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 sm:gap-4 sm:p-4"
+            >
+              <div class="flex h-[84px] w-[72px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[104px] sm:w-[88px]">
+                <img
+                  [src]="zetteSimulatorAsset()"
+                  [class.zette-pose-celebrate]="isDiagnosed()"
+                  [alt]="
+                    isDiagnosed()
+                      ? 'Zette celebrando a conclusão do diagnóstico de escopo'
+                      : 'Zette pensando e guiando a montagem do escopo do sistema'
+                  "
+                  width="420"
+                  height="840"
+                  loading="lazy"
+                  decoding="async"
+                  class="zette-bust-mask h-[80px] w-auto object-contain object-bottom sm:h-[100px]"
+                />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="text-xs font-semibold text-[var(--accent-cyan)]">
+                    {{ zetteGuidance().label }}
+                  </span>
+                  <span class="text-xs text-muted" aria-hidden="true">&middot;</span>
+                  <span class="text-xs font-semibold text-ink">
+                    {{ zetteGuidance().headline }}
+                  </span>
+                </div>
+                <p class="mt-1 text-xs leading-relaxed text-secondary sm:text-sm">
+                  {{ zetteGuidance().message }}
+                </p>
+              </div>
+            </aside>
             <div class="flex flex-wrap items-center justify-between gap-2.5">
               <span class="text-sm font-semibold text-ink">O que sua empresa ganha</span>
               <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
@@ -215,7 +221,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
 
           <div class="mt-7 space-y-3.5">
             @if (validationWarning()) {
-              <p role="alert" class="rounded-2xl bg-[var(--status-amber-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-amber)]">
+              <p role="alert" class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-red)]">
                 {{ validationWarning() }}
               </p>
             }
@@ -226,7 +232,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 trdPressMotion
                 trdMagnetic
                 (click)="dispatchBriefing('whatsapp')"
-                class="btn-primary-pill w-full whitespace-nowrap sm:flex-1 lg:w-full"
+                class="btn-primary-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full"
               >
                 <trd-whatsapp-icon [size]="18" />
                 Enviar no WhatsApp
@@ -236,7 +242,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 type="button"
                 trdPressMotion
                 (click)="dispatchBriefing('email')"
-                class="btn-glass-pill w-full whitespace-nowrap sm:flex-1 lg:w-full"
+                class="btn-glass-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -391,6 +397,12 @@ export class ScopeSimulatorComponent {
   readonly summarySlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
 
   readonly selectedIdSet = computed(() => new Set(this.selectedIds()));
+  readonly isDiagnosed = computed(() => this.confirmationChannel() !== null);
+  readonly zetteSimulatorAsset = computed(() =>
+    this.isDiagnosed()
+      ? 'assets/zette/zette-simulador-celebrando.webp'
+      : 'assets/zette/zette-simulador-pensando.webp'
+  );
 
   readonly selectedModules = computed(() => {
     const set = this.selectedIdSet();

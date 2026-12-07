@@ -32,11 +32,11 @@ import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
     <div class="trd-scroll-progress" aria-hidden="true"></div>
     <div class="trd-ambient-backdrop" aria-hidden="true"></div>
     <div class="relative z-[1] flex min-h-[100dvh] w-full flex-col">
-      <app-navbar />
-      <main id="main" class="flex flex-1 flex-col min-h-[100dvh] w-full">
+      <app-navbar (mobileMenuOpenChange)="mobileDrawerOpen.set($event)" />
+      <main id="main" [attr.inert]="mobileDrawerOpen() ? '' : null" class="flex flex-1 flex-col min-h-[100dvh] w-full">
         <router-outlet />
       </main>
-      <app-footer />
+      <app-footer [attr.inert]="mobileDrawerOpen() ? '' : null" />
     </div>
 
     <!-- Floating WhatsApp Quick-Action (appears smoothly after scrolling past the Hero; stays under mobile drawer z-48) -->
@@ -63,6 +63,7 @@ export class AppComponent implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly showWhatsAppFab = signal(false);
+  readonly mobileDrawerOpen = signal(false);
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;

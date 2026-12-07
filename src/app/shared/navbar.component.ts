@@ -7,6 +7,7 @@ import {
   HostListener,
   PLATFORM_ID,
   inject,
+  output,
   signal,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -68,7 +69,7 @@ interface NavAnchor {
           }
         </nav>
 
-        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div class="flex shrink-0 items-center gap-3">
           <span
             class="glass-chrome-pill hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-secondary md:inline-flex lg:hidden xl:inline-flex"
             title="Agenda aberta para diagnóstico inicial gratuito sob sigilo (NDA)"
@@ -114,6 +115,7 @@ interface NavAnchor {
           </a>
 
           <button
+            id="mobile-menu-trigger"
             type="button"
             (click)="toggleMobileMenu()"
             trdPressMotion
@@ -144,7 +146,8 @@ interface NavAnchor {
           trdLiquidGlass="overlay"
           class="mobile-glass-drawer px-5 pb-6 pt-4 lg:hidden"
           [class.is-closing]="mobileClosing()"
-          role="region"
+          role="dialog"
+          aria-modal="true"
           aria-label="Menu móvel institucional"
         >
           <div class="mb-3 flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-slate-900/[0.03] px-3.5 py-2 text-xs text-secondary dark:bg-white/[0.04]">
@@ -189,6 +192,8 @@ export class NavbarComponent implements AfterViewInit {
   private readonly doc = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+
+  readonly mobileMenuOpenChange = output<boolean>();
 
   readonly mobileOpen = signal(false);
   readonly mobileClosing = signal(false);
@@ -369,6 +374,12 @@ export class NavbarComponent implements AfterViewInit {
     this.isToggling = true;
     this.mobileClosing.set(false);
     this.mobileOpen.set(true);
+    this.mobileMenuOpenChange.emit(true);
+
+    setTimeout(() => {
+      const firstLink = this.doc.querySelector<HTMLElement>('#mobile-glass-drawer nav a');
+      firstLink?.focus();
+    }, 60);
 
     this.toggleTimer = setTimeout(() => {
       this.isToggling = false;
@@ -376,23 +387,30 @@ export class NavbarComponent implements AfterViewInit {
     }, 280);
   }
 
-  closeMobileMenu(immediate = false): void {
+  closeMobileMenu(immediate = false, restoreFocus = false): void {
     this.clearDrawerTimers();
     if (!this.mobileOpen()) return;
+
+    const finalizeClose = () => {
+      this.mobileClosing.set(false);
+      this.mobileOpen.set(false);
+      this.mobileMenuOpenChange.emit(false);
+      if (restoreFocus) {
+        this.doc.getElementById('mobile-menu-trigger')?.focus();
+      }
+    };
 
     const prefersReduced =
       this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
     if (immediate || prefersReduced) {
-      this.mobileClosing.set(false);
-      this.mobileOpen.set(false);
+      finalizeClose();
       return;
     }
 
     this.mobileClosing.set(true);
     this.closeTimer = setTimeout(() => {
-      this.mobileClosing.set(false);
-      this.mobileOpen.set(false);
+      finalizeClose();
       this.closeTimer = null;
     }, 180);
   }
@@ -400,7 +418,7 @@ export class NavbarComponent implements AfterViewInit {
   @HostListener('document:keydown.escape')
   onEscape(): void {
     if (this.mobileOpen()) {
-      this.closeMobileMenu();
+      this.closeMobileMenu(false, true);
     }
   }
 

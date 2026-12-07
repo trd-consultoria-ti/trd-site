@@ -11,18 +11,17 @@ type HeroFrameView = 'hub' | 'suporte';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
-      trdLiquidGlass="overlay"
-      class="glass-panel-strong overflow-hidden p-4"
+      trdLiquidGlass="card"
+      class="glass-panel-strong overflow-hidden p-4 sm:p-5"
       role="region"
       aria-label="Demonstração interativa de arquitetura TRD"
     >
       <!-- Window Header + Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--glass-outline)] pb-3.5">
-        <div class="flex min-w-0 items-center gap-1.5">
-          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#EF4444]/80" aria-hidden="true"></span>
-          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#F59E0B]/80" aria-hidden="true"></span>
-          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#10B981]/80" aria-hidden="true"></span>
-          <span class="ml-1 truncate whitespace-nowrap text-xs font-semibold text-muted">Console Operacional TRD</span>
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
+          <span class="metric-mono shrink-0 text-xs font-semibold text-[var(--accent-cyan)]">TRD-CORE</span>
+          <span class="truncate whitespace-nowrap text-xs text-muted">// Telemetria de Operação</span>
         </div>
 
         <div class="segmented-track w-full sm:w-auto" role="tablist" aria-label="Alternar visão do sistema">

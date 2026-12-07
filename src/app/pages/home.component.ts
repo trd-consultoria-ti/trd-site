@@ -7,7 +7,6 @@ import {
   PLATFORM_ID,
   inject,
 } from '@angular/core';
-import { TrdLiquidGlassDirective } from '../core/liquid-glass';
 import {
   TrdMagneticDirective,
   TrdOdometerComponent,
@@ -32,7 +31,6 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
     ScopeSimulatorComponent,
     CommercialFaqComponent,
     ContactCtaComponent,
-    TrdLiquidGlassDirective,
     TrdPressMotionDirective,
     TrdMagneticDirective,
     TrdOdometerComponent,
@@ -42,36 +40,36 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
     <!-- 1. HERO (1st screen: immediate presence, TRD signature typography + Zette Liquid Glass Showcase) -->
     <section
       id="inicio"
-      class="relative pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-9 lg:pb-24 xl:pt-11 xl:pb-32"
+      class="relative pt-4 pb-10 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-20 xl:pt-10 xl:pb-24"
     >
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+        <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           <!-- Hero Copy & Primary Actions -->
           <div class="hero-enter lg:col-span-7">
-            <div class="glass-chip inline-flex items-center gap-2.5 px-4 py-1.5 text-xs font-semibold text-ink">
-              <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
+            <div class="glass-chip inline-flex items-center gap-2.5 px-3.5 py-1.5 text-xs font-semibold text-ink sm:px-4">
+              <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
               <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
             </div>
 
             <h1
-              class="mt-4 max-w-[21ch] text-[2.05rem] font-bold leading-[1.08] tracking-[-0.032em] text-ink sm:text-[2.75rem] lg:text-[2.95rem] xl:text-[3.35rem]"
+              class="mt-4 max-w-[21ch] text-[clamp(1.85rem,6.2vw,2.35rem)] font-bold leading-[1.09] tracking-[-0.032em] text-ink sm:text-[2.65rem] lg:text-[clamp(2.85rem,3.5vw,3.4rem)] lg:leading-[1.07]"
               style="text-wrap: balance;"
             >
               Seu sistema próprio, feito para a sua operação —
               <span class="hero-accent-text">sem pagar licença por usuário</span>
             </h1>
 
-            <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-secondary sm:text-[1.0625rem]">
+            <p class="mt-4 max-w-[56ch] text-[0.95rem] leading-relaxed text-secondary sm:mt-5 sm:text-[1.0625rem]">
               Substituímos planilhas frágeis e softwares engessados por plataformas 100% suas — ou assumimos a estabilidade do sistema que você já usa, com suporte direto de quem construiu e propriedade intelectual integral.
             </p>
 
-            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div class="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#arquitetura"
                 (click)="scrollToSection($event, 'arquitetura')"
                 trdPressMotion
                 trdMagnetic
-                class="btn-primary-pill w-full sm:w-auto"
+                class="btn-primary-pill min-h-[48px] w-full sm:w-auto"
               >
                 Montar meu projeto
               </a>
@@ -79,26 +77,67 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
                 href="#experiencia"
                 (click)="scrollToSection($event, 'experiencia')"
                 trdPressMotion
-                class="btn-glass-pill w-full sm:w-auto"
+                class="btn-glass-pill min-h-[48px] w-full sm:w-auto"
               >
                 Ver resultados reais
               </a>
             </div>
 
-            <dl class="mt-8 grid grid-cols-1 gap-3.5 border-t border-[var(--glass-outline)] pt-5 min-[420px]:grid-cols-3 min-[420px]:gap-3 sm:mt-9 sm:gap-4 sm:pt-6">
-              <div class="hero-metric-item min-w-0 break-words">
+            <!-- Mobile Above-the-Fold Compact Editorial Card (<= 767px: H1 + Lead + 2 CTAs + Zette LCP na 1ª tela) -->
+            <div class="glass-card mt-5 flex items-center gap-3.5 p-3.5 md:hidden">
+              <div class="flex h-[124px] w-[104px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)]">
+                <img
+                  src="assets/zette/zette-hero-resolve-sm.webp"
+                  alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho e apresentando checklist entregue no tablet"
+                  width="360"
+                  height="710"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="zette-bust-mask h-[120px] w-[104px] object-cover object-top"
+                />
+              </div>
+              <div class="min-w-0 flex-1 space-y-2.5">
+                <div class="flex items-start gap-2">
+                  <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--status-emerald-soft)] text-[var(--status-emerald)]" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold leading-tight text-ink">100% Código Próprio</p>
+                    <p class="metric-mono text-[0.6875rem] font-medium text-muted">Lei 9.609/98</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold leading-tight text-ink">Zero licença por usuário</p>
+                    <p class="text-[0.6875rem] font-medium text-muted">Base no seu CNPJ</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <dl class="mt-6 grid grid-cols-1 gap-3.5 border-t border-[var(--glass-outline)] pt-5 min-[420px]:grid-cols-3 min-[420px]:gap-3 sm:mt-8 sm:gap-0 sm:divide-x sm:divide-[var(--glass-outline)] sm:pt-6">
+              <div class="hero-metric-item min-w-0 break-words sm:pr-4">
                 <dt class="text-xs font-medium text-muted">Atendimento direto</dt>
                 <dd class="mt-1 text-base font-bold text-ink sm:text-lg">
                   Com quem construiu
                 </dd>
               </div>
-              <div class="hero-metric-item min-w-0 break-words">
+              <div class="hero-metric-item min-w-0 break-words sm:px-4">
                 <dt class="text-xs font-medium text-muted">Sistema no seu nome</dt>
                 <dd class="metric-mono mt-1 text-lg font-bold text-ink sm:text-xl">
                   <trd-odometer value="100%" [eager]="true" />
                 </dd>
               </div>
-              <div class="hero-metric-item min-w-0 break-words">
+              <div class="hero-metric-item min-w-0 break-words sm:pl-4">
                 <dt class="text-xs font-medium text-muted">Acompanhamento</dt>
                 <dd class="mt-1 text-base font-bold text-ink sm:text-lg">
                   Horário comercial
@@ -107,35 +146,24 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </dl>
           </div>
 
-          <!-- Zette Protagonist Showcase (TRD Architectural Liquid Glass — Light & Dark native) -->
-          <div class="lg:col-span-5">
-            <div class="zette-hero-stage relative mx-auto flex w-full max-w-[420px] flex-col items-center justify-end pt-3 pb-1 lg:max-w-none lg:pt-4">
-              <!-- Ambient chromatic aura backing real Liquid Glass refraction in Light & Dark -->
-              <div class="zette-showcase-aura" aria-hidden="true"></div>
-
-              <!-- Sculptural Liquid Glass Arch Portal -->
-              <div trdLiquidGlass="overlay" class="zette-showcase-portal" aria-hidden="true">
-                <div class="zette-portal-arc"></div>
-                <div class="zette-portal-sheen"></div>
-                <div class="zette-portal-pedestal"></div>
-              </div>
-
-              <!-- Mascot Protagonist -->
+          <!-- Zette Protagonist Showcase (Tablet & Desktop >= 768px: clean RGBA mascot over canvas + subtle contact shadow + 2 Liquid Glass proof cards) -->
+          <div class="hidden md:block lg:col-span-5">
+            <div class="zette-hero-stage relative mx-auto flex w-full max-w-[420px] flex-col items-center justify-end pt-2 pb-1 lg:max-w-none lg:pt-3">
               <img
-                src="assets/zette-hero-tablet.png"
+                src="assets/zette/zette-hero-resolve.webp"
+                srcset="assets/zette/zette-hero-resolve-sm.webp 360w, assets/zette/zette-hero-resolve.webp 580w"
+                sizes="(min-width: 1024px) 260px, 170px"
                 alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e segurando um tablet"
-                width="360"
-                height="710"
+                width="580"
+                height="1144"
                 decoding="async"
                 fetchpriority="high"
                 class="zette-hero-img relative z-10"
               />
 
-              <!-- Realistic contact shadow -->
               <div class="zette-stage-floor" aria-hidden="true"></div>
 
-              <!-- 2 Minimal Liquid Glass Floating Proof Cards (grid below on <xl, anchored edges on xl+ — zero face/tablet overlap) -->
-              <div class="zette-float-deck mt-4 grid w-full grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 xl:pointer-events-none xl:mt-0 xl:block">
+              <div class="zette-float-deck mt-5 grid w-full grid-cols-2 gap-2.5 xl:pointer-events-none xl:mt-0 xl:block">
                 <div class="zette-float-card zette-float-card--primary">
                   <span class="zette-float-icon zette-float-icon--emerald" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -169,19 +197,27 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
       </div>
     </section>
 
-    <!-- 2. CONSOLE OPERACIONAL INTERATIVO (Seção dedicada no corpo do site) -->
-    <section id="console" class="py-16 sm:py-20 lg:py-24" aria-labelledby="console-heading">
+    <!-- Divisor Óptico 1A -> 1B -->
+    <div class="mx-auto max-w-[1040px] px-5 sm:px-8" aria-hidden="true">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-[var(--accent-cyan-border)] to-transparent opacity-70"></div>
+    </div>
+
+    <!-- 2. CONSOLE OPERACIONAL INTERATIVO (Ato 1B: inversão de eixo Desktop — Console esq / Copy dir) -->
+    <section id="console" class="py-14 sm:py-20 lg:py-24" aria-labelledby="console-heading">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div class="lg:col-span-5">
+          <div class="order-1 lg:order-2 lg:col-span-5">
+            <span class="metric-mono inline-block text-xs font-semibold tracking-wider text-[var(--accent-cyan)]">
+              00 // CONSOLE OPERACIONAL
+            </span>
             <h2
               id="console-heading"
-              class="text-2xl font-bold text-ink sm:text-4xl"
+              class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.5rem]"
               style="text-wrap: balance;"
             >
               Veja na prática como sua operação ganha controle em um só lugar
             </h2>
-            <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
+            <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-secondary sm:text-lg">
               Alterne entre um sistema próprio sob medida e o suporte contínuo para aplicações em produção. Clique nos módulos ao lado para inspecionar cada fluxo.
             </p>
 
@@ -207,7 +243,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </ul>
           </div>
 
-          <div class="min-w-0 lg:col-span-7">
+          <div class="order-2 min-w-0 lg:order-1 lg:col-span-7">
             <app-hero-console />
           </div>
         </div>
@@ -224,13 +260,16 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
     <app-engineering-process (navigateSection)="scrollToSectionById($event)" />
 
     <!-- 5. SIMULADOR DE ESCOPO E ARQUITETURA (@defer (on idle) — 100% Benefícios, ZERO Preços) -->
-    <section id="arquitetura" class="py-20 sm:py-24">
+    <section id="arquitetura" class="py-20 lg:py-28">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div class="mb-10 max-w-3xl sm:mb-12">
-          <h2 class="text-2xl font-bold text-ink sm:text-4xl">
+          <span class="metric-mono inline-block text-xs font-semibold tracking-wider text-[var(--accent-cyan)]">
+            04 // DIAGNÓSTICO DE ESCOPO
+          </span>
+          <h2 class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.5rem]">
             Monte o escopo do seu sistema em 1 minuto
           </h2>
-          <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
+          <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-secondary sm:text-lg">
             Selecione as áreas da sua empresa que precisam de controle, veja os ganhos diretos para a operação e envie seu pedido pronto para o nosso arquiteto responsável.
           </p>
         </div>
