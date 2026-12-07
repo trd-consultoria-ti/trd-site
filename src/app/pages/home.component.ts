@@ -39,10 +39,10 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- 1. HERO (1st screen: editorial copy + Zette Liquid Glass Showcase) -->
+    <!-- 1. HERO (1st screen: immediate presence, TRD signature typography + Zette Liquid Glass Showcase) -->
     <section
       id="inicio"
-      class="relative flex items-center pt-5 pb-10 sm:pt-8 sm:pb-12 lg:min-h-[calc(100svh-80px)] lg:py-8 xl:py-10"
+      class="relative pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-9 lg:pb-24 xl:pt-11 xl:pb-32"
     >
       <div class="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
@@ -54,10 +54,11 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </div>
 
             <h1
-              class="mt-4 max-w-[22ch] text-[2.05rem] font-bold leading-[1.08] tracking-[-0.032em] text-ink sm:text-[2.75rem] lg:text-[2.95rem] xl:text-[3.3rem]"
+              class="mt-4 max-w-[21ch] text-[2.05rem] font-bold leading-[1.08] tracking-[-0.032em] text-ink sm:text-[2.75rem] lg:text-[2.95rem] xl:text-[3.35rem]"
               style="text-wrap: balance;"
             >
-              Seu sistema próprio, feito para a sua operação — sem pagar licença por usuário
+              Seu sistema próprio, feito para a sua operação —
+              <span class="hero-accent-text">sem pagar licença por usuário</span>
             </h1>
 
             <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-secondary sm:text-[1.0625rem]">
@@ -106,15 +107,20 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </dl>
           </div>
 
-          <!-- Zette Protagonist Showcase (TRD Liquid Glass Optical Stage — zero caption) -->
+          <!-- Zette Protagonist Showcase (TRD Architectural Liquid Glass — Light & Dark native) -->
           <div class="lg:col-span-5">
-            <div class="zette-hero-stage relative mx-auto flex w-full max-w-[400px] flex-col items-center justify-end pt-4 pb-2 lg:max-w-none lg:pt-6">
-              <div trdLiquidGlass="overlay" class="zette-stage-lens glass-panel-strong" aria-hidden="true">
-                <div class="zette-stage-grid"></div>
-                <div class="zette-stage-halo"></div>
-                <div class="zette-stage-ring"></div>
+            <div class="zette-hero-stage relative mx-auto flex w-full max-w-[420px] flex-col items-center justify-end pt-3 pb-1 lg:max-w-none lg:pt-4">
+              <!-- Ambient chromatic aura backing real Liquid Glass refraction in Light & Dark -->
+              <div class="zette-showcase-aura" aria-hidden="true"></div>
+
+              <!-- Sculptural Liquid Glass Arch Portal -->
+              <div trdLiquidGlass="overlay" class="zette-showcase-portal" aria-hidden="true">
+                <div class="zette-portal-arc"></div>
+                <div class="zette-portal-sheen"></div>
+                <div class="zette-portal-pedestal"></div>
               </div>
 
+              <!-- Mascot Protagonist -->
               <img
                 src="assets/zette-hero-tablet.png"
                 alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e segurando um tablet"
@@ -125,7 +131,38 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
                 class="zette-hero-img relative z-10"
               />
 
+              <!-- Realistic contact shadow -->
               <div class="zette-stage-floor" aria-hidden="true"></div>
+
+              <!-- 2 Minimal Liquid Glass Floating Proof Cards (grid below on <xl, anchored edges on xl+ — zero face/tablet overlap) -->
+              <div class="zette-float-deck mt-4 grid w-full grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 xl:pointer-events-none xl:mt-0 xl:block">
+                <div class="zette-float-card zette-float-card--primary">
+                  <span class="zette-float-icon zette-float-icon--emerald" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold leading-tight text-ink">100% Código Próprio</p>
+                    <p class="metric-mono mt-0.5 text-[0.6875rem] font-medium text-muted">Lei 9.609/98</p>
+                  </div>
+                </div>
+
+                <div class="zette-float-card zette-float-card--secondary">
+                  <span class="zette-float-icon zette-float-icon--cyan" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                      <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold leading-tight text-ink">Zero licença por usuário</p>
+                    <p class="mt-0.5 text-[0.6875rem] font-medium text-muted">Base no seu CNPJ</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

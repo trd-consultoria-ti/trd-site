@@ -1602,104 +1602,200 @@ input[type="search"]::-webkit-search-decoration {
   animation: heroPanelSwitch 360ms var(--ios-spring) both;
 }
 
-/* Vitrine Óptica Liquid Glass da Zette no Hero (Light & Dark, zero caption, entrada coreografada em fases) */
+/* Assinatura cromática TRD no destaque do H1 (alto contraste em Light e Dark) */
+.hero-accent-text {
+  background-image: linear-gradient(120deg, #0B5F78 0%, #0E7490 48%, #047857 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-theme="dark"] .hero-accent-text,
+.dark .hero-accent-text {
+  background-image: linear-gradient(120deg, #22D3EE 0%, #38BDF8 46%, #34D399 100%);
+}
+
+/* Vitrine Arquitetônica Liquid Glass da Zette no Hero (Light & Dark nativos com profundidade em camadas) */
 .zette-hero-stage {
   isolation: isolate;
 }
 
-.zette-stage-lens {
+.zette-showcase-aura {
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  top: 48%;
   z-index: 0;
-  width: min(86%, 320px);
+  width: min(94%, 390px);
   height: 76%;
+  transform: translate(-50%, -48%);
+  border-radius: 9999px;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 62% at 38% 36%, rgba(6, 182, 212, 0.34), transparent 72%),
+    radial-gradient(56% 54% at 68% 68%, rgba(5, 150, 105, 0.24), transparent 74%),
+    radial-gradient(52% 48% at 50% 84%, rgba(14, 116, 144, 0.2), transparent 75%);
+  filter: blur(34px);
+}
+
+[data-theme="dark"] .zette-showcase-aura,
+.dark .zette-showcase-aura {
+  background:
+    radial-gradient(60% 62% at 38% 36%, rgba(34, 211, 238, 0.28), transparent 72%),
+    radial-gradient(56% 54% at 68% 68%, rgba(52, 211, 153, 0.2), transparent 74%),
+    radial-gradient(54% 46% at 50% 84%, rgba(6, 182, 212, 0.24), transparent 76%);
+}
+
+.zette-showcase-portal {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(82%, 310px);
+  height: 82%;
   transform: translateX(-50%);
-  border-radius: 36px;
+  border-radius: 170px 170px 34px 34px;
   overflow: hidden;
   pointer-events: none;
-  animation: zetteStageSettle 560ms var(--ios-spring) both;
-  transition: transform 360ms var(--ios-spring), border-color 260ms ease;
+  background-color: rgba(255, 255, 255, 0.56);
+  background-image:
+    var(--lg-rim, none),
+    linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(224, 247, 250, 0.62) 48%,
+      rgba(209, 250, 229, 0.48) 100%
+    );
+  background-origin: border-box;
+  background-clip: border-box, padding-box;
+  -webkit-backdrop-filter: blur(26px) saturate(215%);
+  backdrop-filter: blur(26px) saturate(215%);
+  border: 1.5px solid rgba(14, 116, 144, 0.28);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -16px 32px -14px rgba(14, 116, 144, 0.2),
+    0 30px 62px -22px rgba(14, 116, 144, 0.32),
+    0 14px 28px -14px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.72);
+  animation: zetteStageSettle 580ms var(--ios-spring) both;
+  transition: transform 360ms var(--ios-spring), border-color 260ms ease, box-shadow 300ms ease;
 }
 
 @media (min-width: 1024px) {
-  .zette-stage-lens {
-    width: min(88%, 400px);
-    height: 78%;
-    border-radius: 42px;
+  .zette-showcase-portal {
+    width: min(76%, 350px);
+    height: 84%;
+    border-radius: 190px 190px 38px 38px;
   }
 }
 
-.zette-hero-stage:hover .zette-stage-lens {
-  transform: translateX(-50%) scale(1.016);
+@media (max-width: 1279px) {
+  .zette-showcase-portal {
+    bottom: 72px;
+    height: calc(100% - 140px);
+  }
 }
 
-.zette-stage-grid {
+@media (max-width: 359px) {
+  .zette-showcase-portal {
+    bottom: 138px;
+    height: calc(100% - 196px);
+  }
+}
+
+[data-theme="dark"] .zette-showcase-portal,
+.dark .zette-showcase-portal {
+  background-color: rgba(11, 15, 25, 0.56);
+  background-image:
+    var(--lg-rim, none),
+    linear-gradient(
+      158deg,
+      rgba(30, 41, 59, 0.62) 0%,
+      rgba(14, 116, 144, 0.24) 54%,
+      rgba(5, 150, 105, 0.16) 100%
+    );
+  border-color: rgba(34, 211, 238, 0.34);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -18px 34px -14px rgba(34, 211, 238, 0.22),
+    0 34px 70px -18px rgba(0, 0, 0, 0.88),
+    0 12px 34px -10px rgba(6, 182, 212, 0.28);
+}
+
+.zette-hero-stage:hover .zette-showcase-portal {
+  transform: translateX(-50%) scale(1.014);
+}
+
+.zette-portal-arc {
   position: absolute;
-  inset: 0;
+  inset: 14px;
+  border-radius: 176px 176px 26px 26px;
+  border: 1px solid rgba(14, 116, 144, 0.2);
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(14, 116, 144, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 116, 144, 0.09) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(76% 72% at 50% 48%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(76% 72% at 50% 48%, #000 30%, transparent 100%);
+  animation: zetteRingFollow 760ms var(--ios-spring) 140ms both;
 }
 
-[data-theme="dark"] .zette-stage-grid,
-.dark .zette-stage-grid {
-  background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.11) 1px, transparent 1px);
+[data-theme="dark"] .zette-portal-arc,
+.dark .zette-portal-arc {
+  border-color: rgba(34, 211, 238, 0.22);
 }
 
-.zette-stage-halo {
+.zette-portal-sheen {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(240px 240px at 50% 44%, rgba(6, 182, 212, 0.24), transparent 72%),
-    radial-gradient(210px 170px at 66% 78%, rgba(5, 150, 105, 0.16), transparent 74%);
+    radial-gradient(220px 200px at 50% 34%, rgba(255, 255, 255, 0.54), transparent 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, transparent 42%, rgba(6, 182, 212, 0.12) 100%);
 }
 
-[data-theme="dark"] .zette-stage-halo,
-.dark .zette-stage-halo {
+[data-theme="dark"] .zette-portal-sheen,
+.dark .zette-portal-sheen {
   background:
-    radial-gradient(270px 270px at 50% 44%, rgba(34, 211, 238, 0.28), transparent 72%),
-    radial-gradient(220px 180px at 66% 78%, rgba(52, 211, 153, 0.18), transparent 74%);
+    radial-gradient(240px 210px at 50% 36%, rgba(34, 211, 238, 0.18), transparent 72%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 44%, rgba(52, 211, 153, 0.08) 100%);
 }
 
-.zette-stage-ring {
+.zette-portal-pedestal {
   position: absolute;
-  left: 50%;
-  top: 52%;
-  width: 78%;
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
+  left: 10%;
+  right: 10%;
+  bottom: 14px;
+  height: 36px;
   border-radius: 9999px;
-  border: 1px solid rgba(14, 116, 144, 0.18);
-  box-shadow: inset 0 0 28px rgba(6, 182, 212, 0.1);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(14, 116, 144, 0.14) 100%
+  );
+  border: 1px solid rgba(14, 116, 144, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   pointer-events: none;
-  animation: zetteRingFollow 760ms var(--ios-spring) 180ms both;
 }
 
-[data-theme="dark"] .zette-stage-ring,
-.dark .zette-stage-ring {
-  border-color: rgba(34, 211, 238, 0.24);
-  box-shadow: inset 0 0 32px rgba(34, 211, 238, 0.14);
+[data-theme="dark"] .zette-portal-pedestal,
+.dark .zette-portal-pedestal {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.16) 0%,
+    rgba(11, 15, 25, 0.56) 100%
+  );
+  border-color: rgba(34, 211, 238, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .zette-stage-floor {
   position: relative;
   z-index: 5;
-  width: min(64%, 240px);
-  height: 22px;
-  margin-top: -14px;
+  width: min(56%, 220px);
+  height: 20px;
+  margin-top: -15px;
   border-radius: 9999px;
   background: radial-gradient(
     ellipse at center,
-    rgba(15, 23, 42, 0.24) 0%,
-    rgba(14, 116, 144, 0.16) 46%,
+    rgba(15, 23, 42, 0.34) 0%,
+    rgba(14, 116, 144, 0.18) 46%,
     transparent 76%
   );
   filter: blur(4px);
@@ -1711,15 +1807,15 @@ input[type="search"]::-webkit-search-decoration {
 .dark .zette-stage-floor {
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 0, 0, 0.68) 0%,
-    rgba(34, 211, 238, 0.26) 48%,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(34, 211, 238, 0.28) 48%,
     transparent 76%
   );
 }
 
 .zette-hero-img {
   display: block;
-  height: 270px;
+  height: 280px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -1727,37 +1823,118 @@ input[type="search"]::-webkit-search-decoration {
   user-select: none;
   pointer-events: none;
   background-color: transparent;
-  filter: drop-shadow(0 18px 26px rgba(15, 23, 42, 0.22));
+  filter: drop-shadow(0 20px 26px rgba(15, 23, 42, 0.24));
   animation: zetteMascotArrive 680ms var(--ios-spring) 90ms both;
 }
 
 @media (min-width: 640px) {
   .zette-hero-img {
-    height: 320px;
+    height: 330px;
   }
 }
 
 @media (min-width: 1024px) {
   .zette-hero-img {
-    height: 380px;
+    height: 400px;
   }
 }
 
 @media (min-width: 1280px) {
   .zette-hero-img {
-    height: 440px;
+    height: 465px;
   }
 }
 
 @media (min-width: 1400px) {
   .zette-hero-img {
-    height: 480px;
+    height: 500px;
   }
 }
 
 [data-theme="dark"] .zette-hero-img,
 .dark .zette-hero-img {
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.58));
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.62));
+}
+
+/* 2 Micro-cards flutuantes Liquid Glass (ancorados nas extremidades externas em xl+, zero overlap rosto/tablet) */
+.zette-float-card {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.82);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(240, 253, 255, 0.72) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(210%);
+  backdrop-filter: blur(20px) saturate(210%);
+  border: 1px solid rgba(14, 116, 144, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 32px -12px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(14, 116, 144, 0.14);
+}
+
+[data-theme="dark"] .zette-float-card,
+.dark .zette-float-card {
+  background-color: rgba(15, 23, 42, 0.76);
+  background-image: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.68) 0%,
+    rgba(11, 15, 25, 0.72) 100%
+  );
+  border-color: rgba(34, 211, 238, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 36px -12px rgba(0, 0, 0, 0.82),
+    0 0 24px -8px rgba(6, 182, 212, 0.26);
+}
+
+.zette-float-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.zette-float-icon--emerald {
+  background-color: var(--status-emerald-soft);
+  color: var(--status-emerald);
+}
+
+.zette-float-icon--cyan {
+  background-color: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+}
+
+@media (min-width: 1280px) {
+  .zette-float-card {
+    position: absolute;
+    z-index: 20;
+    pointer-events: auto;
+  }
+
+  .zette-float-card--primary {
+    top: 5%;
+    left: -46px;
+    animation:
+      zetteCardEnter 620ms var(--ios-spring) 220ms both,
+      zetteCardDriftA 6.4s ease-in-out 900ms infinite;
+  }
+
+  .zette-float-card--secondary {
+    bottom: -24px;
+    right: 8px;
+    animation:
+      zetteCardEnter 620ms var(--ios-spring) 320ms both,
+      zetteCardDriftB 7.2s ease-in-out 1050ms infinite;
+  }
 }
 
 @keyframes zetteStageSettle {
@@ -1789,11 +1966,11 @@ input[type="search"]::-webkit-search-decoration {
 @keyframes zetteRingFollow {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92);
+    transform: scale(0.96);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: scale(1);
   }
 }
 
@@ -1805,6 +1982,35 @@ input[type="search"]::-webkit-search-decoration {
   100% {
     opacity: 1;
     transform: scaleX(1);
+  }
+}
+
+@keyframes zetteCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zetteCardDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes zetteCardDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
   }
 }
 
@@ -1853,6 +2059,17 @@ input[type="search"]::-webkit-search-decoration {
     transform: none !important;
     will-change: auto !important;
   }
+  .zette-showcase-portal,
+  .zette-portal-arc,
+  .zette-hero-img,
+  .zette-stage-floor,
+  .zette-float-card {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .zette-hero-stage:hover .zette-showcase-portal {
+    transform: translateX(-50%) !important;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1880,17 +2097,9 @@ input[type="search"]::-webkit-search-decoration {
 
   .arch-service-card.is-revealed,
   .method-step-item.is-revealed,
-  .portfolio-case-card.is-revealed,
-  .zette-stage-lens,
-  .zette-hero-img,
-  .zette-stage-ring,
-  .zette-stage-floor {
-    opacity: 1 !important;
-    animation: none !important;
-    will-change: auto !important;
-  }
-  .zette-hero-stage:hover .zette-stage-lens {
-    transform: translateX(-50%) !important;
+  .portfolio-case-card.is-revealed {
+    opacity: 1;
+    will-change: auto;
   }
 
   .method-step-item.interactive-card.is-revealed:hover {
@@ -1925,7 +2134,9 @@ input[type="search"]::-webkit-search-decoration {
   .glass-icon-btn,
   .glass-input,
   .btn-glass-pill,
-  .segmented-track {
+  .segmented-track,
+  .zette-showcase-portal,
+  .zette-float-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background-color: var(--bg-surface) !important;
@@ -1933,11 +2144,17 @@ input[type="search"]::-webkit-search-decoration {
     border: 1.5px solid var(--glass-outline) !important;
   }
 
+  .hero-accent-text {
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: var(--accent-cyan-strong) !important;
+  }
+
   .arch-service-card::before,
   .arch-service-card::after,
-  .zette-stage-grid,
-  .zette-stage-halo,
-  .zette-stage-ring {
+  .zette-showcase-aura,
+  .zette-portal-sheen {
     display: none !important;
   }
 }
@@ -1990,6 +2207,17 @@ input[type="search"]::-webkit-search-decoration {
     opacity: 1 !important;
     transform: none !important;
     will-change: auto !important;
+  }
+  .zette-showcase-portal,
+  .zette-portal-arc,
+  .zette-hero-img,
+  .zette-stage-floor,
+  .zette-float-card {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .zette-hero-stage:hover .zette-showcase-portal {
+    transform: translateX(-50%) !important;
   }
   ::view-transition-group(root),
   ::view-transition-old(root),
