@@ -43,7 +43,7 @@ interface CommercialFaqItem {
 
             <!-- Mobile & Tablet Compact Horizontal Header (< 1024px) -->
             <div class="mt-5 flex items-center gap-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 lg:hidden">
-              <div class="flex h-[72px] w-[72px] shrink-0 items-end justify-center overflow-hidden rounded-xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[88px] sm:w-[88px]">
+              <div class="flex h-[76px] w-[76px] shrink-0 items-end justify-center overflow-hidden rounded-xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[88px] sm:w-[88px]">
                 <img
                   src="assets/zette/zette-faq-transparencia.webp"
                   alt="Zette pronta para esclarecer dúvidas antes do diagnóstico"
@@ -51,7 +51,7 @@ interface CommercialFaqItem {
                   height="1040"
                   loading="lazy"
                   decoding="async"
-                  class="zette-bust-mask h-[72px] w-[72px] object-cover object-top sm:h-[88px] sm:w-[88px]"
+                  class="zette-bust-mask h-full w-full object-cover object-[50%_6%]"
                 />
               </div>
               <p class="text-sm font-medium leading-snug text-ink">

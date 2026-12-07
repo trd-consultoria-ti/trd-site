@@ -8,6 +8,9 @@ import {
   inject,
 } from '@angular/core';
 import {
+  TrdLiquidGlassDirective,
+} from '../core/liquid-glass';
+import {
   TrdMagneticDirective,
   TrdOdometerComponent,
   TrdPressMotionDirective,
@@ -31,6 +34,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
     ScopeSimulatorComponent,
     CommercialFaqComponent,
     ContactCtaComponent,
+    TrdLiquidGlassDirective,
     TrdPressMotionDirective,
     TrdMagneticDirective,
     TrdOdometerComponent,
@@ -83,44 +87,59 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
               </a>
             </div>
 
-            <!-- Mobile Above-the-Fold Compact Editorial Card (<= 767px: H1 + Lead + 2 CTAs + Zette limpa sem moldura na 1ª tela) -->
-            <div class="glass-card mt-5 flex items-center gap-3 px-3.5 py-3 md:hidden">
-              <div class="flex h-[120px] w-[86px] shrink-0 items-end justify-center">
+            <!-- Mobile Hero Balcony Showcase (< 768px: Zette bust-only emerging from Liquid Glass balcony + tablet & Hero proof pillars) -->
+            <div class="zette-balcony-stage zette-balcony-stage--mobile mt-4 md:hidden">
+              <div class="zette-bust-viewport zette-bust-viewport--mobile">
                 <img
                   src="assets/zette/zette-hero-resolve-sm.webp"
-                  alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho e apresentando checklist entregue no tablet"
+                  alt="Busto da Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho e apresentando o painel do sistema próprio no tablet"
                   width="360"
                   height="710"
                   decoding="async"
-                  class="zette-cutout-img zette-bust-mask h-[120px] w-auto max-w-full object-contain object-bottom"
+                  class="zette-hero-bust-img"
                 />
               </div>
-              <div class="min-w-0 flex-1 space-y-2.5">
-                <div class="flex items-start gap-2">
-                  <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--status-emerald-soft)] text-[var(--status-emerald)]" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                      <polyline points="9 12 11 14 15 10"></polyline>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold leading-tight text-ink">100% Código Próprio</p>
-                    <p class="metric-mono text-[0.6875rem] font-medium text-muted">Lei 9.609/98</p>
-                  </div>
+
+              <div
+                class="zette-balcony-parapet zette-balcony-parapet--mobile"
+                data-lg-engine="layer0"
+                aria-label="Destaques do sistema próprio TRD"
+              >
+                <div class="zette-balcony-sill" aria-hidden="true"></div>
+                <div class="zette-balcony-caption">
+                  <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
+                  <span>Painel entregue no seu CNPJ • Sem taxa por usuário</span>
                 </div>
-                <div class="flex items-start gap-2">
-                  <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                      <polyline points="2 17 12 22 22 17"></polyline>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold leading-tight text-ink">Zero licença por usuário</p>
-                    <p class="text-[0.6875rem] font-medium text-muted">Base no seu CNPJ</p>
+                <div class="zette-balcony-pillars">
+                  <div class="zette-balcony-pillar">
+                    <span class="zette-float-icon zette-float-icon--emerald" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold leading-tight text-ink">100% Código Próprio</p>
+                      <p class="metric-mono mt-0.5 text-[0.6875rem] font-medium text-muted">Lei 9.609/98</p>
+                    </div>
+                  </div>
+
+                  <div class="zette-balcony-pillar">
+                    <span class="zette-float-icon zette-float-icon--cyan" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold leading-tight text-ink">Zero licença</p>
+                      <p class="mt-0.5 text-[0.6875rem] font-medium text-muted">Base no seu CNPJ</p>
+                    </div>
                   </div>
                 </div>
               </div>
+              <div class="zette-balcony-slab" aria-hidden="true"></div>
             </div>
 
             <dl class="mt-6 grid grid-cols-1 gap-3.5 border-t border-[var(--glass-outline)] pt-5 min-[420px]:grid-cols-3 min-[420px]:gap-3 sm:mt-8 sm:gap-0 sm:divide-x sm:divide-[var(--glass-outline)] sm:pt-6">
@@ -145,51 +164,63 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             </dl>
           </div>
 
-          <!-- Zette Protagonist Showcase (Tablet & Desktop >= 768px: clean RGBA mascot over canvas + subtle contact shadow + 2 Liquid Glass proof cards) -->
+          <!-- Zette Protagonist Showcase (Tablet & Desktop >= 768px: Bust-only emerging from architectural Liquid Glass Balcony with tablet & Hero value pillars) -->
           <div class="hidden md:block lg:col-span-5">
-            <div class="zette-hero-stage relative mx-auto flex w-full max-w-[420px] flex-col items-center justify-end pt-2 pb-1 lg:max-w-none lg:pt-3">
-              <img
-                src="assets/zette/zette-hero-resolve.webp"
-                srcset="assets/zette/zette-hero-resolve-sm.webp 360w, assets/zette/zette-hero-resolve.webp 580w"
-                sizes="(min-width: 1280px) 240px, (min-width: 1024px) 220px, 160px"
-                alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e segurando um tablet"
-                width="580"
-                height="1144"
-                decoding="async"
-                fetchpriority="high"
-                class="zette-hero-img relative z-10"
-              />
+            <div class="zette-balcony-stage mx-auto w-full max-w-[440px] lg:max-w-[460px]">
+              <div class="zette-bust-viewport">
+                <img
+                  src="assets/zette/zette-hero-resolve.webp"
+                  alt="Busto da Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e apresentando o sistema próprio no tablet"
+                  width="580"
+                  height="1144"
+                  decoding="async"
+                  fetchpriority="high"
+                  class="zette-hero-bust-img"
+                />
+              </div>
 
-              <div class="zette-stage-floor" aria-hidden="true"></div>
-
-              <div class="zette-float-deck mt-5 grid w-full grid-cols-2 gap-2.5 xl:pointer-events-none xl:mt-0 xl:block">
-                <div class="zette-float-card zette-float-card--primary">
-                  <span class="zette-float-icon zette-float-icon--emerald" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                      <polyline points="9 12 11 14 15 10"></polyline>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold leading-tight text-ink">100% Código Próprio</p>
-                    <p class="metric-mono mt-0.5 text-[0.6875rem] font-medium text-muted">Lei 9.609/98</p>
-                  </div>
+              <div
+                trdLiquidGlass="overlay"
+                class="zette-balcony-parapet"
+                aria-label="Garantias do sistema próprio TRD"
+              >
+                <div class="zette-balcony-sill" aria-hidden="true"></div>
+                <div class="zette-balcony-caption">
+                  <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
+                  <span>Painel entregue no seu CNPJ • Sem mensalidade por usuário</span>
                 </div>
 
-                <div class="zette-float-card zette-float-card--secondary">
-                  <span class="zette-float-icon zette-float-icon--cyan" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                      <polyline points="2 17 12 22 22 17"></polyline>
-                      <polyline points="2 12 12 17 22 12"></polyline>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold leading-tight text-ink">Zero licença por usuário</p>
-                    <p class="mt-0.5 text-[0.6875rem] font-medium text-muted">Base no seu CNPJ</p>
+                <div class="zette-balcony-pillars">
+                  <div class="zette-balcony-pillar">
+                    <span class="zette-float-icon zette-float-icon--emerald" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold leading-tight text-ink sm:text-[0.8125rem]">100% Código Próprio</p>
+                      <p class="metric-mono mt-0.5 text-[0.6875rem] font-medium text-muted">Lei 9.609/98</p>
+                    </div>
+                  </div>
+
+                  <div class="zette-balcony-pillar">
+                    <span class="zette-float-icon zette-float-icon--cyan" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold leading-tight text-ink sm:text-[0.8125rem]">Zero licença por usuário</p>
+                      <p class="mt-0.5 text-[0.6875rem] font-medium text-muted">Base no seu CNPJ</p>
+                    </div>
                   </div>
                 </div>
               </div>
+
+              <div class="zette-balcony-slab" aria-hidden="true"></div>
             </div>
           </div>
         </div>

@@ -138,29 +138,40 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             [class.scope-summary-slide-a]="summarySlide().active && !summarySlide().alt"
             [class.scope-summary-slide-b]="summarySlide().active && summarySlide().alt"
           >
-            <!-- Reactive Zette Guidance Card (pensando -> celebrando via Signal) -->
+            <!-- Reactive Zette Guidance Card (pensando -> celebrando via Signal, CLS = 0) -->
             <aside
               aria-label="Orientação da Zette no simulador de escopo"
-              class="mb-5 flex items-center gap-3.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 sm:gap-4 sm:p-4"
+              class="mb-5 flex min-h-[154px] flex-col justify-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 sm:min-h-[128px] sm:flex-row sm:items-center sm:gap-4 sm:p-4"
             >
-              <div class="flex h-[84px] w-[72px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[104px] sm:w-[88px]">
-                <img
-                  [src]="zetteSimulatorAsset()"
-                  [class.zette-pose-celebrate]="isDiagnosed()"
-                  [alt]="
-                    isDiagnosed()
-                      ? 'Zette celebrando a conclusão do diagnóstico de escopo'
-                      : 'Zette pensando e guiando a montagem do escopo do sistema'
-                  "
-                  width="420"
-                  height="840"
-                  loading="lazy"
-                  decoding="async"
-                  class="zette-bust-mask h-[80px] w-auto object-contain object-bottom sm:h-[100px]"
-                />
+              <div class="flex items-center gap-3 sm:contents">
+                <div class="flex h-[76px] w-[68px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[100px] sm:w-[88px]">
+                  <img
+                    [src]="zetteSimulatorAsset()"
+                    [class.zette-pose-celebrate]="isDiagnosed()"
+                    [style.object-position]="isDiagnosed() ? '50% 30%' : '50% 6%'"
+                    [alt]="
+                      isDiagnosed()
+                        ? 'Zette celebrando a conclusão do diagnóstico de escopo'
+                        : 'Zette pensando e guiando a montagem do escopo do sistema'
+                    "
+                    width="420"
+                    height="840"
+                    loading="lazy"
+                    decoding="async"
+                    class="zette-bust-mask h-full w-full object-cover"
+                  />
+                </div>
+                <div class="min-w-0 flex-1 sm:hidden">
+                  <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
+                    {{ zetteGuidance().label }}
+                  </p>
+                  <p class="mt-0.5 text-xs font-semibold leading-snug text-ink">
+                    {{ zetteGuidance().headline }}
+                  </p>
+                </div>
               </div>
               <div class="min-w-0 flex-1">
-                <div class="space-y-0.5">
+                <div class="hidden space-y-0.5 sm:block">
                   <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
                     {{ zetteGuidance().label }}
                   </p>
@@ -168,7 +179,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                     {{ zetteGuidance().headline }}
                   </p>
                 </div>
-                <p class="mt-1 text-xs leading-relaxed text-secondary sm:text-sm">
+                <p class="text-xs leading-relaxed text-secondary sm:mt-1 sm:text-sm">
                   {{ zetteGuidance().message }}
                 </p>
               </div>

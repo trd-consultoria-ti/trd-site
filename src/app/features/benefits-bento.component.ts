@@ -48,7 +48,7 @@ import {
                   </span>
                   <span class="text-xs font-medium text-muted">Usuários ilimitados</span>
                 </div>
-                <div class="flex h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] md:hidden">
+                <div class="flex h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] md:hidden">
                   <img
                     src="assets/zette/zette-beneficios-apontando.webp"
                     alt="Zette apontando os ganhos do sistema próprio sob medida"
@@ -56,7 +56,7 @@ import {
                     height="960"
                     loading="lazy"
                     decoding="async"
-                    class="zette-bust-mask h-20 w-20 object-cover object-top"
+                    class="zette-bust-mask h-20 w-20 object-cover object-[44%_38%]"
                   />
                 </div>
               </div>

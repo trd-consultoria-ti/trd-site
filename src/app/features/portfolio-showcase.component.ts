@@ -61,21 +61,21 @@ import { ThemeService } from '../core/theme.service';
               </figcaption>
             </figure>
 
-            <!-- Mobile Compact Inline Card (<= 767px) -->
-            <div class="glass-card flex items-center gap-3.5 p-3 md:hidden">
+            <!-- Mobile Adapted Editorial Showcase (< 768px: 16:9 proportional mobile frame preserving Zette's head, glasses & tablet) -->
+            <figure class="glass-card p-2 md:hidden">
               <img
                 src="assets/zette/zette-portfolio-empresa.webp"
-                alt="Zette em ambiente corporativo executivo"
+                alt="Zette em ambiente corporativo executivo apresentando resultados de sistemas em produção"
                 width="840"
                 height="560"
                 loading="lazy"
                 decoding="async"
-                class="h-16 w-[88px] shrink-0 rounded-xl object-cover"
+                class="aspect-[16/9] max-h-[200px] w-full rounded-2xl object-cover object-[52%_18%]"
               />
-              <p class="metric-mono text-xs font-medium leading-snug text-secondary">
+              <figcaption class="metric-mono px-2 pt-2 pb-0.5 text-[0.7rem] font-medium leading-snug text-secondary">
                 Brasília • Atuação em ecossistemas críticos nacionais
-              </p>
-            </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
 

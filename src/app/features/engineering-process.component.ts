@@ -51,7 +51,7 @@ import { TrdPressMotionDirective } from '../core/motion';
                   height="1040"
                   loading="lazy"
                   decoding="async"
-                  class="zette-bust-mask h-20 w-20 object-cover object-top sm:h-24 sm:w-24"
+                  class="zette-bust-mask h-20 w-20 object-cover object-[50%_18%] sm:h-24 sm:w-24"
                 />
               </div>
               <p class="text-sm font-medium leading-snug text-ink">
