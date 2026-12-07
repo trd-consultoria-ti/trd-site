@@ -56,7 +56,7 @@ type HeroFrameView = 'hub' | 'suporte';
         <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Sistema Próprio Sob Medida">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-ink">Operação Centralizada sem Custo por Usuário</h2>
+              <h3 class="text-base font-semibold text-ink">Operação Centralizada sem Custo por Usuário</h3>
               <p class="text-xs text-muted">Vendas, campo e diretoria no mesmo sistema, com base exclusiva</p>
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
@@ -130,7 +130,7 @@ type HeroFrameView = 'hub' | 'suporte';
         <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Estabilidade e Suporte Contínuo">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-ink">Estabilidade e Resgate de Sistemas Atuais</h2>
+              <h3 class="text-base font-semibold text-ink">Estabilidade e Resgate de Sistemas Atuais</h3>
               <p class="text-xs text-muted">Aceleramos sistemas lentos, eliminamos quedas e assumimos o suporte</p>
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-cyan-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-cyan)]">

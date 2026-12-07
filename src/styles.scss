@@ -1602,41 +1602,210 @@ input[type="search"]::-webkit-search-decoration {
   animation: heroPanelSwitch 360ms var(--ios-spring) both;
 }
 
-/* Zette no Hero: PNG com recorte real (fundo 100% transparente) e proporção nativa estrita */
-.zette-hero-img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  user-select: none;
+/* Vitrine Óptica Liquid Glass da Zette no Hero (Light & Dark, zero caption, entrada coreografada em fases) */
+.zette-hero-stage {
+  isolation: isolate;
+}
+
+.zette-stage-lens {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 0;
+  width: min(86%, 320px);
+  height: 76%;
+  transform: translateX(-50%);
+  border-radius: 36px;
+  overflow: hidden;
   pointer-events: none;
-  background-color: transparent;
-  filter: drop-shadow(0 14px 22px rgba(8, 13, 26, 0.28));
+  animation: zetteStageSettle 560ms var(--ios-spring) both;
+  transition: transform 360ms var(--ios-spring), border-color 260ms ease;
 }
 
-.zette-hero-img--mobile {
-  height: 180px;
-}
-
-.zette-hero-img--desktop {
-  height: 240px;
-}
-
-@media (min-width: 1280px) {
-  .zette-hero-img--desktop {
-    height: 280px;
+@media (min-width: 1024px) {
+  .zette-stage-lens {
+    width: min(88%, 400px);
+    height: 78%;
+    border-radius: 42px;
   }
 }
 
-@media (min-width: 1380px) {
-  .zette-hero-img--desktop {
-    height: 300px;
+.zette-hero-stage:hover .zette-stage-lens {
+  transform: translateX(-50%) scale(1.016);
+}
+
+.zette-stage-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(14, 116, 144, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(76% 72% at 50% 48%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(76% 72% at 50% 48%, #000 30%, transparent 100%);
+}
+
+[data-theme="dark"] .zette-stage-grid,
+.dark .zette-stage-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.11) 1px, transparent 1px);
+}
+
+.zette-stage-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(240px 240px at 50% 44%, rgba(6, 182, 212, 0.24), transparent 72%),
+    radial-gradient(210px 170px at 66% 78%, rgba(5, 150, 105, 0.16), transparent 74%);
+}
+
+[data-theme="dark"] .zette-stage-halo,
+.dark .zette-stage-halo {
+  background:
+    radial-gradient(270px 270px at 50% 44%, rgba(34, 211, 238, 0.28), transparent 72%),
+    radial-gradient(220px 180px at 66% 78%, rgba(52, 211, 153, 0.18), transparent 74%);
+}
+
+.zette-stage-ring {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px solid rgba(14, 116, 144, 0.18);
+  box-shadow: inset 0 0 28px rgba(6, 182, 212, 0.1);
+  pointer-events: none;
+  animation: zetteRingFollow 760ms var(--ios-spring) 180ms both;
+}
+
+[data-theme="dark"] .zette-stage-ring,
+.dark .zette-stage-ring {
+  border-color: rgba(34, 211, 238, 0.24);
+  box-shadow: inset 0 0 32px rgba(34, 211, 238, 0.14);
+}
+
+.zette-stage-floor {
+  position: relative;
+  z-index: 5;
+  width: min(64%, 240px);
+  height: 22px;
+  margin-top: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.24) 0%,
+    rgba(14, 116, 144, 0.16) 46%,
+    transparent 76%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  animation: zetteFloorAnchor 680ms var(--ios-spring) 180ms both;
+}
+
+[data-theme="dark"] .zette-stage-floor,
+.dark .zette-stage-floor {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(34, 211, 238, 0.26) 48%,
+    transparent 76%
+  );
+}
+
+.zette-hero-img {
+  display: block;
+  height: 270px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transform-origin: center bottom;
+  user-select: none;
+  pointer-events: none;
+  background-color: transparent;
+  filter: drop-shadow(0 18px 26px rgba(15, 23, 42, 0.22));
+  animation: zetteMascotArrive 680ms var(--ios-spring) 90ms both;
+}
+
+@media (min-width: 640px) {
+  .zette-hero-img {
+    height: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .zette-hero-img {
+    height: 380px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .zette-hero-img {
+    height: 440px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .zette-hero-img {
+    height: 480px;
   }
 }
 
 [data-theme="dark"] .zette-hero-img,
 .dark .zette-hero-img {
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.58));
+}
+
+@keyframes zetteStageSettle {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes zetteMascotArrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.003);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zetteRingFollow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes zetteFloorAnchor {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.76);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 /* Zette na seção FAQ: PNG RGBA transparente com proporção nativa estrita em Light e Dark Theme */
@@ -1711,9 +1880,17 @@ input[type="search"]::-webkit-search-decoration {
 
   .arch-service-card.is-revealed,
   .method-step-item.is-revealed,
-  .portfolio-case-card.is-revealed {
-    opacity: 1;
-    will-change: auto;
+  .portfolio-case-card.is-revealed,
+  .zette-stage-lens,
+  .zette-hero-img,
+  .zette-stage-ring,
+  .zette-stage-floor {
+    opacity: 1 !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .zette-hero-stage:hover .zette-stage-lens {
+    transform: translateX(-50%) !important;
   }
 
   .method-step-item.interactive-card.is-revealed:hover {
@@ -1757,7 +1934,10 @@ input[type="search"]::-webkit-search-decoration {
   }
 
   .arch-service-card::before,
-  .arch-service-card::after {
+  .arch-service-card::after,
+  .zette-stage-grid,
+  .zette-stage-halo,
+  .zette-stage-ring {
     display: none !important;
   }
 }
