@@ -7,6 +7,7 @@ import {
   HostListener,
   PLATFORM_ID,
   inject,
+  output,
   signal,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -46,11 +47,11 @@ interface NavAnchor {
           routerLink="/"
           (click)="handleHomeClick($event)"
           trdPressMotion
-          class="inline-flex min-h-[44px] min-w-0 items-center rounded-2xl pr-1 focus-visible:outline-2"
+          class="inline-flex min-h-[44px] shrink-0 items-center rounded-2xl pr-1 focus-visible:outline-2"
           style="background: transparent;"
           aria-label="TRD Consultoria, voltar ao início"
         >
-          <trd-logo [size]="31" />
+          <trd-logo />
         </a>
 
         <nav class="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Navegação institucional">
@@ -61,16 +62,16 @@ interface NavAnchor {
               trdPressMotion
               [class.nav-link-active]="activeSection() === item.fragment"
               [attr.aria-current]="activeSection() === item.fragment ? 'location' : null"
-              class="nav-desktop-link inline-flex min-h-[44px] items-center rounded-full px-2.5 text-sm font-medium text-secondary transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.07] xl:px-3.5 xl:text-[0.925rem]"
+              class="nav-desktop-link inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-secondary transition-colors hover:bg-black/[0.04] hover:text-ink dark:hover:bg-white/[0.07] xl:px-3.5 xl:text-[0.925rem]"
             >
               {{ item.label }}
             </a>
           }
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="flex shrink-0 items-center gap-3">
           <span
-            class="glass-chrome-pill hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-secondary md:inline-flex"
+            class="glass-chrome-pill hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-secondary md:inline-flex lg:hidden xl:inline-flex"
             title="Agenda aberta para diagnóstico inicial gratuito sob sigilo (NDA)"
           >
             <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
@@ -108,12 +109,13 @@ interface NavAnchor {
             (click)="navigateToSection($event, 'arquitetura')"
             trdPressMotion
             trdMagnetic
-            class="btn-primary-pill hidden sm:inline-flex"
+            class="btn-primary-pill hidden whitespace-nowrap sm:inline-flex"
           >
             Iniciar projeto
           </a>
 
           <button
+            id="mobile-menu-trigger"
             type="button"
             (click)="toggleMobileMenu()"
             trdPressMotion
@@ -144,7 +146,8 @@ interface NavAnchor {
           trdLiquidGlass="overlay"
           class="mobile-glass-drawer px-5 pb-6 pt-4 lg:hidden"
           [class.is-closing]="mobileClosing()"
-          role="region"
+          role="dialog"
+          aria-modal="true"
           aria-label="Menu móvel institucional"
         >
           <div class="mb-3 flex items-center justify-between rounded-2xl border border-[var(--glass-border)] bg-slate-900/[0.03] px-3.5 py-2 text-xs text-secondary dark:bg-white/[0.04]">
@@ -190,6 +193,8 @@ export class NavbarComponent implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly mobileMenuOpenChange = output<boolean>();
+
   readonly mobileOpen = signal(false);
   readonly mobileClosing = signal(false);
   readonly activeSection = signal<string | null>(null);
@@ -199,6 +204,8 @@ export class NavbarComponent implements AfterViewInit {
   private toggleTimer: ReturnType<typeof setTimeout> | null = null;
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
   private spyObserver: IntersectionObserver | null = null;
+  private scrollCleanup: (() => void) | null = null;
+  private scrollRaf = 0;
   private desktopMqCleanup: (() => void) | null = null;
 
   readonly navItems: NavAnchor[] = [
@@ -258,16 +265,34 @@ export class NavbarComponent implements AfterViewInit {
     if (!win.matchMedia('(min-width: 1024px)').matches) return;
     if (!(this.router.url === '/' || this.router.url.startsWith('/#'))) return;
 
+    const heroSection = this.doc.getElementById('inicio');
     const sections = this.navItems
       .map((item) => this.doc.getElementById(item.fragment))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
+    if (win.scrollY < 260) {
+      this.activeSection.set(null);
+    }
+
     const visibleRatios = new Map<string, number>();
     this.spyObserver = new IntersectionObserver(
       (entries) => {
+        if (win.scrollY < 260) {
+          visibleRatios.clear();
+          this.activeSection.set(null);
+          return;
+        }
+
         for (const entry of entries) {
           const id = entry.target.id;
+          if (id === 'inicio') {
+            if (entry.isIntersecting && win.scrollY < 260) {
+              visibleRatios.clear();
+              this.activeSection.set(null);
+            }
+            continue;
+          }
           if (entry.isIntersecting) {
             visibleRatios.set(id, entry.intersectionRatio);
           } else {
@@ -297,12 +322,34 @@ export class NavbarComponent implements AfterViewInit {
       }
     );
 
+    if (heroSection) {
+      this.spyObserver.observe(heroSection);
+    }
     sections.forEach((sec) => this.spyObserver?.observe(sec));
+
+    const onScroll = () => {
+      if (this.scrollRaf) return;
+      this.scrollRaf = win.requestAnimationFrame(() => {
+        this.scrollRaf = 0;
+        if (win.scrollY < 260) {
+          visibleRatios.clear();
+          this.activeSection.set(null);
+        }
+      });
+    };
+    win.addEventListener('scroll', onScroll, { passive: true });
+    this.scrollCleanup = () => win.removeEventListener('scroll', onScroll);
   }
 
   private teardownScrollspy(): void {
     this.spyObserver?.disconnect();
     this.spyObserver = null;
+    this.scrollCleanup?.();
+    this.scrollCleanup = null;
+    if (this.scrollRaf) {
+      this.doc.defaultView?.cancelAnimationFrame(this.scrollRaf);
+      this.scrollRaf = 0;
+    }
   }
 
   private clearDrawerTimers(): void {
@@ -327,6 +374,12 @@ export class NavbarComponent implements AfterViewInit {
     this.isToggling = true;
     this.mobileClosing.set(false);
     this.mobileOpen.set(true);
+    this.mobileMenuOpenChange.emit(true);
+
+    setTimeout(() => {
+      const firstLink = this.doc.querySelector<HTMLElement>('#mobile-glass-drawer nav a');
+      firstLink?.focus();
+    }, 60);
 
     this.toggleTimer = setTimeout(() => {
       this.isToggling = false;
@@ -334,23 +387,30 @@ export class NavbarComponent implements AfterViewInit {
     }, 280);
   }
 
-  closeMobileMenu(immediate = false): void {
+  closeMobileMenu(immediate = false, restoreFocus = false): void {
     this.clearDrawerTimers();
     if (!this.mobileOpen()) return;
+
+    const finalizeClose = () => {
+      this.mobileClosing.set(false);
+      this.mobileOpen.set(false);
+      this.mobileMenuOpenChange.emit(false);
+      if (restoreFocus) {
+        this.doc.getElementById('mobile-menu-trigger')?.focus();
+      }
+    };
 
     const prefersReduced =
       this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
     if (immediate || prefersReduced) {
-      this.mobileClosing.set(false);
-      this.mobileOpen.set(false);
+      finalizeClose();
       return;
     }
 
     this.mobileClosing.set(true);
     this.closeTimer = setTimeout(() => {
-      this.mobileClosing.set(false);
-      this.mobileOpen.set(false);
+      finalizeClose();
       this.closeTimer = null;
     }, 180);
   }
@@ -358,7 +418,7 @@ export class NavbarComponent implements AfterViewInit {
   @HostListener('document:keydown.escape')
   onEscape(): void {
     if (this.mobileOpen()) {
-      this.closeMobileMenu();
+      this.closeMobileMenu(false, true);
     }
   }
 

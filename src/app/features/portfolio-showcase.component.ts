@@ -29,37 +29,76 @@ import { ThemeService } from '../core/theme.service';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="experiencia" class="py-16 sm:py-20">
+    <section id="experiencia" class="py-20 lg:py-28">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div class="max-w-2xl">
-          <h2 class="text-2xl font-bold text-ink sm:text-4xl">
-            Experiência comprovada em ecossistemas regulados e plataformas próprias
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            Bagagem técnica consolidada em órgãos de Estado, mercado de capitais, bureaus de crédito de alta concorrência e softwares sob medida em produção.
-          </p>
+        <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          <div class="lg:col-span-7">
+            <span class="metric-mono inline-block text-xs font-semibold tracking-wider text-[var(--accent-cyan)]">
+              02 // ENGENHARIA COMPROVADA
+            </span>
+            <h2 class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.5rem]">
+              Experiência comprovada em ecossistemas regulados e plataformas próprias
+            </h2>
+            <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-secondary sm:text-lg">
+              Bagagem técnica consolidada em órgãos de Estado, mercado de capitais, bureaus de crédito de alta concorrência e softwares sob medida em produção.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <!-- Desktop & Tablet Editorial Corporate Frame (3:2) -->
+            <figure class="glass-card hidden p-2 md:block">
+              <img
+                src="assets/zette/zette-portfolio-empresa.webp"
+                alt="Zette em ambiente corporativo executivo apresentando resultados de sistemas em produção"
+                width="840"
+                height="560"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[3/2] w-full rounded-[16px] object-cover"
+              />
+              <figcaption class="metric-mono px-2.5 pt-2 pb-1 text-[0.7rem] font-medium text-muted">
+                Brasília • Atuação em ecossistemas críticos nacionais
+              </figcaption>
+            </figure>
+
+            <!-- Mobile Adapted Editorial Showcase (< 768px: 16:9 proportional mobile frame preserving Zette's head, glasses & tablet) -->
+            <figure class="glass-card p-2 md:hidden">
+              <img
+                src="assets/zette/zette-portfolio-empresa.webp"
+                alt="Zette em ambiente corporativo executivo apresentando resultados de sistemas em produção"
+                width="840"
+                height="560"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[16/9] max-h-[200px] w-full rounded-2xl object-cover object-[52%_18%]"
+              />
+              <figcaption class="metric-mono px-2 pt-2 pb-0.5 text-[0.7rem] font-medium leading-snug text-secondary">
+                Brasília • Atuação em ecossistemas críticos nacionais
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
-        <!-- Real Institutional Trajectory Logos on Transparent Glass (Reserva estrita de layout para CLS = 0) -->
+        <!-- Single Continuous Institutional Authority Ribbon (NO repeated individual boxes, CLS = 0) -->
         @if (portfolioResource.isLoading()) {
           <div
-            class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7"
+            class="mt-8 grid grid-cols-2 items-center gap-x-4 gap-y-5 border-y border-[var(--glass-outline)] py-5 sm:grid-cols-4 lg:grid-cols-7"
             aria-hidden="true"
           >
             @for (slot of [1, 2, 3, 4, 5, 6, 7]; track slot) {
-              <div class="glass-card flex flex-col items-center justify-between gap-3 px-3 py-4 text-center">
+              <div class="flex flex-col items-center justify-between gap-2.5 px-2 text-center">
                 <div class="skeleton-box h-11 w-full"></div>
-                <div class="skeleton-box h-4 w-20"></div>
+                <div class="skeleton-box h-3.5 w-20"></div>
               </div>
             }
           </div>
         } @else if (portfolioResource.hasValue()) {
           <div
-            class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7"
+            class="mt-8 grid grid-cols-2 items-center gap-x-4 gap-y-5 border-y border-[var(--glass-outline)] py-5 sm:grid-cols-4 lg:grid-cols-7"
             aria-label="Ecossistemas e instituições de referência técnica"
           >
             @for (logo of portfolioResource.value().authorityLogos; track logo.id) {
-              <div class="glass-card flex flex-col items-center justify-between gap-3 px-3 py-4 text-center">
+              <div class="flex flex-col items-center justify-between gap-2.5 px-2 text-center">
                 <div class="client-logo-slot h-11 w-full">
                   <img
                     [src]="logo.src"
@@ -78,7 +117,7 @@ import { ThemeService } from '../core/theme.service';
 
         <!-- Interactive Category Segmented Control + Search Filter -->
         <div class="mt-9 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div class="segmented-track" role="tablist" aria-label="Filtrar portfólio por domínio">
+          <div class="segmented-track grid w-full grid-cols-2 gap-1.5 sm:inline-flex sm:w-auto" role="tablist" aria-label="Filtrar portfólio por domínio">
             @for (cat of categories; track cat.id) {
               <button
                 type="button"
@@ -87,7 +126,7 @@ import { ThemeService } from '../core/theme.service';
                 [attr.aria-selected]="selectedCategory() === cat.id"
                 [class.is-active]="selectedCategory() === cat.id"
                 (click)="selectedCategory.set(cat.id)"
-                class="segmented-btn"
+                class="segmented-btn !min-h-[44px]"
               >
                 {{ cat.label }}
               </button>
@@ -102,7 +141,7 @@ import { ThemeService } from '../core/theme.service';
               [ngModel]="searchQuery()"
               (ngModelChange)="searchQuery.set($event)"
               placeholder="Buscar órgão, case ou stack..."
-              class="glass-input min-h-[46px] w-full rounded-full pl-10 pr-10 text-sm placeholder:text-muted"
+              class="glass-input min-h-[48px] w-full rounded-full pl-10 pr-10 text-sm placeholder:text-muted"
             />
             <svg
               class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"

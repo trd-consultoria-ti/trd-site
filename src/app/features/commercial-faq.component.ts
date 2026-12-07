@@ -14,29 +14,49 @@ interface CommercialFaqItem {
   imports: [TrdLiquidGlassDirective, TrdPressMotionDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="duvidas" class="py-12 sm:py-16">
+    <section id="duvidas" class="py-20 lg:py-24">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div class="lg:col-span-4">
-            <span class="glass-chip inline-flex items-center px-3.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
-              Transparência antes do contrato
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div class="lg:sticky lg:top-28 lg:col-span-4">
+            <span class="metric-mono inline-block text-xs font-semibold tracking-wider text-[var(--accent-cyan)]">
+              05 // CLAREZA CONTRATUAL
             </span>
-            <h2 class="mt-4 text-2xl font-bold text-ink sm:text-3xl">
+            <h2 class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.25rem]">
               Perguntas que todo decisor faz antes de iniciar
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
               Respostas diretas sobre prazos, propriedade do sistema, suporte e como funciona o primeiro diagnóstico sem compromisso.
             </p>
-            <div class="mt-6 flex justify-center lg:mt-8 lg:justify-start">
+
+            <!-- Desktop Sticky Zette (lg+) -->
+            <div class="mt-7 hidden justify-center lg:flex">
               <img
-                src="assets/zette-faq-explica.png"
-                alt="Zette, mascote oficial da TRD Consultoria, ajustando os óculos com um tablet nas mãos"
-                width="360"
-                height="674"
+                src="assets/zette/zette-faq-transparencia.webp"
+                alt="Zette, mascote oficial da TRD Consultoria, segurando o tablet pronta para esclarecer dúvidas contratuais"
+                width="520"
+                height="1040"
                 loading="lazy"
                 decoding="async"
                 class="zette-faq-img"
               />
+            </div>
+
+            <!-- Mobile & Tablet Compact Horizontal Header (< 1024px) -->
+            <div class="mt-5 flex items-center gap-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 lg:hidden">
+              <div class="flex h-[76px] w-[76px] shrink-0 items-end justify-center overflow-hidden rounded-xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[88px] sm:w-[88px]">
+                <img
+                  src="assets/zette/zette-faq-transparencia.webp"
+                  alt="Zette pronta para esclarecer dúvidas antes do diagnóstico"
+                  width="520"
+                  height="1040"
+                  loading="lazy"
+                  decoding="async"
+                  class="zette-bust-mask h-full w-full object-cover object-[50%_6%]"
+                />
+              </div>
+              <p class="text-sm font-medium leading-snug text-ink">
+                Tire suas dúvidas antes do diagnóstico gratuito sob NDA.
+              </p>
             </div>
           </div>
 
@@ -46,6 +66,8 @@ interface CommercialFaqItem {
                 trdLiquidGlass="card"
                 class="glass-card p-5 transition-colors sm:p-6"
                 [class.border-[var(--accent-cyan-border)]]="openFaqIndex() === i"
+                [class.border-l-[3px]]="openFaqIndex() === i"
+                [class.border-l-[var(--accent-cyan)]]="openFaqIndex() === i"
               >
                 <h3 class="m-0">
                   <button
@@ -55,7 +77,7 @@ interface CommercialFaqItem {
                     [attr.aria-expanded]="openFaqIndex() === i"
                     [attr.aria-controls]="'faq-panel-' + faq.id"
                     (click)="toggleFaq(i)"
-                    class="flex min-h-[44px] w-full items-center justify-between gap-4 text-left text-base font-semibold text-ink sm:text-[1.05rem]"
+                    class="flex min-h-[48px] w-full items-center justify-between gap-4 text-left text-base font-semibold text-ink sm:text-[1.05rem]"
                   >
                     <span>{{ faq.question }}</span>
                     <svg

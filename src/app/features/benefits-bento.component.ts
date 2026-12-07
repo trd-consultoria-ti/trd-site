@@ -17,59 +17,90 @@ import {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="beneficios" class="py-16 sm:py-20">
+    <section id="beneficios" class="py-20 lg:py-28">
       <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div class="max-w-3xl">
-          <h2 class="text-2xl font-bold text-ink sm:text-4xl">
-            Pare de adaptar sua empresa a ferramentas engessadas — ou depender de sistemas que travam
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div class="lg:col-span-8">
+            <span class="metric-mono inline-block text-xs font-semibold tracking-wider text-[var(--accent-cyan)]">
+              01 // ARQUITETURA DE VALOR
+            </span>
+            <h2 class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.5rem]">
+              Pare de adaptar sua empresa a ferramentas engessadas — ou depender de sistemas que travam
+            </h2>
+          </div>
+          <p class="max-w-[44ch] text-base leading-relaxed text-secondary lg:col-span-4 lg:text-right">
             Escolha o formato ideal para o momento da sua empresa: construímos o seu software definitivo do zero ou assumimos a estabilidade do sistema que você já opera.
           </p>
         </div>
 
-        <!-- Two Clear Commercial Offers (80% Business Value, ZERO Prices) -->
-        <div class="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Two Clear Commercial Offers (Asymmetric 7/5 Hierarchy, ZERO Prices) -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           <article
             trdLiquidGlass="card"
             trdSpotlightCard
-            class="arch-service-card glass-panel-strong flex flex-col justify-between border-[var(--accent-cyan-border)] p-6 sm:p-8"
+            class="arch-service-card glass-panel-strong flex flex-col justify-between border-[var(--accent-cyan-border)] p-6 sm:p-8 lg:col-span-7"
           >
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="rounded-full bg-[var(--accent-cyan-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
-                  Mais procurado • Sistema Novo
-                </span>
-                <span class="text-xs font-medium text-muted">Usuários ilimitados</span>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full bg-[var(--accent-cyan-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
+                    Mais procurado • Sistema Novo
+                  </span>
+                  <span class="text-xs font-medium text-muted">Usuários ilimitados</span>
+                </div>
+                <div class="flex h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] md:hidden">
+                  <img
+                    src="assets/zette/zette-beneficios-apontando.webp"
+                    alt="Zette apontando os ganhos do sistema próprio sob medida"
+                    width="480"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                    class="zette-bust-mask h-20 w-20 object-cover object-[44%_38%]"
+                  />
+                </div>
               </div>
 
               <h3 class="mt-4 text-xl font-bold text-ink sm:text-2xl">
                 Sistema Próprio Sob Medida
               </h3>
-              <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
+              <p class="mt-2.5 max-w-[60ch] text-[0.95rem] leading-relaxed text-secondary">
                 Ideal para empresas que cresceram em planilhas, sistemas engessados ou ferramentas cobradas por usuário e querem uma plataforma com a cara da sua operação.
               </p>
 
-              <ul class="mt-5 space-y-2.5 text-sm text-secondary">
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span><strong class="text-ink">Zero taxa por usuário:</strong> cresça sua equipe, filiais e portais de clientes sem aumentar mensalidade</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span><strong class="text-ink">Prévias navegáveis toda semana:</strong> você acompanha e valida cada tela antes de ir para o ar</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span><strong class="text-ink">100% no CNPJ da sua empresa:</strong> código-fonte e banco de dados transferidos em contrato</span>
-                </li>
-              </ul>
+              <div class="mt-5 grid grid-cols-1 items-end gap-5 md:grid-cols-12">
+                <div class="hidden justify-center md:col-span-4 md:flex lg:col-span-3">
+                  <img
+                    src="assets/zette/zette-beneficios-apontando.webp"
+                    alt="Zette apontando os benefícios de um sistema próprio sem mensalidade por usuário"
+                    width="480"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                    class="zette-cutout-img h-[120px] lg:h-[172px]"
+                  />
+                </div>
+                <ul class="space-y-2.5 text-sm text-secondary md:col-span-8 lg:col-span-9">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span><strong class="text-ink">Zero taxa por usuário:</strong> cresça sua equipe, filiais e portais de clientes sem aumentar mensalidade</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span><strong class="text-ink">Prévias navegáveis toda semana:</strong> você acompanha e valida cada tela antes de ir para o ar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span><strong class="text-ink">100% no CNPJ da sua empresa:</strong> código-fonte e banco de dados transferidos em contrato</span>
+                  </li>
+                </ul>
+              </div>
             </div>
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--glass-outline)] pt-5">
@@ -79,7 +110,7 @@ import {
                 (click)="onNavigate($event, 'arquitetura')"
                 trdPressMotion
                 trdMagnetic
-                class="btn-primary-pill w-full sm:w-auto"
+                class="btn-primary-pill min-h-[48px] w-full sm:w-auto"
               >
                 Montar meu sistema
               </a>
@@ -89,7 +120,7 @@ import {
           <article
             trdLiquidGlass="card"
             trdSpotlightCard
-            class="arch-service-card glass-card flex flex-col justify-between p-6 sm:p-8"
+            class="arch-service-card glass-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-5"
           >
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -106,26 +137,40 @@ import {
                 Ideal para empresas que já possuem um sistema vital rodando, mas sofrem com lentidão, quedas inesperadas, código sem documentação ou dependência de um único programador.
               </p>
 
-              <ul class="mt-5 space-y-2.5 text-sm text-secondary">
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span><strong class="text-ink">Fim da lentidão sem parar a operação:</strong> diagnosticamos e destravamos telas e relatórios críticos</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span><strong class="text-ink">Sigilo antes do primeiro acesso:</strong> acordo de confidencialidade (NDA) assinado via Gov.br</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span><strong class="text-ink">Retaguarda sênior próxima:</strong> canal de atendimento em horário comercial e evolução planejada mês a mês</span>
-                </li>
-              </ul>
+              <div class="mt-5 flex items-end justify-between gap-4">
+                <ul class="min-w-0 flex-1 space-y-2.5 text-sm text-secondary">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span><strong class="text-ink">Fim da lentidão sem parar a operação:</strong> diagnosticamos e destravamos telas e relatórios críticos</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span><strong class="text-ink">Sigilo antes do primeiro acesso:</strong> acordo de confidencialidade (NDA) assinado via Gov.br</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span><strong class="text-ink">Suporte sênior próximo:</strong> canal de atendimento em horário comercial e evolução planejada mês a mês</span>
+                  </li>
+                </ul>
+
+                <div class="hidden shrink-0 lg:flex">
+                  <img
+                    src="assets/zette/zette-beneficios-joinha.webp"
+                    alt="Zette fazendo sinal positivo representando estabilidade e suporte contínuo"
+                    width="480"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                    class="zette-cutout-img h-[148px]"
+                  />
+                </div>
+              </div>
             </div>
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--glass-outline)] pt-5">
@@ -134,7 +179,7 @@ import {
                 href="#arquitetura"
                 (click)="onNavigate($event, 'arquitetura')"
                 trdPressMotion
-                class="btn-glass-pill w-full sm:w-auto"
+                class="btn-glass-pill min-h-[48px] w-full sm:w-auto"
               >
                 Estabilizar sistema
               </a>
@@ -231,7 +276,7 @@ import {
               <div class="glass-subcard p-3.5">
                 <div class="flex items-center justify-between">
                   <strong class="text-sm font-semibold text-ink">SaaS engessado por usuário</strong>
-                  <span class="text-xs font-semibold text-[var(--status-amber)]">Penaliza escala</span>
+                  <span class="text-xs font-semibold text-[var(--status-red)]">Penaliza escala</span>
                 </div>
                 <p class="mt-1 text-xs leading-relaxed text-secondary">
                   Fluxos genéricos que obrigam sua operação a se adaptar à ferramenta e restringem novos acessos.

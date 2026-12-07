@@ -11,18 +11,17 @@ type HeroFrameView = 'hub' | 'suporte';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
-      trdLiquidGlass="overlay"
+      trdLiquidGlass="card"
       class="glass-panel-strong overflow-hidden p-4 sm:p-5"
       role="region"
       aria-label="Demonstração interativa de arquitetura TRD"
     >
       <!-- Window Header + Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--glass-outline)] pb-3.5">
-        <div class="flex items-center gap-2">
-          <span class="h-3 w-3 rounded-full bg-[#EF4444]/80" aria-hidden="true"></span>
-          <span class="h-3 w-3 rounded-full bg-[#F59E0B]/80" aria-hidden="true"></span>
-          <span class="h-3 w-3 rounded-full bg-[#10B981]/80" aria-hidden="true"></span>
-          <span class="ml-1.5 text-xs font-semibold text-muted">Console Operacional TRD</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--glass-outline)] pb-3.5">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
+          <span class="metric-mono shrink-0 text-xs font-semibold text-[var(--accent-cyan)]">TRD-CORE</span>
+          <span class="truncate whitespace-nowrap text-xs text-muted">// Telemetria de Operação</span>
         </div>
 
         <div class="segmented-track w-full sm:w-auto" role="tablist" aria-label="Alternar visão do sistema">
@@ -33,7 +32,7 @@ type HeroFrameView = 'hub' | 'suporte';
             [attr.aria-selected]="heroView() === 'hub'"
             [class.is-active]="heroView() === 'hub'"
             (click)="setHeroView('hub')"
-            class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
+            class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-2.5 !py-1.5 !text-xs"
           >
             Sistema Próprio
           </button>
@@ -44,7 +43,7 @@ type HeroFrameView = 'hub' | 'suporte';
             [attr.aria-selected]="heroView() === 'suporte'"
             [class.is-active]="heroView() === 'suporte'"
             (click)="setHeroView('suporte')"
-            class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-3.5 !py-1.5 !text-xs"
+            class="segmented-btn flex-1 sm:flex-initial !min-h-[44px] !px-2.5 !py-1.5 !text-xs"
           >
             Suporte Contínuo
           </button>
@@ -56,7 +55,7 @@ type HeroFrameView = 'hub' | 'suporte';
         <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Sistema Próprio Sob Medida">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-ink">Operação Centralizada sem Custo por Usuário</h2>
+              <h3 class="text-base font-semibold text-ink">Operação Centralizada sem Custo por Usuário</h3>
               <p class="text-xs text-muted">Vendas, campo e diretoria no mesmo sistema, com base exclusiva</p>
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
@@ -65,25 +64,25 @@ type HeroFrameView = 'hub' | 'suporte';
             </span>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="glass-subcard p-3">
-              <span class="text-xs text-muted">Ordens ativas</span>
+          <div class="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-3 min-[360px]:gap-2 sm:gap-2.5">
+            <div class="glass-subcard min-w-0 p-2.5 sm:p-3">
+              <span class="block break-words text-xs text-muted">Ordens ativas</span>
               <p class="metric-mono mt-1 text-base font-bold text-ink">
                 <trd-odometer value="148" [eager]="true" />
               </p>
-              <span class="text-[0.7rem] font-medium text-[var(--status-emerald)]">Fluxo sincronizado</span>
+              <span class="block break-words text-[0.7rem] font-medium text-[var(--status-emerald)]">Fluxo sincronizado</span>
             </div>
-            <div class="glass-subcard p-3">
-              <span class="text-xs text-muted">Licenças externas</span>
+            <div class="glass-subcard min-w-0 p-2.5 sm:p-3">
+              <span class="block break-words text-xs text-muted">Licenças externas</span>
               <p class="metric-mono mt-1 text-base font-bold text-ink">
                 <trd-odometer value="0" [eager]="true" />
               </p>
-              <span class="text-[0.7rem] font-medium text-secondary">Lei 9.609/98</span>
+              <span class="block break-words text-[0.7rem] font-medium text-secondary">Lei 9.609/98</span>
             </div>
-            <div class="glass-subcard p-3">
-              <span class="text-xs text-muted">Auditoria LGPD</span>
+            <div class="glass-subcard min-w-0 p-2.5 sm:p-3">
+              <span class="block break-words text-xs text-muted">Auditoria LGPD</span>
               <p class="metric-mono mt-1 text-base font-bold text-ink">Ativa</p>
-              <span class="text-[0.7rem] font-medium text-secondary">Trilha imutável</span>
+              <span class="block break-words text-[0.7rem] font-medium text-secondary">Trilha imutável</span>
             </div>
           </div>
 
@@ -94,17 +93,17 @@ type HeroFrameView = 'hub' | 'suporte';
                 trdPressMotion
                 (click)="selectHubFlow(idx)"
                 [class.is-selected]="selectedFlowIndex() === idx"
-                class="interactive-card glass-subcard flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
+                class="interactive-card glass-subcard flex min-h-[48px] w-full flex-col items-start gap-2 px-3.5 py-3 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-2.5"
               >
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="metric-mono text-xs font-semibold text-[var(--accent-cyan)]">{{ flow.code }}</span>
-                    <span class="truncate text-sm font-semibold text-ink">{{ flow.title }}</span>
+                <div class="w-full min-w-0 sm:flex-1">
+                  <div class="flex items-start gap-2 sm:items-center">
+                    <span class="metric-mono shrink-0 whitespace-nowrap pt-0.5 text-xs font-semibold text-[var(--accent-cyan)] sm:pt-0">{{ flow.code }}</span>
+                    <span class="text-sm font-semibold leading-snug text-ink sm:truncate">{{ flow.title }}</span>
                   </div>
-                  <p class="truncate text-xs text-muted">{{ flow.detail }}</p>
+                  <p class="mt-0.5 text-xs leading-relaxed text-muted sm:mt-0 sm:truncate">{{ flow.detail }}</p>
                 </div>
                 <span
-                  class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold"
+                  class="shrink-0 self-start rounded-full px-2.5 py-1 text-xs font-semibold sm:self-center"
                   [class.bg-[var(--status-emerald-soft)]]="flow.tone === 'emerald'"
                   [class.text-[var(--status-emerald)]]="flow.tone === 'emerald'"
                   [class.bg-[var(--accent-cyan-soft)]]="flow.tone === 'cyan'"
@@ -130,7 +129,7 @@ type HeroFrameView = 'hub' | 'suporte';
         <div class="hero-frame-panel mt-4 space-y-3.5" role="tabpanel" aria-label="Estabilidade e Suporte Contínuo">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-ink">Estabilidade e Resgate de Sistemas Atuais</h2>
+              <h3 class="text-base font-semibold text-ink">Estabilidade e Resgate de Sistemas Atuais</h3>
               <p class="text-xs text-muted">Aceleramos sistemas lentos, eliminamos quedas e assumimos o suporte</p>
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-cyan-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-cyan)]">
@@ -138,25 +137,25 @@ type HeroFrameView = 'hub' | 'suporte';
             </span>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="glass-subcard p-3">
-              <span class="text-xs text-muted">Tempo de tela crítica</span>
+          <div class="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-3 min-[360px]:gap-2 sm:gap-2.5">
+            <div class="glass-subcard min-w-0 p-2.5 sm:p-3">
+              <span class="block break-words text-xs text-muted">Tempo de tela crítica</span>
               <p class="metric-mono mt-1 text-base font-bold text-[var(--status-emerald)]">
                 <trd-odometer value="14 ms" [eager]="true" />
               </p>
-              <span class="text-[0.7rem] text-muted">Antes: <span class="metric-mono">4.821 ms</span></span>
+              <span class="block break-words text-[0.7rem] text-muted">Antes: <span class="metric-mono">4.821 ms</span></span>
             </div>
-            <div class="glass-subcard p-3">
-              <span class="text-xs text-muted">Paradas na operação</span>
+            <div class="glass-subcard min-w-0 p-2.5 sm:p-3">
+              <span class="block break-words text-xs text-muted">Paradas na operação</span>
               <p class="metric-mono mt-1 text-base font-bold text-ink">
                 <trd-odometer value="0" [eager]="true" />
               </p>
-              <span class="text-[0.7rem] text-muted">Prevenção contínua</span>
+              <span class="block break-words text-[0.7rem] text-muted">Prevenção contínua</span>
             </div>
-            <div class="glass-subcard p-3">
-              <span class="text-xs text-muted">Sigilo e LGPD</span>
+            <div class="glass-subcard min-w-0 p-2.5 sm:p-3">
+              <span class="block break-words text-xs text-muted">Sigilo e LGPD</span>
               <p class="metric-mono mt-1 text-base font-bold text-ink">NDA</p>
-              <span class="text-[0.7rem] text-muted">Antes do acesso</span>
+              <span class="block break-words text-[0.7rem] text-muted">Antes do acesso</span>
             </div>
           </div>
 
