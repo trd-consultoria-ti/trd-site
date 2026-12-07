@@ -83,17 +83,16 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
               </a>
             </div>
 
-            <!-- Mobile Above-the-Fold Compact Editorial Card (<= 767px: H1 + Lead + 2 CTAs + Zette LCP na 1ª tela) -->
-            <div class="glass-card mt-5 flex items-center gap-3.5 p-3.5 md:hidden">
-              <div class="flex h-[124px] w-[104px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)]">
+            <!-- Mobile Above-the-Fold Compact Editorial Card (<= 767px: H1 + Lead + 2 CTAs + Zette limpa sem moldura na 1ª tela) -->
+            <div class="glass-card mt-5 flex items-center gap-3 px-3.5 py-3 md:hidden">
+              <div class="flex h-[120px] w-[86px] shrink-0 items-end justify-center">
                 <img
                   src="assets/zette/zette-hero-resolve-sm.webp"
                   alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho e apresentando checklist entregue no tablet"
                   width="360"
                   height="710"
-                  fetchpriority="high"
                   decoding="async"
-                  class="zette-bust-mask h-[120px] w-[104px] object-cover object-top"
+                  class="zette-cutout-img zette-bust-mask h-[120px] w-auto max-w-full object-contain object-bottom"
                 />
               </div>
               <div class="min-w-0 flex-1 space-y-2.5">
@@ -152,7 +151,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
               <img
                 src="assets/zette/zette-hero-resolve.webp"
                 srcset="assets/zette/zette-hero-resolve-sm.webp 360w, assets/zette/zette-hero-resolve.webp 580w"
-                sizes="(min-width: 1024px) 260px, 170px"
+                sizes="(min-width: 1280px) 240px, (min-width: 1024px) 220px, 160px"
                 alt="Zette, mascote oficial da TRD Consultoria, vestindo polo azul-marinho com símbolo Keystone e segurando um tablet"
                 width="580"
                 height="1144"

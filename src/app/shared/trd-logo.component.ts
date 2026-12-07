@@ -19,16 +19,15 @@ import { ThemeService } from '../core/theme.service';
       width="144"
       height="36"
       decoding="async"
-      class="block w-auto bg-transparent"
-      [class.h-[25px]]="!compact()"
-      [class.min-[360px]:h-[28px]]="!compact()"
-      [class.sm:h-[32px]]="!compact()"
-      [class.h-[24px]]="compact()"
+      [class]="
+        compact()
+          ? 'block h-6 w-auto bg-transparent'
+          : 'block h-[25px] w-auto bg-transparent min-[360px]:h-7 sm:h-8'
+      "
     />
   `,
 })
 export class TrdLogoComponent {
   readonly themeService = inject(ThemeService);
   readonly compact = input<boolean>(false);
-  readonly size = input<number>(34);
 }

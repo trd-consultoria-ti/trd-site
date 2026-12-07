@@ -51,7 +51,7 @@ interface NavAnchor {
           style="background: transparent;"
           aria-label="TRD Consultoria, voltar ao início"
         >
-          <trd-logo [size]="31" />
+          <trd-logo />
         </a>
 
         <nav class="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Navegação institucional">

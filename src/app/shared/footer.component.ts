@@ -23,7 +23,7 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
               style="background: transparent;"
               aria-label="TRD Consultoria, início"
             >
-              <trd-logo [size]="34" />
+              <trd-logo />
             </a>
             <p class="mt-4 max-w-md text-[0.95rem] leading-relaxed text-secondary">
               Engenharia de sistemas corporativos sob medida com transferência integral de propriedade intelectual e acompanhamento contínuo de aplicações críticas com suporte direto.

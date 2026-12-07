@@ -160,14 +160,13 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 />
               </div>
               <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span class="text-xs font-semibold text-[var(--accent-cyan)]">
+                <div class="space-y-0.5">
+                  <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
                     {{ zetteGuidance().label }}
-                  </span>
-                  <span class="text-xs text-muted" aria-hidden="true">&middot;</span>
-                  <span class="text-xs font-semibold text-ink">
+                  </p>
+                  <p class="text-xs font-semibold leading-snug text-ink">
                     {{ zetteGuidance().headline }}
-                  </span>
+                  </p>
                 </div>
                 <p class="mt-1 text-xs leading-relaxed text-secondary sm:text-sm">
                   {{ zetteGuidance().message }}
