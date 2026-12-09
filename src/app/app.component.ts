@@ -9,9 +9,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { TrdPressMotionDirective } from './core/motion';
 import { ThemeService } from './core/theme.service';
+import { UtmTrackingService } from './core/utm-tracking.service';
 import { FooterComponent } from './shared/footer.component';
 import { NavbarComponent } from './shared/navbar.component';
 import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
@@ -29,41 +32,74 @@ import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
-    <div class="trd-scroll-progress" aria-hidden="true"></div>
+    @if (!isFocusedDiagnosticRoute()) {
+      <div class="trd-scroll-progress" aria-hidden="true"></div>
+    }
     <div class="trd-ambient-backdrop" aria-hidden="true"></div>
     <div class="relative z-[1] flex min-h-[100dvh] w-full flex-col">
-      <app-navbar (mobileMenuOpenChange)="mobileDrawerOpen.set($event)" />
+      @if (!isFocusedDiagnosticRoute()) {
+        <app-navbar (mobileMenuOpenChange)="mobileDrawerOpen.set($event)" />
+      }
       <main id="main" [attr.inert]="mobileDrawerOpen() ? '' : null" class="flex flex-1 flex-col min-h-[100dvh] w-full">
         <router-outlet />
       </main>
-      <app-footer [attr.inert]="mobileDrawerOpen() ? '' : null" />
+      @if (!isFocusedDiagnosticRoute()) {
+        <app-footer [attr.inert]="mobileDrawerOpen() ? '' : null" />
+      }
     </div>
 
-    <!-- Floating WhatsApp Quick-Action (appears smoothly after scrolling past the Hero; stays under mobile drawer z-48) -->
-    <a
-      href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20estou%20no%20site%20da%20TRD%20Consultoria%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa."
-      target="_blank"
-      rel="noopener"
-      trdPressMotion
-      [class.is-visible]="showWhatsAppFab()"
-      [attr.aria-hidden]="!showWhatsAppFab()"
-      [attr.tabindex]="showWhatsAppFab() ? 0 : -1"
-      aria-label="Falar com a TRD Consultoria no WhatsApp"
-      class="trd-whatsapp-fab"
-    >
-      <trd-whatsapp-icon [size]="21" />
-      <span class="hidden text-sm font-semibold tracking-[-0.01em] sm:inline">WhatsApp</span>
-    </a>
+    @if (!isFocusedDiagnosticRoute()) {
+      <!-- Floating WhatsApp Quick-Action (appears smoothly after scrolling past the Hero; stays under mobile drawer z-48) -->
+      <a
+        href="https://wa.me/5561999526374?text=Ol%C3%A1%20equipe%20TRD%20Consultoria%2C%20estou%20no%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa."
+        target="_blank"
+        rel="noopener"
+        trdPressMotion
+        [class.is-visible]="showWhatsAppFab()"
+        [attr.aria-hidden]="!showWhatsAppFab()"
+        [attr.tabindex]="showWhatsAppFab() ? 0 : -1"
+        aria-label="Falar com a TRD Consultoria no WhatsApp"
+        class="trd-whatsapp-fab"
+      >
+        <trd-whatsapp-icon [size]="21" />
+        <span class="hidden text-sm font-semibold tracking-[-0.01em] sm:inline">WhatsApp</span>
+      </a>
+    }
   `,
 })
 export class AppComponent implements AfterViewInit {
   private readonly themeService = inject(ThemeService);
+  private readonly utmTracking = inject(UtmTrackingService);
+  private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly showWhatsAppFab = signal(false);
   readonly mobileDrawerOpen = signal(false);
+  readonly isFocusedDiagnosticRoute = signal(
+    this.isDiagnosticPath(this.doc.location?.pathname ?? '')
+  );
+
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((ev): ev is NavigationEnd => ev instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((ev) => {
+        const isDiagnostic = this.isDiagnosticPath(ev.urlAfterRedirects);
+        this.isFocusedDiagnosticRoute.set(isDiagnostic);
+        if (isDiagnostic) {
+          this.mobileDrawerOpen.set(false);
+        }
+      });
+  }
+
+  private isDiagnosticPath(rawUrl: string): boolean {
+    const cleanPath = rawUrl.split('?')[0].split('#')[0].replace(/\/+$/, '').toLowerCase();
+    return cleanPath === '/diagnostico';
+  }
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;

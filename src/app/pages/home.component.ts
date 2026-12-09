@@ -1,4 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -27,6 +28,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
   selector: 'app-home',
   standalone: true,
   imports: [
+    RouterLink,
     HeroConsoleComponent,
     BenefitsBentoComponent,
     PortfolioShowcaseComponent,
@@ -52,7 +54,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
           <div class="hero-enter lg:col-span-7">
             <div class="glass-chip inline-flex items-center gap-2.5 px-3.5 py-1.5 text-xs font-semibold text-ink sm:px-4">
               <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-              <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
+              <span>Sistemas próprios e suporte sênior • Atuação nacional</span>
             </div>
 
             <h1
@@ -69,13 +71,12 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
 
             <div class="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href="#arquitetura"
-                (click)="scrollToSection($event, 'arquitetura')"
+                routerLink="/diagnostico"
                 trdPressMotion
                 trdMagnetic
                 class="btn-primary-pill min-h-[48px] w-full sm:w-auto"
               >
-                Montar meu projeto
+                Diagnóstico 45s
               </a>
               <a
                 href="#experiencia"
@@ -297,7 +298,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             04 // DIAGNÓSTICO DE ESCOPO
           </span>
           <h2 class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.5rem]">
-            Monte o escopo do seu sistema em 1 minuto
+            Monte o escopo do seu sistema em 45s
           </h2>
           <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-secondary sm:text-lg">
             Selecione as áreas da sua empresa que precisam de controle, veja os ganhos diretos para a operação e envie seu pedido pronto para o nosso arquiteto responsável.

@@ -35,9 +35,9 @@ import { TrdPressMotionDirective } from '../core/motion';
               <h2 class="text-xl font-bold text-ink">1. Controlador dos Dados</h2>
               <p class="mt-2.5">
                 O tratamento dos dados pessoais eventualmente informados neste ambiente digital institucional é controlado por
-                <strong class="font-semibold text-ink">THIAGO ROCHA DUARTE - CONSULTORIA E SERVICOS DE TI LTDA</strong>
-                ("TRD Consultoria"), pessoa jurídica de direito privado inscrita no CNPJ sob o nº
-                <strong class="metric-mono font-semibold text-ink">43.065.207/0001-57</strong>, sediada em Brasília, Distrito Federal, Brasil.
+                <strong class="font-semibold text-ink">TRD Consultoria</strong>,
+                pessoa jurídica de direito privado inscrita no CNPJ sob o nº
+                <strong class="metric-mono font-semibold text-ink">43.065.207/0001-57</strong>.
               </p>
             </section>
 
@@ -63,8 +63,8 @@ import { TrdPressMotionDirective } from '../core/motion';
               <p class="mt-2.5">
                 Esta aplicação institucional estática <strong class="font-semibold text-ink">não utiliza cookies de rastreamento publicitário, scripts invasivos de perfilamento nem comercializa dados de navegação com terceiros</strong>.
               </p>
-              <p class="mt-2 text-sm text-muted">
-                Tipografia, folhas de estilo e ativos visuais são servidos diretamente a partir do próprio domínio institucional, utilizando apenas armazenamento local estritamente técnico (preferência visual entre modo claro e modo escuro).
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Tipografia, folhas de estilo e ativos visuais são servidos diretamente a partir do próprio domínio institucional, utilizando apenas armazenamento nativo do navegador estritamente técnico e local: preferência visual entre modo claro e modo escuro (<span class="metric-mono text-xs">localStorage</span>) e memória temporária da sessão (<span class="metric-mono text-xs">sessionStorage</span>, restrita à aba ativa e descartada ao encerrá-la) para preservar as frentes e o cenário escolhidos no diagnóstico, dados opcionais preenchidos (nome e organização) e parâmetros de origem da sessão (<span class="metric-mono text-xs">utm_source</span> e <span class="metric-mono text-xs">utm_medium</span>), sem envio automático em segundo plano e sem cookies de rastreamento de terceiros.
               </p>
             </section>
 
@@ -92,7 +92,7 @@ import { TrdPressMotionDirective } from '../core/motion';
                   </a>
                 </p>
                 <p class="mt-1 text-sm text-secondary">
-                  Jurisdição e sede operacional: Brasília, Distrito Federal, Brasil
+                  Jurisdição: Brasil
                 </p>
               </div>
             </section>

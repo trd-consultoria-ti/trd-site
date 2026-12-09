@@ -15,7 +15,7 @@ import { ThemeService } from '../core/theme.service';
           ? 'assets/branding/trd_lockup_white_transparent.svg'
           : 'assets/branding/trd_lockup_dark_transparent.svg'
       "
-      alt="TRD Consultoria e Serviços de TI"
+      alt="TRD Consultoria"
       width="144"
       height="36"
       decoding="async"

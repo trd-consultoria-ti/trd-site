@@ -105,13 +105,12 @@ interface NavAnchor {
           </button>
 
           <a
-            href="/#arquitetura"
-            (click)="navigateToSection($event, 'arquitetura')"
+            routerLink="/diagnostico"
             trdPressMotion
             trdMagnetic
-            class="btn-primary-pill hidden whitespace-nowrap sm:inline-flex"
+            class="btn-primary-pill hidden min-h-[48px] whitespace-nowrap sm:inline-flex"
           >
-            Iniciar projeto
+            Diagnóstico 45s
           </a>
 
           <button
@@ -172,13 +171,13 @@ interface NavAnchor {
               </a>
             }
             <a
-              href="/#arquitetura"
-              (click)="navigateToSection($event, 'arquitetura')"
+              routerLink="/diagnostico"
+              (click)="closeMobileMenu(true)"
               trdPressMotion
               trdMagnetic
-              class="btn-primary-pill mt-2 w-full"
+              class="btn-primary-pill mt-2 min-h-[48px] w-full"
             >
-              Iniciar projeto
+              Diagnóstico 45s
             </a>
           </nav>
         </div>

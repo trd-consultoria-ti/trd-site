@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { DiagnosticComponent } from './pages/diagnostic.component';
 
 export const routes: Routes = [
   {
@@ -6,6 +7,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/home.component').then((m) => m.HomeComponent),
     title: 'TRD Consultoria | Sistemas corporativos sob medida e sustentação crítica',
+  },
+  {
+    path: 'diagnostico',
+    component: DiagnosticComponent,
+    title: 'Diagnóstico Técnico | TRD Consultoria',
   },
   {
     path: 'privacidade',

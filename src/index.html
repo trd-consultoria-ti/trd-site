@@ -5,7 +5,7 @@
   <title>TRD Consultoria | Sistemas corporativos sob medida e sustentação crítica</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Desenvolvimento de sistemas corporativos sob medida com propriedade intelectual do cliente e acompanhamento contínuo de aplicações críticas com suporte direto. Sede em Brasília e atuação nacional.">
+  <meta name="description" content="Desenvolvimento de sistemas corporativos sob medida com propriedade intelectual do cliente e acompanhamento contínuo de aplicações críticas com suporte direto. Atuação nacional.">
   <link rel="canonical" href="https://trdconsultoria.com.br/">
 
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
   <meta property="og:description" content="Engenharia sênior de sistemas sob medida (CRM, Hub Operacional, Portais) com código próprio e suporte contínuo direto com quem construiu.">
   <meta property="og:url" content="https://trdconsultoria.com.br/">
   <meta property="og:image" content="https://trdconsultoria.com.br/assets/og-cover.png">
-  <meta property="og:image:alt" content="TRD Consultoria e Serviços de TI">
+  <meta property="og:image:alt" content="TRD Consultoria">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -54,15 +54,12 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "TRD Consultoria e Serviços de TI LTDA",
-    "legalName": "THIAGO ROCHA DUARTE - CONSULTORIA E SERVICOS DE TI LTDA",
+    "name": "TRD Consultoria",
     "description": "Desenvolvimento de sistemas corporativos sob medida e acompanhamento contínuo de softwares corporativos com suporte direto.",
     "url": "https://trdconsultoria.com.br/",
     "areaServed": "BR",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Brasília",
-      "addressRegion": "DF",
       "addressCountry": "BR"
     },
     "taxID": "43.065.207/0001-57",
@@ -70,8 +67,48 @@
     "telephone": "+55-61-99952-6374"
   }
   </script>
+  <style>
+    .trd-boot-shell {
+      min-height: 100dvh;
+      width: 100%;
+      padding: 14px 16px;
+      background-color: #0b0f19;
+    }
+    html[data-theme="light"] .trd-boot-shell {
+      background-color: #F8FAFC;
+    }
+    .trd-boot-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .trd-boot-bar {
+      height: 56px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(17, 24, 39, 0.62);
+    }
+    .trd-boot-card {
+      margin-top: 18px;
+      height: 148px;
+      border-radius: 22px;
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      background: rgba(17, 24, 39, 0.52);
+    }
+    html[data-theme="light"] .trd-boot-bar,
+    html[data-theme="light"] .trd-boot-card {
+      border-color: rgba(14, 116, 144, 0.18);
+      background: rgba(255, 255, 255, 0.82);
+    }
+  </style>
 </head>
 <body>
-  <app-root></app-root>
+  <app-root>
+    <div class="trd-boot-shell" aria-hidden="true">
+      <div class="trd-boot-inner">
+        <div class="trd-boot-bar"></div>
+        <div class="trd-boot-card"></div>
+      </div>
+    </div>
+  </app-root>
 </body>
 </html>

@@ -339,8 +339,8 @@ import {
           <article trdLiquidGlass="card" trdSpotlightCard class="arch-service-card glass-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
               <img
-                src="assets/thiago-duarte.jpg"
-                alt="Thiago Rocha Duarte, Sócio-Diretor e Principal Systems Architect da TRD Consultoria"
+                src="assets/equipe-trd.jpg"
+                alt="Especialista sênior da TRD Consultoria"
                 width="104"
                 height="104"
                 loading="lazy"
@@ -359,7 +359,7 @@ import {
                   Liderança direta de quem já operou sistemas federais e financeiros críticos
                 </h3>
                 <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
-                  Na TRD Consultoria você trata diretamente com <strong>Thiago Rocha Duarte</strong> (Sócio-Diretor e Principal Systems Architect) e especialistas seniores em Java, Angular, Python e PostgreSQL. Sem repasse para equipes juniores e sem burocracia comercial.
+                  Na TRD Consultoria você trata diretamente com <strong>nossa equipe</strong> de especialistas seniores em Java, Angular, Python e PostgreSQL. Sem repasse para equipes juniores e sem burocracia comercial.
                 </p>
               </div>
             </div>
