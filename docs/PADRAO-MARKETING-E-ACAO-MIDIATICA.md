@@ -3,27 +3,26 @@
 ## 1. Regra 60-30-10 & Linguagem de Cores
 
 ### 60% Fundo/Respiro
-- **Dark Mode:** Deep Navy `#080D1A` (Obsidian Navy) com atmosfera cromática fixa
-- **Light Mode:** Fundo 100% transparente com contraste dinâmico (claro no escuro, escuro no claro)
+- **Dark Mode:** `--bg-canvas: #0b0f19` (Obsidian Navy) com atmosfera cromática fixa. `#080D1A` (Deep Navy) é o tom institucional escuro do logo no Light Mode, não o fundo Dark.
+- **Light Mode:** `--bg-canvas: #F8FAFC` com logo escuro transparente (ver Logotipo Keystone abaixo)
 
 ### 30% Estrutura/Cards
-- **Liquid Glass (Navy elevado):** Fundo branco fosco com transparência calculada (0.42-0.54)
+- **Liquid Glass:** no Light, vidro branco translúcido; no Dark, Deep Slate translúcido elevado sobre `#0b0f19`, sempre com transparência calculada e `backdrop-filter`
 - **Tipografia:** Inter (leitura executiva) e JetBrains Mono (métricas numéricas)
 - **Cards e superfícies:** Glass-panel, glass-card com bordas sutis e refração SVG live
 
 ### 10% Ação/Clique
-- **Ciano (`#06B6D4`/`#0E7490`):** Caminho/seleções, botões primários
-- **Verde WhatsApp (`#147A39`/`#25D366`):** Botão final "Enviar no WhatsApp"
-- **Ouro TRD (`#C9A227`):** Apenas no "Momento Zette", filetes finos e selos de autoridade/NDA
+- **Ciano:** caminho/seleções e botões primários — Light `#0E7490`; Dark `#06B6D4` (Electric Cyan `#22D3EE` no destaque/hover)
+- **Verde WhatsApp (WCAG 2.1 AA, `.btn-whatsapp-pill` em `src/styles.scss`):** base `#116B32`, gradiente normal `#137939 -> #0E5A2A` (via `#116B32` a 52%), hover `#15803D -> #0D5225` (via `#116B32` a 52%), texto `#FFFFFF`. Uso exclusivo na porta final "Enviar no WhatsApp"
 
 ### Assinatura de Autoridade (<2%)
-- **Ouro TRD (`#C9A227`):** Momento Zette, filetes finos e selos de autoridade/NDA — nunca competindo com o botão de ação
+- **Ouro TRD (`#C9A227`):** restrito à assinatura de autoridade — Momento Zette, filetes finos de 1px e selos de autoridade/NDA, nunca competindo com o CTA nem usado como cor de ação
 
 ### Logotipo Keystone
 - **Sempre com fundo 100% transparente** (nunca caixa branca)
-- **Contraste dinâmico:** 
-  - Escuro no Light Mode (`#080D1A` / `#F8FAFC`)
-  - Claro no Dark Mode (`#F8FAFC` / `#080D1A`)
+- **Contraste dinâmico por tema (nunca misturar):**
+  - **Light Mode:** fundo `--bg-canvas: #F8FAFC` + logo escuro transparente (`--trd-logo-primary: #080D1A`, subtítulo `#334155`)
+  - **Dark Mode:** fundo `--bg-canvas: #0b0f19` + logo claro transparente (`--trd-logo-primary: #F8FAFC`, subtítulo `#CBD5E1`)
 
 ---
 
@@ -40,8 +39,8 @@
 - **Nunca pequena a ponto de o logo da polo ficar ilegível**
 
 ### Site
-- **Hero da Home:** Logotipo à direita do título, corpo inteiro
-- **`/diagnostico`:** Busto ao lado de `"Diagnóstico rápido 45s"` + miniatura contextual no canto do card durante as etapas
+- **Hero da Home:** Capi Zette protagonista à direita do título, de corpo inteiro
+- **`/diagnostico`:** busto da Capi Zette ao lado de `"Diagnóstico rápido 45s"` + miniatura contextual no canto do card durante as etapas
 
 ---
 
@@ -89,8 +88,7 @@
 - **Zero oferta de SLA contratual, plantão ou suporte 24/7** (foco exclusivo em criação, manutenção e evolução de sistemas sob medida)
 - **Zero menção a custos de hospedagem/servidores** no site público ou artes
 - **Zero telefone visível** na página `/diagnostico` (número apenas no destino `wa.me`)
-- **Zero menção a custos de hospedagem/servidores** no site público ou artes
 
 ---
 
-*Este padrão é regido pela Lei 9.609/98 (Lei de Direitos Autorais) e mantido sob o modelo Anti-SaaS da TRD Consultoria.*
+*Este padrão é regido pela Lei 9.609/98 (Lei do Software) e mantido sob o modelo Anti-SaaS da TRD Consultoria.*
