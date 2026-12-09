@@ -5,6 +5,7 @@ import {
   DestroyRef,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -33,18 +34,36 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-xl font-semibold text-ink sm:text-2xl">
-              Quais áreas da sua empresa você quer organizar?
+              {{
+                quickMode()
+                  ? '1. Toque nas áreas que deseja organizar'
+                  : 'Quais áreas da sua empresa você quer organizar?'
+              }}
             </h3>
             <span class="glass-chip px-3.5 py-1.5 text-xs font-semibold text-ink">
               <span class="metric-mono">{{ selectedIds().length }}</span>
               {{ selectedIds().length === 1 ? 'frente selecionada' : 'frentes selecionadas' }}
             </span>
           </div>
-          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
-            Marque os módulos que fazem sentido para a sua rotina para visualizar os ganhos diretos e gerar o resumo pronto para conversar com o arquiteto responsável.
-          </p>
+          @if (!quickMode()) {
+            <p class="mt-2.5 text-[0.95rem] leading-relaxed text-secondary">
+              Marque os módulos que fazem sentido para a sua rotina para visualizar os ganhos diretos e gerar o resumo pronto para conversar com o arquiteto responsável.
+            </p>
+          } @else {
+            <p class="mt-1.5 text-sm leading-relaxed text-secondary">
+              Escolha 1 ou mais opções prontas abaixo (leva menos de 45 segundos, sem digitar nada).
+            </p>
+          }
 
-          <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4" role="group" aria-label="Frentes operacionais do sistema">
+          <div
+            [class]="
+              quickMode()
+                ? 'mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'
+                : 'mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4'
+            "
+            role="group"
+            aria-label="Frentes operacionais do sistema"
+          >
             @for (mod of modules; track mod.id; let last = $last) {
               <button
                 type="button"
@@ -54,15 +73,21 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 [class.scope-module-pop-a]="isPopping(mod.id, false)"
                 [class.scope-module-pop-b]="isPopping(mod.id, true)"
                 [class.sm:col-span-2]="last"
-                class="interactive-card glass-subcard flex min-h-[56px] w-full flex-col items-start p-4 text-left sm:p-5"
+                [class.justify-center]="quickMode()"
+                [class.p-3.5]="quickMode()"
+                [class.sm:p-4]="quickMode()"
+                [class.items-start]="!quickMode()"
+                [class.p-4]="!quickMode()"
+                [class.sm:p-5]="!quickMode()"
+                class="interactive-card glass-subcard flex min-h-[56px] w-full flex-col text-left"
               >
-                <div class="flex w-full items-start justify-between gap-3">
-                  <div>
-                    <span class="text-xs font-medium text-[var(--accent-cyan)]">{{ mod.domain }}</span>
-                    <h4 class="mt-0.5 text-base font-semibold text-ink">{{ mod.title }}</h4>
+                <div class="flex w-full items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="block text-xs font-medium text-[var(--accent-cyan)]">{{ mod.domain }}</span>
+                    <h4 class="mt-0.5 text-[0.95rem] font-semibold leading-snug text-ink sm:text-base">{{ mod.title }}</h4>
                   </div>
                   <span
-                    class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors"
+                    class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors"
                     [class.border-[var(--accent-cyan)]]="isSelected(mod.id)"
                     [class.bg-[var(--accent-cyan)]]="isSelected(mod.id)"
                     [class.text-[var(--accent-ink)]]="isSelected(mod.id)"
@@ -76,15 +101,19 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                     }
                   </span>
                 </div>
-                <p class="mt-2.5 text-sm leading-relaxed text-secondary">{{ mod.summary }}</p>
+                @if (!quickMode()) {
+                  <p class="mt-2.5 text-sm leading-relaxed text-secondary">{{ mod.summary }}</p>
+                }
               </button>
             }
           </div>
 
           <!-- Context Selector -->
-          <div class="mt-7 sm:mt-8">
-            <span class="block text-sm font-semibold text-ink">Cenário atual da empresa</span>
-            <div class="segmented-track mt-3 w-full sm:w-auto" role="radiogroup" aria-label="Cenário atual da empresa">
+          <div [class]="quickMode() ? 'mt-6' : 'mt-7 sm:mt-8'">
+            <span class="block text-sm font-semibold text-ink">
+              {{ quickMode() ? '2. Momento atual da empresa' : 'Cenário atual da empresa' }}
+            </span>
+            <div class="segmented-track mt-2.5 w-full sm:w-auto" role="radiogroup" aria-label="Cenário atual da empresa">
               @for (ctx of contexts; track ctx.id) {
                 <button
                   type="button"
@@ -92,6 +121,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                   trdPressMotion
                   [attr.aria-checked]="context() === ctx.id"
                   [class.is-active]="context() === ctx.id"
+                  [class.min-h-\[48px\]]="quickMode()"
                   (click)="setContext(ctx.id)"
                   class="segmented-btn flex-1 sm:flex-initial"
                 >
@@ -101,35 +131,105 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </div>
           </div>
 
-          <!-- Optional Executive Identification -->
-          <div class="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
-            <div>
-              <label for="sim-exec-name" class="block text-sm font-medium text-ink">
-                Seu nome e cargo (opcional)
-              </label>
-              <input
-                id="sim-exec-name"
-                type="text"
-                [ngModel]="contactName()"
-                (ngModelChange)="onFieldEdit('name', $event)"
-                placeholder="Ex.: Mariana Alves, Diretora de Operações"
-                class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
-              />
+          <!-- Optional Executive Identification (Collapsed by default in quickMode so mobile requires zero typing) -->
+          @if (quickMode()) {
+            <div class="mt-5">
+              <button
+                type="button"
+                trdPressMotion
+                (click)="toggleOptionalFields()"
+                [attr.aria-expanded]="showOptionalFields()"
+                aria-controls="quick-optional-ident"
+                class="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-4 py-2 text-left text-xs font-semibold text-secondary transition-colors hover:border-[var(--accent-cyan-border)] hover:text-ink sm:text-[0.8125rem]"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 text-[var(--accent-cyan)] transition-transform"
+                  [class.rotate-45]="showOptionalFields()"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                <span>
+                  {{
+                    showOptionalFields()
+                      ? 'Ocultar identificação opcional'
+                      : 'Adicionar nome ou empresa (opcional)'
+                  }}
+                </span>
+              </button>
+
+              @if (showOptionalFields()) {
+                <div
+                  id="quick-optional-ident"
+                  class="scope-confirm-enter mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4"
+                >
+                  <div>
+                    <label for="sim-exec-name-quick" class="block text-xs font-medium text-ink">
+                      Seu nome (opcional)
+                    </label>
+                    <input
+                      id="sim-exec-name-quick"
+                      type="text"
+                      [ngModel]="contactName()"
+                      (ngModelChange)="onFieldEdit('name', $event)"
+                      placeholder="Ex.: Mariana Alves"
+                      class="glass-input mt-1.5 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                    />
+                  </div>
+                  <div>
+                    <label for="sim-company-quick" class="block text-xs font-medium text-ink">
+                      Empresa (opcional)
+                    </label>
+                    <input
+                      id="sim-company-quick"
+                      type="text"
+                      [ngModel]="companyName()"
+                      (ngModelChange)="onFieldEdit('company', $event)"
+                      placeholder="Ex.: Grupo Horizonte"
+                      class="glass-input mt-1.5 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                    />
+                  </div>
+                </div>
+              }
             </div>
-            <div>
-              <label for="sim-company" class="block text-sm font-medium text-ink">
-                Empresa ou instituição (opcional)
-              </label>
-              <input
-                id="sim-company"
-                type="text"
-                [ngModel]="companyName()"
-                (ngModelChange)="onFieldEdit('company', $event)"
-                placeholder="Ex.: Grupo Horizonte Logística"
-                class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
-              />
+          } @else {
+            <div class="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
+              <div>
+                <label for="sim-exec-name" class="block text-sm font-medium text-ink">
+                  Seu nome e cargo (opcional)
+                </label>
+                <input
+                  id="sim-exec-name"
+                  type="text"
+                  [ngModel]="contactName()"
+                  (ngModelChange)="onFieldEdit('name', $event)"
+                  placeholder="Ex.: Mariana Alves, Diretora de Operações"
+                  class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                />
+              </div>
+              <div>
+                <label for="sim-company" class="block text-sm font-medium text-ink">
+                  Empresa ou instituição (opcional)
+                </label>
+                <input
+                  id="sim-company"
+                  type="text"
+                  [ngModel]="companyName()"
+                  (ngModelChange)="onFieldEdit('company', $event)"
+                  placeholder="Ex.: Grupo Horizonte Logística"
+                  class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
+                />
+              </div>
             </div>
-          </div>
+          }
         </div>
 
         <!-- Right column: Reactive Zette Guide, Operational Gains & Dispatch -->
@@ -207,29 +307,57 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               </ul>
             </div>
 
-            <!-- Structured Technical Briefing Preview -->
-            <div class="mt-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink">Resumo pronto para envio</span>
-                <span class="text-xs text-muted">Atendimento sob sigilo (NDA)</span>
+            <!-- Structured Technical Briefing Preview (Compact disclosure in quickMode, expanded on Home) -->
+            @if (!quickMode()) {
+              <div class="mt-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-ink">Resumo pronto para envio</span>
+                  <span class="text-xs text-muted">Atendimento sob sigilo (NDA)</span>
+                </div>
+                <pre class="metric-mono mt-2.5 max-h-44 overflow-y-auto whitespace-pre-wrap break-words text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
               </div>
-              <pre class="metric-mono mt-2.5 max-h-44 overflow-y-auto whitespace-pre-wrap break-words text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
-            </div>
 
-            <!-- Recommended Stack Pills (20% Technical Credibility in Background) -->
-            <div class="mt-5">
-              <span class="text-xs font-medium text-muted">Base tecnológica prevista (para validação do seu TI)</span>
-              <div class="mt-2.5 flex flex-wrap gap-2">
-                @for (tech of recommendedStack(); track tech) {
-                  <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-2.5 py-0.5 text-[0.7rem] font-medium text-secondary">
-                    {{ tech }}
+              <!-- Recommended Stack Pills (20% Technical Credibility in Background) -->
+              <div class="mt-5">
+                <span class="text-xs font-medium text-muted">Base tecnológica prevista (para validação do seu TI)</span>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  @for (tech of recommendedStack(); track tech) {
+                    <span class="rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-2.5 py-0.5 text-[0.7rem] font-medium text-secondary">
+                      {{ tech }}
+                    </span>
+                  }
+                </div>
+              </div>
+            } @else {
+              <div class="mt-4">
+                <button
+                  type="button"
+                  (click)="toggleBriefingPreview()"
+                  [attr.aria-expanded]="showBriefingPreview()"
+                  aria-controls="quick-briefing-preview"
+                  class="inline-flex min-h-[48px] items-center gap-1.5 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                >
+                  <span>
+                    {{
+                      showBriefingPreview()
+                        ? 'Ocultar prévia da mensagem'
+                        : 'Ver mensagem pronta que irá para o WhatsApp'
+                    }}
                   </span>
+                </button>
+                @if (showBriefingPreview()) {
+                  <div
+                    id="quick-briefing-preview"
+                    class="scope-confirm-enter mt-1.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5"
+                  >
+                    <pre class="metric-mono max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
+                  </div>
                 }
               </div>
-            </div>
+            }
           </div>
 
-          <div class="mt-7 space-y-3.5">
+          <div [class]="quickMode() ? 'mt-5 space-y-3' : 'mt-7 space-y-3.5'">
             @if (validationWarning()) {
               <p role="alert" class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-red)]">
                 {{ validationWarning() }}
@@ -242,9 +370,13 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 trdPressMotion
                 trdMagnetic
                 (click)="dispatchBriefing('whatsapp')"
-                class="btn-primary-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full"
+                [class]="
+                  quickMode()
+                    ? 'btn-primary-pill min-h-[52px] w-full whitespace-nowrap text-base sm:flex-1 lg:w-full'
+                    : 'btn-primary-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full'
+                "
               >
-                <trd-whatsapp-icon [size]="18" />
+                <trd-whatsapp-icon [size]="quickMode() ? 20 : 18" />
                 Enviar no WhatsApp
               </button>
 
@@ -261,6 +393,13 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 Enviar por e-mail
               </button>
             </div>
+
+            @if (quickMode() && !confirmationChannel()) {
+              <p class="text-center text-xs leading-relaxed text-muted">
+                Sem cadastro obrigatório • Atendimento direto sob sigilo (NDA) em
+                <span class="metric-mono font-medium text-secondary">(61) 99952-6374</span>
+              </p>
+            }
 
             @if (confirmationChannel(); as channel) {
               <div
@@ -286,7 +425,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                         [href]="channel === 'whatsapp' ? whatsappHref() : mailtoHref()"
                         [attr.target]="channel === 'whatsapp' ? '_blank' : null"
                         [attr.rel]="channel === 'whatsapp' ? 'noopener' : null"
-                        class="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 text-xs font-semibold text-ink"
+                        class="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] px-3.5 text-xs font-semibold text-ink"
                       >
                         @if (channel === 'whatsapp') {
                           <trd-whatsapp-icon [size]="15" />
@@ -296,7 +435,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                       <button
                         type="button"
                         (click)="copyBriefing()"
-                        class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold text-ink underline"
+                        class="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold text-ink underline"
                       >
                         {{ copiedFeedback() ? 'Briefing copiado!' : 'Copiar briefing' }}
                       </button>
@@ -396,10 +535,14 @@ export class ScopeSimulatorComponent {
     },
   ];
 
+  readonly quickMode = input<boolean>(false);
+
   readonly selectedIds = signal<string[]>(['crm-comercial', 'paineis-executivos']);
   readonly context = signal<OperationalContext>('expansao');
   readonly contactName = signal<string>('');
   readonly companyName = signal<string>('');
+  readonly showOptionalFields = signal<boolean>(false);
+  readonly showBriefingPreview = signal<boolean>(false);
   readonly validationWarning = signal<string | null>(null);
   readonly confirmationChannel = signal<'whatsapp' | 'email' | null>(null);
   readonly copiedFeedback = signal<boolean>(false);
@@ -462,8 +605,9 @@ export class ScopeSimulatorComponent {
     return {
       label: 'Zette · Guia de escopo',
       headline: 'Com calma, a gente resolve.',
-      message:
-        'Não precisa fechar todos os detalhes técnicos agora — marque as prioridades da rotina e refinamos o desenho juntos na conversa.',
+      message: this.quickMode()
+        ? 'Sem formulário extenso: basta marcar suas prioridades acima e tocar em Enviar no WhatsApp.'
+        : 'Não precisa fechar todos os detalhes técnicos agora — marque as prioridades da rotina e refinamos o desenho juntos na conversa.',
     };
   });
 
@@ -533,6 +677,14 @@ export class ScopeSimulatorComponent {
     this.confirmationChannel.set(null);
     this.context.set(ctx);
     this.summarySlide.update((prev) => ({ active: true, alt: !prev.alt }));
+  }
+
+  toggleOptionalFields(): void {
+    this.showOptionalFields.update((open) => !open);
+  }
+
+  toggleBriefingPreview(): void {
+    this.showBriefingPreview.update((open) => !open);
   }
 
   onFieldEdit(field: 'name' | 'company', value: string): void {

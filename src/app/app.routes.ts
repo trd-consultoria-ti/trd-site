@@ -8,6 +8,12 @@ export const routes: Routes = [
     title: 'TRD Consultoria | Sistemas corporativos sob medida e sustentação crítica',
   },
   {
+    path: 'diagnostico',
+    loadComponent: () =>
+      import('./pages/diagnostic.component').then((m) => m.DiagnosticComponent),
+    title: 'Diagnóstico Técnico | TRD Consultoria',
+  },
+  {
     path: 'privacidade',
     loadComponent: () =>
       import('./pages/privacy.component').then((m) => m.PrivacyComponent),
