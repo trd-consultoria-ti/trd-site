@@ -39,7 +39,7 @@
 - **Nunca pequena a ponto de o logo da polo ficar ilegível**
 
 ### Site
-- **Hero da Home:** Capi Zette protagonista à direita do título, de corpo inteiro
+- **Hero da Home:** Capi Zette protagonista à direita do título, busto da Capi Zette emergindo da sacada Liquid Glass
 - **`/diagnostico`:** busto da Capi Zette ao lado de `"Diagnóstico rápido 45s"` + miniatura contextual no canto do card durante as etapas
 
 ---
