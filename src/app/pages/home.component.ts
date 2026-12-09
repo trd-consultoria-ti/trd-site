@@ -1,4 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -27,6 +28,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
   selector: 'app-home',
   standalone: true,
   imports: [
+    RouterLink,
     HeroConsoleComponent,
     BenefitsBentoComponent,
     PortfolioShowcaseComponent,
@@ -69,13 +71,12 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
 
             <div class="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href="#arquitetura"
-                (click)="scrollToSection($event, 'arquitetura')"
+                routerLink="/diagnostico"
                 trdPressMotion
                 trdMagnetic
                 class="btn-primary-pill min-h-[48px] w-full sm:w-auto"
               >
-                Montar meu projeto
+                Diagnóstico 45s
               </a>
               <a
                 href="#experiencia"
