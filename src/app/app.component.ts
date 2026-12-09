@@ -32,7 +32,9 @@ import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
-    <div class="trd-scroll-progress" aria-hidden="true"></div>
+    @if (!isFocusedDiagnosticRoute()) {
+      <div class="trd-scroll-progress" aria-hidden="true"></div>
+    }
     <div class="trd-ambient-backdrop" aria-hidden="true"></div>
     <div class="relative z-[1] flex min-h-[100dvh] w-full flex-col">
       @if (!isFocusedDiagnosticRoute()) {
@@ -95,7 +97,7 @@ export class AppComponent implements AfterViewInit {
   }
 
   private isDiagnosticPath(rawUrl: string): boolean {
-    const cleanPath = rawUrl.split('?')[0].split('#')[0].replace(/\/+$/, '');
+    const cleanPath = rawUrl.split('?')[0].split('#')[0].replace(/\/+$/, '').toLowerCase();
     return cleanPath === '/diagnostico';
   }
 

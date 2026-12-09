@@ -63,8 +63,8 @@ import { TrdPressMotionDirective } from '../core/motion';
               <p class="mt-2.5">
                 Esta aplicação institucional estática <strong class="font-semibold text-ink">não utiliza cookies de rastreamento publicitário, scripts invasivos de perfilamento nem comercializa dados de navegação com terceiros</strong>.
               </p>
-              <p class="mt-2 text-sm text-muted">
-                Tipografia, folhas de estilo e ativos visuais são servidos diretamente a partir do próprio domínio institucional, utilizando apenas armazenamento local estritamente técnico (preferência visual entre modo claro e modo escuro).
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Tipografia, folhas de estilo e ativos visuais são servidos diretamente a partir do próprio domínio institucional, utilizando apenas armazenamento nativo do navegador estritamente técnico e local: preferência visual entre modo claro e modo escuro (<span class="metric-mono text-xs">localStorage</span>) e memória temporária da sessão (<span class="metric-mono text-xs">sessionStorage</span>, restrita à aba ativa e descartada ao encerrá-la) para preservar as frentes e o cenário escolhidos no diagnóstico, dados opcionais preenchidos (nome e organização) e parâmetros de origem da sessão (<span class="metric-mono text-xs">utm_source</span> e <span class="metric-mono text-xs">utm_medium</span>), sem envio automático em segundo plano e sem cookies de rastreamento de terceiros.
               </p>
             </section>
 

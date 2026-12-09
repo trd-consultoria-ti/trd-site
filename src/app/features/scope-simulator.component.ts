@@ -9,7 +9,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ScopeModuleOption } from '../core/institutional.models';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
 import { TrdMagneticDirective, TrdPressMotionDirective } from '../core/motion';
@@ -18,6 +17,7 @@ import { WhatsAppIconComponent } from '../shared/whatsapp-icon.component';
 
 type OperationalContext = 'expansao' | 'regulado' | 'legado';
 type QuickStepFocus = 'modules' | 'context' | 'optional' | 'preview';
+type ClipboardCopyStatus = 'idle' | 'copied' | 'failed';
 
 interface PersistedScopeState {
   readonly selectedIds: string[];
@@ -27,6 +27,8 @@ interface PersistedScopeState {
 }
 
 const SCOPE_SESSION_KEY = 'trd-diagnostic-choices-v1';
+const DEFAULT_SELECTED_IDS: readonly string[] = ['crm-comercial', 'paineis-executivos'];
+const DISPATCH_COOLDOWN_MS = 1800;
 const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
   'expansao',
   'regulado',
@@ -37,7 +39,6 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
   selector: 'app-scope-simulator',
   standalone: true,
   imports: [
-    FormsModule,
     TrdLiquidGlassDirective,
     TrdPressMotionDirective,
     TrdMagneticDirective,
@@ -240,8 +241,9 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                     <input
                       id="sim-exec-name-quick"
                       type="text"
-                      [ngModel]="contactName()"
-                      (ngModelChange)="onFieldEdit('name', $event)"
+                      maxlength="120"
+                      [value]="contactName()"
+                      (input)="onFieldInput('name', $event)"
                       placeholder="Ex.: Mariana Alves"
                       class="glass-input mt-1.5 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
                     />
@@ -253,8 +255,9 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                     <input
                       id="sim-company-quick"
                       type="text"
-                      [ngModel]="companyName()"
-                      (ngModelChange)="onFieldEdit('company', $event)"
+                      maxlength="120"
+                      [value]="companyName()"
+                      (input)="onFieldInput('company', $event)"
                       placeholder="Ex.: Grupo Horizonte"
                       class="glass-input mt-1.5 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
                     />
@@ -271,8 +274,9 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                 <input
                   id="sim-exec-name"
                   type="text"
-                  [ngModel]="contactName()"
-                  (ngModelChange)="onFieldEdit('name', $event)"
+                  maxlength="120"
+                  [value]="contactName()"
+                  (input)="onFieldInput('name', $event)"
                   placeholder="Ex.: Mariana Alves, Diretora de Operações"
                   class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
                 />
@@ -284,8 +288,9 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                 <input
                   id="sim-company"
                   type="text"
-                  [ngModel]="companyName()"
-                  (ngModelChange)="onFieldEdit('company', $event)"
+                  maxlength="120"
+                  [value]="companyName()"
+                  (input)="onFieldInput('company', $event)"
                   placeholder="Ex.: Grupo Horizonte Logística"
                   class="glass-input mt-2 min-h-[48px] w-full rounded-2xl px-4 text-sm placeholder:text-muted"
                 />
@@ -457,14 +462,14 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
               <p
                 role="alert"
                 aria-live="polite"
-                class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-3 text-xs font-semibold leading-relaxed text-[var(--status-red)]"
+                class="rounded-2xl border border-[var(--status-red-border)] bg-[var(--status-red-soft)] px-4 py-3 text-xs font-semibold leading-relaxed text-[var(--status-red)]"
               >
                 Selecione pelo menos 1 frente operacional acima para liberar o envio do diagnóstico.
               </p>
             } @else if (validationWarning()) {
               <p
                 role="alert"
-                class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-red)]"
+                class="rounded-2xl border border-[var(--status-red-border)] bg-[var(--status-red-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-red)]"
               >
                 {{ validationWarning() }}
               </p>
@@ -475,8 +480,9 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                 type="button"
                 trdPressMotion
                 trdMagnetic
-                [disabled]="hasNoSelection()"
-                [attr.aria-disabled]="hasNoSelection()"
+                [disabled]="hasNoSelection() || isDispatchCoolingDown()"
+                [attr.aria-disabled]="hasNoSelection() || isDispatchCoolingDown()"
+                [attr.aria-busy]="isDispatchCoolingDown() ? 'true' : null"
                 (click)="dispatchBriefing('whatsapp')"
                 [class]="
                   quickMode()
@@ -491,8 +497,9 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
               <button
                 type="button"
                 trdPressMotion
-                [disabled]="hasNoSelection()"
-                [attr.aria-disabled]="hasNoSelection()"
+                [disabled]="hasNoSelection() || isDispatchCoolingDown()"
+                [attr.aria-disabled]="hasNoSelection() || isDispatchCoolingDown()"
+                [attr.aria-busy]="isDispatchCoolingDown() ? 'true' : null"
                 (click)="dispatchBriefing('email')"
                 class="btn-glass-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full"
               >
@@ -538,7 +545,11 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                       Briefing técnico preparado com sucesso para {{ channel === 'whatsapp' ? 'WhatsApp corporativo' : 'e-mail executivo' }}.
                     </p>
                     <p class="mt-1 text-xs leading-relaxed text-secondary">
-                      O resumo arquitetural das <span class="metric-mono font-semibold">{{ selectedIds().length }}</span> frentes selecionadas foi copiado e direcionado ao canal oficial da engenharia TRD.
+                      @if (autoCopied() || copyStatus() === 'copied') {
+                        O resumo arquitetural das <span class="metric-mono font-semibold">{{ selectedIds().length }}</span> frentes selecionadas foi copiado e direcionado ao canal oficial da engenharia TRD.
+                      } @else {
+                        O resumo arquitetural das <span class="metric-mono font-semibold">{{ selectedIds().length }}</span> frentes selecionadas está pronto e direcionado ao canal oficial da engenharia TRD.
+                      }
                     </p>
                     <div class="mt-3 flex flex-wrap items-center gap-2.5">
                       <a
@@ -557,9 +568,18 @@ const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
                         (click)="copyBriefing()"
                         class="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold text-ink underline"
                       >
-                        {{ copiedFeedback() ? 'Briefing copiado!' : 'Copiar briefing' }}
+                        {{ copyStatus() === 'copied' ? 'Briefing copiado!' : 'Copiar briefing' }}
                       </button>
                     </div>
+                    @if (copyStatus() === 'failed') {
+                      <p
+                        role="status"
+                        aria-live="polite"
+                        class="mt-2 text-xs leading-relaxed text-secondary"
+                      >
+                        Permissão da área de transferência indisponível neste navegador. Abra o canal no botão acima ou selecione o texto diretamente na prévia.
+                      </p>
+                    }
                   </div>
                 </div>
               </div>
@@ -576,6 +596,7 @@ export class ScopeSimulatorComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly utmTracking = inject(UtmTrackingService);
   private copiedTimer: ReturnType<typeof setTimeout> | null = null;
+  private dispatchCooldownTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly modules: ScopeModuleOption[] = [
     {
@@ -650,7 +671,7 @@ export class ScopeSimulatorComponent {
 
   readonly quickMode = input<boolean>(false);
 
-  readonly selectedIds = signal<string[]>(['crm-comercial', 'paineis-executivos']);
+  readonly selectedIds = signal<string[]>([...DEFAULT_SELECTED_IDS]);
   readonly context = signal<OperationalContext>('expansao');
   readonly contactName = signal<string>('');
   readonly companyName = signal<string>('');
@@ -659,7 +680,9 @@ export class ScopeSimulatorComponent {
   readonly activeQuickFocus = signal<QuickStepFocus>('modules');
   readonly validationWarning = signal<string | null>(null);
   readonly confirmationChannel = signal<'whatsapp' | 'email' | null>(null);
-  readonly copiedFeedback = signal<boolean>(false);
+  readonly copyStatus = signal<ClipboardCopyStatus>('idle');
+  readonly autoCopied = signal<boolean>(false);
+  readonly isDispatchCoolingDown = signal<boolean>(false);
   readonly poppedModule = signal<{ id: string; alt: boolean } | null>(null);
   readonly summarySlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
 
@@ -670,6 +693,10 @@ export class ScopeSimulatorComponent {
       if (this.copiedTimer !== null) {
         clearTimeout(this.copiedTimer);
         this.copiedTimer = null;
+      }
+      if (this.dispatchCooldownTimer !== null) {
+        clearTimeout(this.dispatchCooldownTimer);
+        this.dispatchCooldownTimer = null;
       }
     });
   }
@@ -773,11 +800,13 @@ export class ScopeSimulatorComponent {
     }
 
     if (this.confirmationChannel() !== null) {
+      const wasCopied = this.autoCopied() || this.copyStatus() === 'copied';
       return {
         label: 'Zette · Resumo pronto',
         headline: 'Com calma, a gente resolve.',
-        message:
-          'Seu briefing já está organizado e copiado. É só concluir o envio para alinharmos os próximos passos com clareza.',
+        message: wasCopied
+          ? 'Seu briefing já está organizado e copiado. É só concluir o envio para alinharmos os próximos passos com clareza.'
+          : 'Seu briefing já está organizado para envio. É só concluir a abertura do canal para alinharmos os próximos passos com clareza.',
       };
     }
 
@@ -795,12 +824,14 @@ export class ScopeSimulatorComponent {
       .map((m) => `- ${m.title} (${m.domain})`)
       .join('\n');
     const stackLine = this.recommendedStack().join(', ');
+    const safeName = this.sanitizeInlineText(this.contactName(), true);
+    const safeCompany = this.sanitizeInlineText(this.companyName(), true);
     const identLines: string[] = [];
-    if (this.contactName().trim()) {
-      identLines.push(`Responsável: ${this.contactName().trim()}`);
+    if (safeName) {
+      identLines.push(`Responsável: ${safeName}`);
     }
-    if (this.companyName().trim()) {
-      identLines.push(`Organização: ${this.companyName().trim()}`);
+    if (safeCompany) {
+      identLines.push(`Organização: ${safeCompany}`);
     }
 
     return [
@@ -820,8 +851,9 @@ export class ScopeSimulatorComponent {
   );
 
   readonly mailtoHref = computed(() => {
-    const subject = this.companyName().trim()
-      ? `Diagnóstico de Arquitetura TRD | ${this.companyName().trim()}`
+    const safeCompany = this.sanitizeInlineText(this.companyName(), true);
+    const subject = safeCompany
+      ? `Diagnóstico de Arquitetura TRD | ${safeCompany}`
       : 'Diagnóstico de Arquitetura e Escopo | TRD Consultoria';
     return `mailto:contato@trdconsultoria.com.br?subject=${encodeURIComponent(
       subject
@@ -838,7 +870,7 @@ export class ScopeSimulatorComponent {
   }
 
   toggleModule(id: string): void {
-    this.confirmationChannel.set(null);
+    this.resetConfirmationFeedback();
     this.validationWarning.set(null);
     this.activeQuickFocus.set('modules');
     this.selectedIds.update((current) =>
@@ -856,7 +888,7 @@ export class ScopeSimulatorComponent {
   setContext(ctx: OperationalContext): void {
     this.activeQuickFocus.set('context');
     if (this.context() === ctx) return;
-    this.confirmationChannel.set(null);
+    this.resetConfirmationFeedback();
     this.context.set(ctx);
     this.persistSessionChoices();
     this.summarySlide.update((prev) => ({ active: true, alt: !prev.alt }));
@@ -878,10 +910,20 @@ export class ScopeSimulatorComponent {
     }
   }
 
+  onFieldInput(field: 'name' | 'company', event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    const rawValue = target?.value ?? '';
+    const safeValue = this.sanitizeInlineText(rawValue, false);
+    if (target && target.value !== safeValue) {
+      target.value = safeValue;
+    }
+    this.onFieldEdit(field, safeValue);
+  }
+
   onFieldEdit(field: 'name' | 'company', value: string): void {
-    this.confirmationChannel.set(null);
+    this.resetConfirmationFeedback();
     this.activeQuickFocus.set('optional');
-    const safeValue = value.slice(0, 160);
+    const safeValue = this.sanitizeInlineText(value, false);
     if (field === 'name') {
       this.contactName.set(safeValue);
     } else {
@@ -891,6 +933,10 @@ export class ScopeSimulatorComponent {
   }
 
   dispatchBriefing(channel: 'whatsapp' | 'email'): void {
+    if (this.isDispatchCoolingDown()) {
+      return;
+    }
+
     if (this.hasNoSelection()) {
       this.validationWarning.set(
         'Selecione pelo menos 1 frente operacional acima para liberar o envio do diagnóstico.'
@@ -898,8 +944,26 @@ export class ScopeSimulatorComponent {
       return;
     }
 
+    this.isDispatchCoolingDown.set(true);
+    if (this.dispatchCooldownTimer !== null) {
+      clearTimeout(this.dispatchCooldownTimer);
+    }
+    this.dispatchCooldownTimer = setTimeout(() => {
+      this.isDispatchCoolingDown.set(false);
+      this.dispatchCooldownTimer = null;
+    }, DISPATCH_COOLDOWN_MS);
+
     this.validationWarning.set(null);
-    this.copyBriefingSilently();
+    this.autoCopied.set(false);
+    this.copyStatus.set('idle');
+    void this.writeToClipboard(this.briefingText()).then(
+      (copied) => {
+        this.autoCopied.set(copied);
+      },
+      () => {
+        this.autoCopied.set(false);
+      }
+    );
     this.confirmationChannel.set(channel);
 
     const win = this.doc.defaultView;
@@ -907,23 +971,62 @@ export class ScopeSimulatorComponent {
       return;
     }
 
-    if (channel === 'whatsapp') {
-      win.open(this.whatsappHref(), '_blank', 'noopener');
-    } else {
-      win.location.href = this.mailtoHref();
+    try {
+      if (channel === 'whatsapp') {
+        win.open(this.whatsappHref(), '_blank', 'noopener');
+      } else {
+        win.location.href = this.mailtoHref();
+      }
+    } catch {
+      // Prevent browser pop-up blocker exceptions from breaking UI state
     }
   }
 
-  copyBriefing(): void {
-    this.copyBriefingSilently();
-    this.copiedFeedback.set(true);
+  async copyBriefing(): Promise<void> {
+    const copied = await this.writeToClipboard(this.briefingText());
+    if (copied) {
+      this.autoCopied.set(true);
+      this.setCopyStatusWithReset('copied', 3000);
+      return;
+    }
+
+    this.setCopyStatusWithReset('failed', 5000);
+    if (this.quickMode()) {
+      this.showBriefingPreview.set(true);
+    }
+  }
+
+  private setCopyStatusWithReset(status: ClipboardCopyStatus, durationMs: number): void {
+    this.copyStatus.set(status);
     if (this.copiedTimer !== null) {
       clearTimeout(this.copiedTimer);
     }
     this.copiedTimer = setTimeout(() => {
-      this.copiedFeedback.set(false);
+      this.copyStatus.set('idle');
       this.copiedTimer = null;
-    }, 3000);
+    }, durationMs);
+  }
+
+  private resetConfirmationFeedback(): void {
+    this.confirmationChannel.set(null);
+    this.autoCopied.set(false);
+    this.copyStatus.set('idle');
+    if (this.copiedTimer !== null) {
+      clearTimeout(this.copiedTimer);
+      this.copiedTimer = null;
+    }
+  }
+
+  private sanitizeInlineText(value: unknown, trimEdges: boolean): string {
+    if (typeof value !== 'string') {
+      return '';
+    }
+    const cleaned = value
+      .replace(/[\r\n\t\u000B\u000C\u0085\u2028\u2029]+/g, ' ')
+      .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202F\u2060-\u206F\uFEFF\[\]<>]/g, '')
+      .replace(/ {2,}/g, ' ')
+      .slice(0, 120);
+    return trimEdges ? cleaned.trim() : cleaned;
   }
 
   private restoreSessionChoices(): void {
@@ -931,33 +1034,68 @@ export class ScopeSimulatorComponent {
       return;
     }
     try {
-      const raw = this.doc.defaultView?.sessionStorage?.getItem(SCOPE_SESSION_KEY);
+      const storage = this.doc.defaultView?.sessionStorage;
+      const raw = storage?.getItem(SCOPE_SESSION_KEY);
       if (!raw) {
         return;
       }
       const parsed = JSON.parse(raw) as Partial<PersistedScopeState> | null;
-      if (!parsed || typeof parsed !== 'object') {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        this.selectedIds.set([...DEFAULT_SELECTED_IDS]);
+        storage?.removeItem(SCOPE_SESSION_KEY);
         return;
       }
       const validIds = new Set(this.modules.map((m) => m.id));
+      let shouldHealStorage = false;
       if (Array.isArray(parsed.selectedIds)) {
-        const filtered = parsed.selectedIds.filter(
-          (id): id is string => typeof id === 'string' && validIds.has(id)
+        const filtered = Array.from(
+          new Set(
+            parsed.selectedIds.filter(
+              (id): id is string => typeof id === 'string' && validIds.has(id)
+            )
+          )
         );
-        this.selectedIds.set(Array.from(new Set(filtered)));
+        if (filtered.length > 0) {
+          this.selectedIds.set(filtered);
+          if (filtered.length !== parsed.selectedIds.length) {
+            shouldHealStorage = true;
+          }
+        } else {
+          this.selectedIds.set([...DEFAULT_SELECTED_IDS]);
+          shouldHealStorage = true;
+        }
+      } else if ('selectedIds' in parsed) {
+        this.selectedIds.set([...DEFAULT_SELECTED_IDS]);
+        shouldHealStorage = true;
       }
-      if (typeof parsed.context === 'string' && VALID_CONTEXTS.has(parsed.context as OperationalContext)) {
+
+      if (
+        typeof parsed.context === 'string' &&
+        VALID_CONTEXTS.has(parsed.context as OperationalContext)
+      ) {
         this.context.set(parsed.context as OperationalContext);
+      } else {
+        this.context.set('expansao');
       }
-      const name = typeof parsed.contactName === 'string' ? parsed.contactName.slice(0, 160) : '';
-      const company = typeof parsed.companyName === 'string' ? parsed.companyName.slice(0, 160) : '';
+
+      const name = this.sanitizeInlineText(parsed.contactName, true);
+      const company = this.sanitizeInlineText(parsed.companyName, true);
       this.contactName.set(name);
       this.companyName.set(company);
-      if (name.trim() || company.trim()) {
+      if (name || company) {
         this.showOptionalFields.set(true);
       }
+
+      if (shouldHealStorage) {
+        this.persistSessionChoices();
+      }
     } catch {
-      // Ignore malformed session data or restricted storage access
+      this.selectedIds.set([...DEFAULT_SELECTED_IDS]);
+      try {
+        this.doc.defaultView?.sessionStorage?.removeItem(SCOPE_SESSION_KEY);
+      } catch {
+        // Ignore restricted storage access
+      }
     }
   }
 
@@ -969,8 +1107,8 @@ export class ScopeSimulatorComponent {
       const payload: PersistedScopeState = {
         selectedIds: this.selectedIds(),
         context: this.context(),
-        contactName: this.contactName(),
-        companyName: this.companyName(),
+        contactName: this.sanitizeInlineText(this.contactName(), true),
+        companyName: this.sanitizeInlineText(this.companyName(), true),
       };
       this.doc.defaultView?.sessionStorage?.setItem(SCOPE_SESSION_KEY, JSON.stringify(payload));
     } catch {
@@ -978,14 +1116,16 @@ export class ScopeSimulatorComponent {
     }
   }
 
-  private copyBriefingSilently(): void {
+  private async writeToClipboard(text: string): Promise<boolean> {
     try {
       const nav = this.doc.defaultView?.navigator;
-      if (nav?.clipboard?.writeText) {
-        void nav.clipboard.writeText(this.briefingText());
+      if (!nav?.clipboard || typeof nav.clipboard.writeText !== 'function') {
+        return false;
       }
+      await nav.clipboard.writeText(text);
+      return true;
     } catch {
-      // Clipboard API may be unavailable in restricted contexts
+      return false;
     }
   }
 }
