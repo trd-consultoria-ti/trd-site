@@ -52,7 +52,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
           <div class="hero-enter lg:col-span-7">
             <div class="glass-chip inline-flex items-center gap-2.5 px-3.5 py-1.5 text-xs font-semibold text-ink sm:px-4">
               <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-              <span>Sistemas próprios e suporte sênior • Brasília com atuação nacional</span>
+              <span>Sistemas próprios e suporte sênior • Atuação nacional</span>
             </div>
 
             <h1

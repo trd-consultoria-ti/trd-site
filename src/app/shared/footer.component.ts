@@ -31,7 +31,7 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
             <div class="mt-5 flex flex-wrap gap-2.5">
               <span class="glass-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-ink">
                 <span class="h-2 w-2 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
-                Brasília, Distrito Federal
+Atuação nacional
               </span>
               <span class="glass-chip inline-flex items-center px-3.5 py-1.5 text-xs font-medium text-ink">
                 CNPJ&nbsp;<span class="metric-mono">43.065.207/0001-57</span>
@@ -93,16 +93,16 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
             <h3 class="text-base font-semibold text-ink">Atendimento executivo</h3>
             <dl class="mt-3 space-y-3 text-[0.925rem]">
               <div>
-                <dt class="text-xs font-medium text-muted">Razão social</dt>
+                <dt class="text-xs font-medium text-muted">Empresa</dt>
                 <dd class="mt-0.5 font-medium text-ink">
-                  THIAGO ROCHA DUARTE - CONSULTORIA E SERVICOS DE TI LTDA
+                  TRD Consultoria
                 </dd>
               </div>
               <div>
                 <dt class="text-xs font-medium text-muted">WhatsApp corporativo</dt>
                 <dd class="mt-0.5">
                   <a
-                    href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20vim%20pelo%20site%20institucional%20da%20TRD%20Consultoria%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20t%C3%A9cnico."
+                    href="https://wa.me/5561999526374?text=Ol%C3%A1%20equipe%20TRD%20Consultoria%2C%20vim%20pelo%20site%20institucional%20e%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20t%C3%A9cnico."
                     target="_blank"
                     rel="noopener"
                     class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[var(--accent-cyan)] hover:underline"
@@ -155,7 +155,7 @@ import { WhatsAppIconComponent } from './whatsapp-icon.component';
               </div>
               <div>
                 <dt class="text-xs font-medium text-muted">Janela de atendimento</dt>
-                <dd class="mt-0.5 text-secondary">Segunda a sexta, das 08h às 19h (horário de Brasília)</dd>
+                <dd class="mt-0.5 text-secondary">Segunda a sexta, das 08h às 19h (horário comercial)</dd>
               </div>
             </dl>
           </div>

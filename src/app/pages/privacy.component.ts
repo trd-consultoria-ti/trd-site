@@ -35,9 +35,9 @@ import { TrdPressMotionDirective } from '../core/motion';
               <h2 class="text-xl font-bold text-ink">1. Controlador dos Dados</h2>
               <p class="mt-2.5">
                 O tratamento dos dados pessoais eventualmente informados neste ambiente digital institucional é controlado por
-                <strong class="font-semibold text-ink">THIAGO ROCHA DUARTE - CONSULTORIA E SERVICOS DE TI LTDA</strong>
-                ("TRD Consultoria"), pessoa jurídica de direito privado inscrita no CNPJ sob o nº
-                <strong class="metric-mono font-semibold text-ink">43.065.207/0001-57</strong>, sediada em Brasília, Distrito Federal, Brasil.
+                <strong class="font-semibold text-ink">TRD Consultoria</strong>,
+                pessoa jurídica de direito privado inscrita no CNPJ sob o nº
+                <strong class="metric-mono font-semibold text-ink">43.065.207/0001-57</strong>.
               </p>
             </section>
 
@@ -92,7 +92,7 @@ import { TrdPressMotionDirective } from '../core/motion';
                   </a>
                 </p>
                 <p class="mt-1 text-sm text-secondary">
-                  Jurisdição e sede operacional: Brasília, Distrito Federal, Brasil
+                  Jurisdição: Brasil
                 </p>
               </div>
             </section>

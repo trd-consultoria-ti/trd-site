@@ -47,13 +47,13 @@ import { WhatsAppIconComponent } from '../shared/whatsapp-icon.component';
                   </span>
                 </div>
                 <p class="text-xs font-medium leading-snug text-secondary sm:text-sm">
-                  Atendimento conduzido diretamente por <strong class="text-ink">Thiago Rocha Duarte</strong> &bull; Segunda a sexta, das 08h às 19h (Brasília)
+                  Atendimento conduzido diretamente por <strong class="text-ink">nossa equipe</strong> &bull; Segunda a sexta, das 08h às 19h (horário comercial)
                 </p>
               </div>
 
               <div class="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20vim%20pelo%20site%20da%20TRD%20Consultoria%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20sob%20medida%20ou%20suporte%20para%20a%20minha%20empresa."
+                  href="https://wa.me/5561999526374?text=Ol%C3%A1%20equipe%20TRD%20Consultoria%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20sob%20medida%20ou%20suporte%20para%20a%20minha%20empresa."
                   target="_blank"
                   rel="noopener"
                   trdPressMotion

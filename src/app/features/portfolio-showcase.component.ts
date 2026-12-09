@@ -57,7 +57,7 @@ import { ThemeService } from '../core/theme.service';
                 class="aspect-[3/2] w-full rounded-[16px] object-cover"
               />
               <figcaption class="metric-mono px-2.5 pt-2 pb-1 text-[0.7rem] font-medium text-muted">
-                Brasília • Atuação em ecossistemas críticos nacionais
+                Atuação em ecossistemas críticos nacionais
               </figcaption>
             </figure>
 
@@ -73,7 +73,7 @@ import { ThemeService } from '../core/theme.service';
                 class="aspect-[16/9] max-h-[200px] w-full rounded-2xl object-cover object-[52%_18%]"
               />
               <figcaption class="metric-mono px-2 pt-2 pb-0.5 text-[0.7rem] font-medium leading-snug text-secondary">
-                Brasília • Atuação em ecossistemas críticos nacionais
+                Atuação em ecossistemas críticos nacionais
               </figcaption>
             </figure>
           </div>

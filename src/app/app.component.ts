@@ -51,7 +51,7 @@ import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
     @if (!isFocusedDiagnosticRoute()) {
       <!-- Floating WhatsApp Quick-Action (appears smoothly after scrolling past the Hero; stays under mobile drawer z-48) -->
       <a
-        href="https://wa.me/5561999526374?text=Ol%C3%A1%20Thiago%2C%20estou%20no%20site%20da%20TRD%20Consultoria%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa."
+        href="https://wa.me/5561999526374?text=Ol%C3%A1%20equipe%20TRD%20Consultoria%2C%20estou%20no%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa."
         target="_blank"
         rel="noopener"
         trdPressMotion

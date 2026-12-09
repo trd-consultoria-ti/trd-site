@@ -258,7 +258,7 @@ import { TrdPressMotionDirective } from '../core/motion';
               <div class="h-0.5 w-12 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></div>
               <h4 class="mt-4 text-base font-semibold text-ink">Canal de atendimento em horário comercial</h4>
               <p class="mt-2 text-sm leading-relaxed text-secondary">
-                Atendimento organizado via WhatsApp corporativo e e-mail institucional, de segunda a sexta, das 08h às 19h (horário de Brasília).
+                Atendimento organizado via WhatsApp corporativo e e-mail institucional, de segunda a sexta, das 08h às 19h (horário comercial).
               </p>
             </div>
 

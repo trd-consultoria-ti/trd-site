@@ -188,8 +188,8 @@ const DIAGNOSTIC_META_DESCRIPTION =
     >
       <div class="mx-auto flex w-full max-w-[1240px] flex-col items-start justify-between gap-2 px-4 py-4 text-xs text-muted min-[390px]:px-5 sm:flex-row sm:items-center sm:px-8">
         <p class="leading-relaxed">
-          TRD Consultoria e Serviços de TI LTDA • CNPJ
-          <span class="metric-mono">43.065.207/0001-57</span> • Brasília, DF
+          TRD Consultoria • CNPJ
+          <span class="metric-mono">43.065.207/0001-57</span>
         </p>
         <a
           routerLink="/privacidade"
