@@ -8,7 +8,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
 import { TrdLogoComponent } from '../shared/trd-logo.component';
 
 const DIAGNOSTIC_META_DESCRIPTION =
-  'Monte em 1 minuto o diagnóstico técnico do seu sistema próprio sob medida na TRD Consultoria, sem licença por usuário, e envie direto no WhatsApp corporativo.';
+  'Monte em 45s o diagnóstico técnico do seu sistema próprio sob medida na TRD Consultoria, sem licença por usuário, e envie direto no WhatsApp corporativo.';
 
 @Component({
   selector: 'app-diagnostic',
@@ -25,9 +25,9 @@ const DIAGNOSTIC_META_DESCRIPTION =
     class: 'flex flex-1 flex-col min-h-[100dvh] w-full',
   },
   template: `
-    <!-- Minimalist Sticky Chrome (Zero Home escape menus) -->
+    <!-- Minimalist Non-Floating Top Bar (Zero sticky/fixed overlays covering content during scroll) -->
     <div
-      class="sticky top-0 z-50 w-full px-3 sm:px-6"
+      class="relative w-full px-3 sm:px-6"
       style="padding-top: max(0.625rem, env(safe-area-inset-top, 0px));"
     >
       <header
@@ -127,27 +127,53 @@ const DIAGNOSTIC_META_DESCRIPTION =
     <!-- Focused Diagnostic Funnel Container -->
     <section
       aria-labelledby="diagnostic-page-heading"
-      class="flex-1 pt-5 pb-10 sm:pt-8 sm:pb-14 lg:pt-10 lg:pb-16"
+      class="flex-1 pt-4 pb-10 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-16"
     >
       <div class="mx-auto w-full max-w-[1240px] px-4 min-[390px]:px-5 sm:px-8">
-        <div class="mb-5 max-w-3xl sm:mb-7">
-          <div class="glass-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-ink">
-            <span class="status-beacon-green shrink-0" aria-hidden="true"></span>
-            <span>Diagnóstico rápido • ~45 segundos</span>
+        <!-- Top Momento Zette Protagonist Stage (Subtle Ouro TRD #C9A227 trim, Bust beside "Diagnóstico rápido 45s", zero overlap) -->
+        <div
+          trdLiquidGlass="card"
+          class="glass-panel zette-gold-moment mb-5 flex items-end justify-between gap-3 px-4 pt-4 pb-0 sm:mb-7 sm:items-center sm:gap-8 sm:px-7 sm:pt-5"
+        >
+          <div class="min-w-0 flex-1 pb-4 sm:pb-5">
+            <span class="zette-gold-seal inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A227]" aria-hidden="true"></span>
+              <span>Capi Zette • Sigilo NDA</span>
+            </span>
+
+            <h1
+              id="diagnostic-page-heading"
+              class="mt-2.5 text-[clamp(1.375rem,5.4vw,1.95rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.2rem] lg:text-[2.45rem]"
+              style="text-wrap: balance;"
+            >
+              Diagnóstico rápido <span class="metric-mono text-[var(--accent-cyan)]">45s</span>
+            </h1>
+
+            <p class="mt-1.5 max-w-[54ch] text-[0.84rem] font-medium leading-snug text-ink sm:mt-2 sm:text-base">
+              Seu sistema próprio sob medida,
+              <span class="font-semibold text-[var(--accent-cyan)]">sem pagar licença por usuário</span>.
+            </p>
+
+            <p class="mt-1 hidden max-w-[56ch] text-sm leading-relaxed text-secondary sm:block">
+              Toque nas opções prontas abaixo sem formulário longo e envie o resumo técnico direto no WhatsApp.
+            </p>
           </div>
 
-          <h1
-            id="diagnostic-page-heading"
-            class="mt-3 text-[clamp(1.45rem,5.5vw,1.9rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.2rem] lg:text-[2.55rem]"
-            style="text-wrap: balance;"
-          >
-            Monte o escopo do seu sistema próprio —
-            <span class="hero-accent-text">sem licença por usuário</span>
-          </h1>
-
-          <p class="mt-2 max-w-[62ch] text-sm leading-relaxed text-secondary sm:mt-3 sm:text-base">
-            Apenas toque nas prioridades da sua empresa e envie o resumo pronto direto no WhatsApp do arquiteto responsável, sem cadastro obrigatório.
-          </p>
+          <!-- Protagonist Capi Zette Bust (Unclipped head, glasses, navy polo + legible TRD Keystone logo & tablet) -->
+          <div class="w-[108px] shrink-0 self-end sm:w-[144px] lg:w-[156px]">
+            <div class="aspect-[360/462] w-full overflow-hidden">
+              <img
+                src="assets/zette/zette-hero-resolve-sm.webp"
+                alt="Busto da Capi Zette vestindo camisa polo azul-marinho com logotipo TRD visível e segurando o tablet do diagnóstico"
+                width="360"
+                height="710"
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+                class="block h-auto w-full select-none bg-transparent"
+              />
+            </div>
+          </div>
         </div>
 
         <h2 class="sr-only">Simulador rápido de escopo e envio para WhatsApp</h2>
@@ -155,7 +181,7 @@ const DIAGNOSTIC_META_DESCRIPTION =
       </div>
     </section>
 
-    <!-- Discreet Institutional & LGPD Compliance Bar (Zero escape menus) -->
+    <!-- Discreet Institutional & LGPD Compliance Bar (Zero escape menus, zero visible phone) -->
     <footer
       class="mt-auto border-t border-[var(--glass-outline)]"
       style="padding-bottom: env(safe-area-inset-bottom, 0px);"

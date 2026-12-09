@@ -1,8 +1,9 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  PLATFORM_ID,
   computed,
   inject,
   input,
@@ -12,9 +13,25 @@ import { FormsModule } from '@angular/forms';
 import { ScopeModuleOption } from '../core/institutional.models';
 import { TrdLiquidGlassDirective } from '../core/liquid-glass';
 import { TrdMagneticDirective, TrdPressMotionDirective } from '../core/motion';
+import { UtmTrackingService } from '../core/utm-tracking.service';
 import { WhatsAppIconComponent } from '../shared/whatsapp-icon.component';
 
 type OperationalContext = 'expansao' | 'regulado' | 'legado';
+type QuickStepFocus = 'modules' | 'context' | 'optional' | 'preview';
+
+interface PersistedScopeState {
+  readonly selectedIds: string[];
+  readonly context: OperationalContext;
+  readonly contactName: string;
+  readonly companyName: string;
+}
+
+const SCOPE_SESSION_KEY = 'trd-diagnostic-choices-v1';
+const VALID_CONTEXTS: ReadonlySet<OperationalContext> = new Set([
+  'expansao',
+  'regulado',
+  'legado',
+]);
 
 @Component({
   selector: 'app-scope-simulator',
@@ -28,12 +45,57 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div trdLiquidGlass="card" class="glass-panel-strong p-5 sm:p-8 lg:p-10">
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+    <div trdLiquidGlass="card" class="glass-panel-strong p-4 min-[390px]:p-5 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-10">
         <!-- Left column: Interactive Module & Context Builder -->
         <div class="lg:col-span-7">
+          @if (quickMode()) {
+            <!-- Contextual Zette Step Corner Guide (Fixed in top corner of the step card, subtle Ouro TRD #C9A227 trim, legible polo logo) -->
+            <aside
+              aria-label="Fala contextual da Capi Zette nesta etapa"
+              class="zette-gold-moment mb-5 flex items-end justify-between gap-3 rounded-2xl bg-[var(--glass-inset-surface)] px-3.5 pt-2.5 pb-0 sm:px-4"
+            >
+              <div class="min-w-0 flex-1 pb-2.5">
+                <p class="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A227]" aria-hidden="true"></span>
+                  <span>{{ zetteQuickCorner().stepLabel }}</span>
+                </p>
+                <p class="mt-0.5 text-[0.84rem] font-semibold leading-snug text-ink sm:text-[0.925rem]">
+                  “{{ zetteQuickCorner().speech }}”
+                </p>
+              </div>
+
+              <!-- Unclipped 76px/84px Zette Bust Miniature (TRD Keystone logo on navy polo 100% legible, never behind text) -->
+              <div class="shrink-0 self-end">
+                @if (isDiagnosed()) {
+                  <div class="aspect-[480/560] w-[74px] overflow-hidden sm:w-[82px]">
+                    <img
+                      src="assets/zette/zette-beneficios-joinha.webp"
+                      alt="Busto da Capi Zette com polo azul-marinho e logotipo TRD comemorando o resumo pronto"
+                      width="480"
+                      height="960"
+                      loading="eager"
+                      decoding="async"
+                      class="block h-auto w-full select-none bg-transparent"
+                    />
+                  </div>
+                } @else {
+                  <img
+                    src="assets/zette/zette-avatar-perfil.webp"
+                    alt="Miniatura do busto da Capi Zette com uniforme azul-marinho e logotipo TRD acompanhando a etapa"
+                    width="192"
+                    height="192"
+                    loading="eager"
+                    decoding="async"
+                    class="block h-[76px] w-[76px] select-none bg-transparent object-contain object-bottom sm:h-[84px] sm:w-[84px]"
+                  />
+                }
+              </div>
+            </aside>
+          }
+
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-xl font-semibold text-ink sm:text-2xl">
+            <h3 class="text-lg font-semibold text-ink min-[390px]:text-xl sm:text-2xl">
               {{
                 quickMode()
                   ? '1. Toque nas áreas que deseja organizar'
@@ -51,7 +113,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
             </p>
           } @else {
             <p class="mt-1.5 text-sm leading-relaxed text-secondary">
-              Escolha 1 ou mais opções prontas abaixo (leva menos de 45 segundos, sem digitar nada).
+              Escolha 1 ou mais opções prontas abaixo (leva cerca de 45s, sem digitar nada).
             </p>
           }
 
@@ -232,73 +294,102 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
           }
         </div>
 
-        <!-- Right column: Reactive Zette Guide, Operational Gains & Dispatch -->
-        <div class="glass-subcard flex flex-col justify-between rounded-[24px] p-5 sm:p-7 lg:sticky lg:top-28 lg:col-span-5 lg:p-8">
+        <!-- Right column: Operational Gains, Full-Height Preview & Dispatch -->
+        <div class="glass-subcard flex flex-col justify-between rounded-[24px] p-4 min-[390px]:p-5 sm:p-7 lg:sticky lg:top-8 lg:col-span-5 lg:p-8">
           <div
             [class.scope-summary-slide-a]="summarySlide().active && !summarySlide().alt"
             [class.scope-summary-slide-b]="summarySlide().active && summarySlide().alt"
           >
-            <!-- Reactive Zette Guidance Card (pensando -> celebrando via Signal, CLS = 0) -->
-            <aside
-              aria-label="Orientação da Zette no simulador de escopo"
-              class="mb-5 flex min-h-[154px] flex-col justify-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 sm:min-h-[128px] sm:flex-row sm:items-center sm:gap-4 sm:p-4"
-            >
-              <div class="flex items-center gap-3 sm:contents">
-                <div class="flex h-[76px] w-[68px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[100px] sm:w-[88px]">
-                  <img
-                    [src]="zetteSimulatorAsset()"
-                    [class.zette-pose-celebrate]="isDiagnosed()"
-                    [style.object-position]="isDiagnosed() ? '50% 30%' : '50% 6%'"
-                    [alt]="
-                      isDiagnosed()
-                        ? 'Zette celebrando a conclusão do diagnóstico de escopo'
-                        : 'Zette pensando e guiando a montagem do escopo do sistema'
-                    "
-                    width="420"
-                    height="840"
-                    loading="lazy"
-                    decoding="async"
-                    class="zette-bust-mask h-full w-full object-cover"
-                  />
+            @if (!quickMode()) {
+              <!-- Home Full Mode: Reactive Zette Guidance Card -->
+              <aside
+                aria-label="Orientação da Zette no simulador de escopo"
+                class="mb-5 flex min-h-[154px] flex-col justify-center gap-2.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5 sm:min-h-[128px] sm:flex-row sm:items-center sm:gap-4 sm:p-4"
+              >
+                <div class="flex items-center gap-3 sm:contents">
+                  <div class="flex h-[76px] w-[68px] shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] sm:h-[100px] sm:w-[88px]">
+                    <img
+                      [src]="zetteSimulatorAsset()"
+                      [class.zette-pose-celebrate]="isDiagnosed()"
+                      [style.object-position]="isDiagnosed() ? '50% 30%' : '50% 6%'"
+                      [alt]="
+                        isDiagnosed()
+                          ? 'Zette celebrando a conclusão do diagnóstico de escopo'
+                          : 'Zette pensando e guiando a montagem do escopo do sistema'
+                      "
+                      width="420"
+                      height="840"
+                      loading="lazy"
+                      decoding="async"
+                      class="zette-bust-mask h-full w-full object-cover"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1 sm:hidden">
+                    <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
+                      {{ zetteGuidance().label }}
+                    </p>
+                    <p class="mt-0.5 text-xs font-semibold leading-snug text-ink">
+                      {{ zetteGuidance().headline }}
+                    </p>
+                  </div>
                 </div>
-                <div class="min-w-0 flex-1 sm:hidden">
-                  <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
-                    {{ zetteGuidance().label }}
-                  </p>
-                  <p class="mt-0.5 text-xs font-semibold leading-snug text-ink">
-                    {{ zetteGuidance().headline }}
-                  </p>
-                </div>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="hidden space-y-0.5 sm:block">
-                  <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
-                    {{ zetteGuidance().label }}
-                  </p>
-                  <p class="text-xs font-semibold leading-snug text-ink">
-                    {{ zetteGuidance().headline }}
+                <div class="min-w-0 flex-1">
+                  <div class="hidden space-y-0.5 sm:block">
+                    <p class="text-[0.6875rem] font-semibold uppercase tracking-wide text-[var(--accent-cyan)]">
+                      {{ zetteGuidance().label }}
+                    </p>
+                    <p class="text-xs font-semibold leading-snug text-ink">
+                      {{ zetteGuidance().headline }}
+                    </p>
+                  </div>
+                  <p class="text-xs leading-relaxed text-secondary sm:mt-1 sm:text-sm">
+                    {{ zetteGuidance().message }}
                   </p>
                 </div>
-                <p class="text-xs leading-relaxed text-secondary sm:mt-1 sm:text-sm">
-                  {{ zetteGuidance().message }}
-                </p>
-              </div>
-            </aside>
+              </aside>
+            }
+
             <div class="flex flex-wrap items-center justify-between gap-2.5">
               <span class="text-sm font-semibold text-ink">O que sua empresa ganha</span>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[var(--status-emerald)]" aria-hidden="true"></span>
+              <span
+                [class]="
+                  quickMode()
+                    ? 'inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-cyan-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-cyan)]'
+                    : 'inline-flex items-center gap-1.5 rounded-full bg-[var(--status-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-emerald)]'
+                "
+              >
+                <span
+                  [class]="
+                    quickMode()
+                      ? 'h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]'
+                      : 'h-1.5 w-1.5 rounded-full bg-[var(--status-emerald)]'
+                  "
+                  aria-hidden="true"
+                ></span>
                 Sistema 100% seu
               </span>
             </div>
 
-            <!-- Operational Gains FIRST (80% Business Value) -->
-            <div class="mt-5">
+            <!-- Operational Gains (60-30-10: Cyan path checkmarks in quickMode so green stays exclusive to final WhatsApp CTA) -->
+            <div class="mt-4 sm:mt-5">
               <span class="text-xs font-medium text-muted">Resultados práticos na operação</span>
               <ul class="mt-3 space-y-3">
                 @for (gain of operationalGains(); track gain) {
                   <li class="flex items-start gap-2.5 text-sm leading-snug text-secondary">
-                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg
+                      [class]="
+                        quickMode()
+                          ? 'mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan)]'
+                          : 'mt-0.5 h-4 w-4 shrink-0 text-[var(--status-emerald)]'
+                      "
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                     <span>{{ gain }}</span>
@@ -307,7 +398,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               </ul>
             </div>
 
-            <!-- Structured Technical Briefing Preview (Compact disclosure in quickMode, expanded on Home) -->
+            <!-- Structured Technical Briefing Preview -->
             @if (!quickMode()) {
               <div class="mt-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -329,6 +420,7 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 </div>
               </div>
             } @else {
+              <!-- Full-height readable preview on 375px mobile (Zero top cut, zero cramped internal scrollbar) -->
               <div class="mt-4">
                 <button
                   type="button"
@@ -348,9 +440,12 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 @if (showBriefingPreview()) {
                   <div
                     id="quick-briefing-preview"
-                    class="scope-confirm-enter mt-1.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-3.5"
+                    class="scope-confirm-enter mt-1.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-inset-surface)] p-4"
                   >
-                    <pre class="metric-mono max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-xs leading-relaxed text-secondary">{{ briefingText() }}</pre>
+                    <p class="mb-2 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted">
+                      Texto integral do resumo
+                    </p>
+                    <pre class="metric-mono max-h-none overflow-visible whitespace-pre-wrap break-words text-[0.8125rem] leading-relaxed text-ink">{{ briefingText() }}</pre>
                   </div>
                 }
               </div>
@@ -358,8 +453,19 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
           </div>
 
           <div [class]="quickMode() ? 'mt-5 space-y-3' : 'mt-7 space-y-3.5'">
-            @if (validationWarning()) {
-              <p role="alert" class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-red)]">
+            @if (hasNoSelection()) {
+              <p
+                role="alert"
+                aria-live="polite"
+                class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-3 text-xs font-semibold leading-relaxed text-[var(--status-red)]"
+              >
+                Selecione pelo menos 1 frente operacional acima para liberar o envio do diagnóstico.
+              </p>
+            } @else if (validationWarning()) {
+              <p
+                role="alert"
+                class="rounded-2xl border border-[var(--status-red)]/35 bg-[var(--status-red-soft)] px-4 py-2.5 text-xs font-medium text-[var(--status-red)]"
+              >
                 {{ validationWarning() }}
               </p>
             }
@@ -369,10 +475,12 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
                 type="button"
                 trdPressMotion
                 trdMagnetic
+                [disabled]="hasNoSelection()"
+                [attr.aria-disabled]="hasNoSelection()"
                 (click)="dispatchBriefing('whatsapp')"
                 [class]="
                   quickMode()
-                    ? 'btn-primary-pill min-h-[52px] w-full whitespace-nowrap text-base sm:flex-1 lg:w-full'
+                    ? 'btn-whatsapp-pill w-full whitespace-nowrap sm:flex-1 lg:w-full'
                     : 'btn-primary-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full'
                 "
               >
@@ -383,6 +491,8 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               <button
                 type="button"
                 trdPressMotion
+                [disabled]="hasNoSelection()"
+                [attr.aria-disabled]="hasNoSelection()"
                 (click)="dispatchBriefing('email')"
                 class="btn-glass-pill min-h-[48px] w-full whitespace-nowrap sm:flex-1 lg:w-full"
               >
@@ -394,10 +504,9 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               </button>
             </div>
 
-            @if (quickMode() && !confirmationChannel()) {
+            @if (quickMode() && !confirmationChannel() && !hasNoSelection()) {
               <p class="text-center text-xs leading-relaxed text-muted">
-                Sem cadastro obrigatório • Atendimento direto sob sigilo (NDA) em
-                <span class="metric-mono font-medium text-secondary">(61) 99952-6374</span>
+                Sem cadastro obrigatório • Atendimento direto sob sigilo (NDA)
               </p>
             }
 
@@ -405,10 +514,21 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
               <div
                 role="status"
                 aria-live="polite"
-                class="scope-confirm-enter rounded-2xl border border-[var(--status-emerald)] bg-[var(--status-emerald-soft)] p-4"
+                [class]="
+                  quickMode()
+                    ? 'scope-confirm-enter rounded-2xl border border-[var(--accent-cyan-border)] bg-[var(--accent-cyan-soft)] p-4'
+                    : 'scope-confirm-enter rounded-2xl border border-[var(--status-emerald)] bg-[var(--status-emerald-soft)] p-4'
+                "
               >
                 <div class="flex items-start gap-3">
-                  <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--status-emerald)] text-white" aria-hidden="true">
+                  <span
+                    [class]="
+                      quickMode()
+                        ? 'mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-cyan)] text-[var(--accent-ink)]'
+                        : 'mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--status-emerald)] text-white'
+                    "
+                    aria-hidden="true"
+                  >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                       <polyline class="check-draw-stroke" points="20 6 9 17 4 12"></polyline>
                     </svg>
@@ -452,17 +572,10 @@ type OperationalContext = 'expansao' | 'regulado' | 'legado';
 })
 export class ScopeSimulatorComponent {
   private readonly doc = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly utmTracking = inject(UtmTrackingService);
   private copiedTimer: ReturnType<typeof setTimeout> | null = null;
-
-  constructor() {
-    this.destroyRef.onDestroy(() => {
-      if (this.copiedTimer !== null) {
-        clearTimeout(this.copiedTimer);
-        this.copiedTimer = null;
-      }
-    });
-  }
 
   readonly modules: ScopeModuleOption[] = [
     {
@@ -543,13 +656,26 @@ export class ScopeSimulatorComponent {
   readonly companyName = signal<string>('');
   readonly showOptionalFields = signal<boolean>(false);
   readonly showBriefingPreview = signal<boolean>(false);
+  readonly activeQuickFocus = signal<QuickStepFocus>('modules');
   readonly validationWarning = signal<string | null>(null);
   readonly confirmationChannel = signal<'whatsapp' | 'email' | null>(null);
   readonly copiedFeedback = signal<boolean>(false);
   readonly poppedModule = signal<{ id: string; alt: boolean } | null>(null);
   readonly summarySlide = signal<{ active: boolean; alt: boolean }>({ active: false, alt: false });
 
+  constructor() {
+    this.restoreSessionChoices();
+
+    this.destroyRef.onDestroy(() => {
+      if (this.copiedTimer !== null) {
+        clearTimeout(this.copiedTimer);
+        this.copiedTimer = null;
+      }
+    });
+  }
+
   readonly selectedIdSet = computed(() => new Set(this.selectedIds()));
+  readonly hasNoSelection = computed(() => this.selectedIds().length === 0);
   readonly isDiagnosed = computed(() => this.confirmationChannel() !== null);
   readonly zetteSimulatorAsset = computed(() =>
     this.isDiagnosed()
@@ -583,8 +709,61 @@ export class ScopeSimulatorComponent {
     return gains;
   });
 
+  readonly zetteQuickCorner = computed(() => {
+    if (this.hasNoSelection()) {
+      return {
+        stepLabel: 'Passo 1 • Atenção',
+        speech: 'Marca pelo menos 1 frente que trava hoje.',
+      };
+    }
+
+    if (this.isDiagnosed()) {
+      return {
+        stepLabel: 'Resumo pronto',
+        speech: 'Tudo pronto! Te espero lá no WhatsApp.',
+      };
+    }
+
+    switch (this.activeQuickFocus()) {
+      case 'context': {
+        const ctx = this.context();
+        if (ctx === 'regulado') {
+          return {
+            stepLabel: 'Passo 2 • Cenário',
+            speech: 'Perfeito: trilha LGPD e auditoria entram juntas.',
+          };
+        }
+        if (ctx === 'legado') {
+          return {
+            stepLabel: 'Passo 2 • Cenário',
+            speech: 'Entendi: foco em destravar seu sistema atual.',
+          };
+        }
+        return {
+          stepLabel: 'Passo 2 • Cenário',
+          speech: 'Boa! Base própria no lugar das planilhas.',
+        };
+      }
+      case 'optional':
+        return {
+          stepLabel: 'Opcional • Sem bloqueio',
+          speech: 'Pode enviar mesmo em branco se preferir.',
+        };
+      case 'preview':
+        return {
+          stepLabel: 'Prévia • Sem surpresas',
+          speech: 'Essa é a mensagem exata que vai pro WhatsApp.',
+        };
+      default:
+        return {
+          stepLabel: 'Passo 1 • Prioridades',
+          speech: 'Marca o que trava hoje — sem digitar nada.',
+        };
+    }
+  });
+
   readonly zetteGuidance = computed(() => {
-    if (this.selectedIds().length === 0) {
+    if (this.hasNoSelection()) {
       return {
         label: 'Zette · Guia de escopo',
         headline: 'Com calma, a gente resolve.',
@@ -605,9 +784,8 @@ export class ScopeSimulatorComponent {
     return {
       label: 'Zette · Guia de escopo',
       headline: 'Com calma, a gente resolve.',
-      message: this.quickMode()
-        ? 'Sem formulário extenso: basta marcar suas prioridades acima e tocar em Enviar no WhatsApp.'
-        : 'Não precisa fechar todos os detalhes técnicos agora — marque as prioridades da rotina e refinamos o desenho juntos na conversa.',
+      message:
+        'Não precisa fechar todos os detalhes técnicos agora — marque as prioridades da rotina e refinamos o desenho juntos na conversa.',
     };
   });
 
@@ -633,6 +811,7 @@ export class ScopeSimulatorComponent {
       moduleNames || '- Definir em reunião de diagnóstico',
       `Arquitetura sugerida: ${stackLine}`,
       'Objetivo: Agendar diagnóstico técnico sênior sob confidencialidade (NDA).',
+      this.utmTracking.originTag(),
     ].join('\n');
   });
 
@@ -661,9 +840,11 @@ export class ScopeSimulatorComponent {
   toggleModule(id: string): void {
     this.confirmationChannel.set(null);
     this.validationWarning.set(null);
+    this.activeQuickFocus.set('modules');
     this.selectedIds.update((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
     );
+    this.persistSessionChoices();
     const prevPop = this.poppedModule();
     this.poppedModule.set({
       id,
@@ -673,33 +854,46 @@ export class ScopeSimulatorComponent {
   }
 
   setContext(ctx: OperationalContext): void {
+    this.activeQuickFocus.set('context');
     if (this.context() === ctx) return;
     this.confirmationChannel.set(null);
     this.context.set(ctx);
+    this.persistSessionChoices();
     this.summarySlide.update((prev) => ({ active: true, alt: !prev.alt }));
   }
 
   toggleOptionalFields(): void {
-    this.showOptionalFields.update((open) => !open);
+    const next = !this.showOptionalFields();
+    this.showOptionalFields.set(next);
+    if (next) {
+      this.activeQuickFocus.set('optional');
+    }
   }
 
   toggleBriefingPreview(): void {
-    this.showBriefingPreview.update((open) => !open);
+    const next = !this.showBriefingPreview();
+    this.showBriefingPreview.set(next);
+    if (next) {
+      this.activeQuickFocus.set('preview');
+    }
   }
 
   onFieldEdit(field: 'name' | 'company', value: string): void {
     this.confirmationChannel.set(null);
+    this.activeQuickFocus.set('optional');
+    const safeValue = value.slice(0, 160);
     if (field === 'name') {
-      this.contactName.set(value);
+      this.contactName.set(safeValue);
     } else {
-      this.companyName.set(value);
+      this.companyName.set(safeValue);
     }
+    this.persistSessionChoices();
   }
 
   dispatchBriefing(channel: 'whatsapp' | 'email'): void {
-    if (this.selectedIds().length === 0) {
+    if (this.hasNoSelection()) {
       this.validationWarning.set(
-        'Selecione ao menos uma frente operacional acima para compor a arquitetura recomendada.'
+        'Selecione pelo menos 1 frente operacional acima para liberar o envio do diagnóstico.'
       );
       return;
     }
@@ -730,6 +924,58 @@ export class ScopeSimulatorComponent {
       this.copiedFeedback.set(false);
       this.copiedTimer = null;
     }, 3000);
+  }
+
+  private restoreSessionChoices(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    try {
+      const raw = this.doc.defaultView?.sessionStorage?.getItem(SCOPE_SESSION_KEY);
+      if (!raw) {
+        return;
+      }
+      const parsed = JSON.parse(raw) as Partial<PersistedScopeState> | null;
+      if (!parsed || typeof parsed !== 'object') {
+        return;
+      }
+      const validIds = new Set(this.modules.map((m) => m.id));
+      if (Array.isArray(parsed.selectedIds)) {
+        const filtered = parsed.selectedIds.filter(
+          (id): id is string => typeof id === 'string' && validIds.has(id)
+        );
+        this.selectedIds.set(Array.from(new Set(filtered)));
+      }
+      if (typeof parsed.context === 'string' && VALID_CONTEXTS.has(parsed.context as OperationalContext)) {
+        this.context.set(parsed.context as OperationalContext);
+      }
+      const name = typeof parsed.contactName === 'string' ? parsed.contactName.slice(0, 160) : '';
+      const company = typeof parsed.companyName === 'string' ? parsed.companyName.slice(0, 160) : '';
+      this.contactName.set(name);
+      this.companyName.set(company);
+      if (name.trim() || company.trim()) {
+        this.showOptionalFields.set(true);
+      }
+    } catch {
+      // Ignore malformed session data or restricted storage access
+    }
+  }
+
+  private persistSessionChoices(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    try {
+      const payload: PersistedScopeState = {
+        selectedIds: this.selectedIds(),
+        context: this.context(),
+        contactName: this.contactName(),
+        companyName: this.companyName(),
+      };
+      this.doc.defaultView?.sessionStorage?.setItem(SCOPE_SESSION_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota or restricted WebView errors
+    }
   }
 
   private copyBriefingSilently(): void {

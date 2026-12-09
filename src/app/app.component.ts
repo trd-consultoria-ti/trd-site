@@ -14,6 +14,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { TrdPressMotionDirective } from './core/motion';
 import { ThemeService } from './core/theme.service';
+import { UtmTrackingService } from './core/utm-tracking.service';
 import { FooterComponent } from './shared/footer.component';
 import { NavbarComponent } from './shared/navbar.component';
 import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
@@ -66,6 +67,7 @@ import { WhatsAppIconComponent } from './shared/whatsapp-icon.component';
 })
 export class AppComponent implements AfterViewInit {
   private readonly themeService = inject(ThemeService);
+  private readonly utmTracking = inject(UtmTrackingService);
   private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);

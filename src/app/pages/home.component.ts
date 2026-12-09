@@ -297,7 +297,7 @@ import { ScopeSimulatorComponent } from '../features/scope-simulator.component';
             04 // DIAGNÓSTICO DE ESCOPO
           </span>
           <h2 class="mt-3 text-[clamp(1.5rem,5.2vw,1.85rem)] font-bold leading-[1.12] text-ink sm:text-[2.15rem] lg:text-[2.5rem]">
-            Monte o escopo do seu sistema em 1 minuto
+            Monte o escopo do seu sistema em 45s
           </h2>
           <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-secondary sm:text-lg">
             Selecione as áreas da sua empresa que precisam de controle, veja os ganhos diretos para a operação e envie seu pedido pronto para o nosso arquiteto responsável.
